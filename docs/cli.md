@@ -1,24 +1,27 @@
 # MailChannels CLI
 
-The `@mailchannels/sdk` package includes a command-line interface for sending emails and performing Email API operations directly from the terminal.
+The `@mailchannels/sdk` package includes a command-line interface for sending emails and performing
+Email API operations directly from the terminal.
 
 ## Installation
 
-::: code-group
+**cURL (Linux/macOS)**
 
-```sh [cURL ~vscode-icons:file-type-shell~]
+```sh
 curl -fsSL https://github.com/mailchannels/mailchannels-email-api-sdk-js/raw/main/src/cli/install.sh | bash
 ```
 
-```sh [npm]
-npm install @mailchannels/sdk -g
-```
+**PowerShell (Windows)**
 
-```sh [PowerShell (Windows) ~vscode-icons:file-type-powershell~]
+```sh
 irm https://github.com/mailchannels/mailchannels-email-api-sdk-js/raw/main/src/cli/install.ps1 | iex
 ```
 
-:::
+**npm**
+
+```sh
+npm install @mailchannels/sdk -g
+```
 
 For one-off use, run the CLI with `npx`.
 
@@ -26,7 +29,8 @@ For one-off use, run the CLI with `npx`.
 npx @mailchannels/sdk --help
 ```
 
-For frequent use, the package also provides `mailchannels` as an alias when installed. Install the package globally to use it directly:
+For frequent use, the package also provides `mailchannels` as an alias when installed. Install the
+package globally to use it directly:
 
 ```sh
 npm install @mailchannels/sdk -g
@@ -63,7 +67,8 @@ mailchannels dashboard
 
 ## Authentication
 
-Commands that call the Email API require an API key. Provide it with `--api-key`, or set the `MAILCHANNELS_API_KEY` environment variable:
+Commands that call the Email API require an API key. Provide it with `--api-key`, or set the
+`MAILCHANNELS_API_KEY` environment variable:
 
 ```sh
 # In Linux/macOS:
@@ -121,7 +126,8 @@ mailchannels emails queue \
   --html "<p>This email was queued.</p>"
 ```
 
-Queued messages are processed asynchronously. Delivery status events are delivered through the webhook system when webhooks are configured.
+Queued messages are processed asynchronously. Delivery status events are delivered through the
+webhook system when webhooks are configured.
 
 ### Email delivery flags
 
@@ -190,7 +196,9 @@ mailchannels emails send \
 
 ### Attachments
 
-When `--attachments` is provided, the CLI reads a JSON array from standard input. Every attachment requires `filename` and `content` (must be base64-encoded). Optional properties include `type` (MIME type) and `content_id` (for inline attachments).
+When `--attachments` is provided, the CLI reads a JSON array from standard input. Every attachment
+requires `filename` and `content` (must be base64-encoded). Optional properties include `type` (MIME
+type) and `content_id` (for inline attachments).
 
 ```json
 [
@@ -476,17 +484,18 @@ mailchannels suppressions create \
   --add-to-sub-accounts
 ```
 
-| Flag                          | Description                                          | Required                             | Default |
-| ----------------------------- | -----------------------------------------------------| ------------------------------------ | ------- |
-| `--recipient <address>`       | Recipient to suppress for a single entry             | Yes if `--entries` is not provided   |         |
-| `--types <types>`             | Comma-separated suppression types for a single entry | No                                   |         |
-| `--notes <notes>`             | Optional note for a single entry                     | No                                   |         |
-| `--entries`                   | Read a JSON array of suppression entries from stdin  | Yes if `--recipient` is not provided | `false` |
-| `--add-to-sub-accounts`       | Create entries for all associated sub-accounts       | No                                   | `false` |
+| Flag                    | Description                                          | Required                             | Default |
+| ----------------------- | ---------------------------------------------------- | ------------------------------------ | ------- |
+| `--recipient <address>` | Recipient to suppress for a single entry             | Yes if `--entries` is not provided   |         |
+| `--types <types>`       | Comma-separated suppression types for a single entry | No                                   |         |
+| `--notes <notes>`       | Optional note for a single entry                     | No                                   |         |
+| `--entries`             | Read a JSON array of suppression entries from stdin  | Yes if `--recipient` is not provided | `false` |
+| `--add-to-sub-accounts` | Create entries for all associated sub-accounts       | No                                   | `false` |
 
 The supported suppression types are `transactional` and `non-transactional`.
 
-When both `--entries` and `--recipient` are provided, `--entries` takes precedence ignoring  `--recipient`, `--types`, and `--notes`.
+When both `--entries` and `--recipient` are provided, `--entries` takes precedence ignoring
+`--recipient`, `--types`, and `--notes`.
 
 #### Bulk creation
 
@@ -536,7 +545,7 @@ mailchannels suppressions list \
 ```
 
 | Flag                          | Description                             | Required |
-| ----------------------------- | ----------------------------------------| -------- |
+| ----------------------------- | --------------------------------------- | -------- |
 | `--recipient <address>`       | Filter by recipient                     | No       |
 | `--source <source>`           | Filter by suppression source            | No       |
 | `--created-after <datetime>`  | Return entries created after this date  | No       |
@@ -561,9 +570,11 @@ mailchannels suppressions delete \
 | `--recipient <address>` | Recipient whose suppression entry should be deleted | Yes      |         |
 | `--source <source>`     | The source of the suppression entry to be deleted   | No       | `api`   |
 
-Possible values for `--source` are `api`, `unsubscribe_link`, `list_unsubscribe`, `hard_bounce`, `spam_complaint`, or `all`.
+Possible values for `--source` are `api`, `unsubscribe_link`, `list_unsubscribe`, `hard_bounce`,
+`spam_complaint`, or `all`.
 
-If `--source` is set to `all`, all suppression entries related to the specified recipient will be deleted.
+If `--source` is set to `all`, all suppression entries related to the specified recipient will be
+deleted.
 
 ## Sub-Accounts
 
@@ -611,9 +622,9 @@ mailchannels sub-accounts suspend --handle "acme"
 mailchannels sub-accounts activate --handle "acme"
 ```
 
-| Flag                    | Description        | Required |
-| ----------------------- | ------------------ | -------- |
-| `--handle <handle>`     | Sub-account handle | Yes      |
+| Flag                | Description        | Required |
+| ------------------- | ------------------ | -------- |
+| `--handle <handle>` | Sub-account handle | Yes      |
 
 Suspending disables email sending for the sub-account; activating restores it.
 
@@ -625,9 +636,9 @@ Suspending disables email sending for the sub-account; activating restores it.
 mailchannels sub-accounts usage --handle "acme"
 ```
 
-| Flag                    | Description        | Required |
-| ----------------------- | ------------------ | -------- |
-| `--handle <handle>`     | Sub-account handle | Yes      |
+| Flag                | Description        | Required |
+| ------------------- | ------------------ | -------- |
+| `--handle <handle>` | Sub-account handle | Yes      |
 
 The result includes usage and the effective monthly limit for the current billing period.
 
@@ -643,10 +654,10 @@ All limit commands require `--handle`.
 
 #### Set sub-account limit flags
 
-| Flag                    | Description        | Required |
-| ----------------------- | ------------------ | -------- |
-| `--handle <handle>`     | Sub-account handle | Yes      |
-| `--sends <number>`      | Maximum sends      | Yes      |
+| Flag                | Description        | Required |
+| ------------------- | ------------------ | -------- |
+| `--handle <handle>` | Sub-account handle | Yes      |
+| `--sends <number>`  | Maximum sends      | Yes      |
 
 ### Manage sub-account API keys
 
@@ -739,11 +750,11 @@ afterwards and call `mailchannels webhooks update` if the threshold is missing.
 mailchannels webhooks list
 ```
 
-Registered endpoints are printed as a table. If any endpoint has a failure threshold configured,
-the table includes a `Failure Threshold` column. The value is the number of consecutive failed
-deliveries that triggers an alert. A value of `1` triggers an alert on every failed delivery.
-A missing threshold means alerts are disabled for that endpoint. If no endpoints are registered,
-the CLI reports that no webhooks were found.
+Registered endpoints are printed as a table. If any endpoint has a failure threshold configured, the
+table includes a `Failure Threshold` column. The value is the number of consecutive failed
+deliveries that triggers an alert. A value of `1` triggers an alert on every failed delivery. A
+missing threshold means alerts are disabled for that endpoint. If no endpoints are registered, the
+CLI reports that no webhooks were found.
 
 ### Delete all webhooks
 
@@ -850,8 +861,10 @@ The CLI prints the response returned after the batch is queued for resend.
 
 ## Local Simulator
 
-See the [Local Simulator](./simulator.md) page for instructions and limitations on running the simulator with the CLI.
+See the [Local Simulator](./simulator.md) page for instructions and limitations on running the
+simulator with the CLI.
 
 ## Exit behavior
 
-The CLI exits with exit code `1` when required input is missing or invalid, an API request fails, or an operation cannot be completed.
+The CLI exits with exit code `1` when required input is missing or invalid, an API request fails, or
+an operation cannot be completed.

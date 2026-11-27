@@ -1,55 +1,65 @@
----
-title: 🪪 Sub-Accounts
----
+# 🪪 Sub-Accounts
 
-# 🪪 Sub-Accounts<llm-exclude> <Badge>module</Badge> <Badge>Email API</Badge></llm-exclude>
-
-<!-- #region description -->
 Manage your sub-accounts associated with your MailChannels account.
-<!-- #endregion description -->
+
+## Methods
+
+- [Create Sub-account](./create.md)
+- [List Sub-accounts](./list.md)
+- [Delete Sub-account](./delete.md)
+- [Suspend Sub-account](./suspend.md)
+- [Activate Sub-account](./activate.md)
+- [Create API Key](./api-keys-create.md)
+- [Delete API Key](./api-keys-delete.md)
+- [List API Keys](./api-keys-list.md)
+- [Create SMTP Password](./smtp-passwords-create.md)
+- [List SMTP Passwords](./smtp-passwords-list.md)
+- [Delete SMTP Password](./smtp-passwords-delete.md)
+- [Get Limit](./limits-get.md)
+- [Set Limit](./limits-set.md)
+- [Delete Limit](./limits-delete.md)
+- [Get Usage](./get-usage.md)
 
 ## Type declarations
 
-<<< @/snippets/sub-accounts.ts
-<<< @/snippets/sub-accounts-api-keys.ts
-<<< @/snippets/sub-accounts-smtp-passwords.ts
-<<< @/snippets/sub-accounts-limits.ts
+- [`SubAccounts`](../../../src/modules/sub-accounts/index.ts)
+- [`SubAccountsApiKeys`](../../../src/modules/sub-accounts/api-keys.ts)
+- [`SubAccountsSmtpPasswords`](../../../src/modules/sub-accounts/smtp-passwords.ts)
+- [`SubAccountsLimits`](../../../src/modules/sub-accounts/limits.ts)
 
-<details>
-  <summary>All type declarations</summary>
+**All type declarations**
 
-  **Response type declarations**
+**Response type declarations**
 
-  <<< @/snippets/error-response.ts
-  <<< @/snippets/data-response.ts
-  <<< @/snippets/success-response.ts
+- [`ErrorResponse`](../../../src/types/responses.ts)
+- [`DataResponse`](../../../src/types/responses.ts)
+- [`SuccessResponse`](../../../src/types/responses.ts)
 
-  **Sub-Accounts type declarations**
+**Sub-Accounts type declarations**
 
-  <<< @/snippets/sub-account.ts
-  <<< @/snippets/sub-accounts-create-response.ts
-  <<< @/snippets/sub-accounts-list-options.ts
-  <<< @/snippets/sub-accounts-list-response.ts
+- [`SubAccount`](../../../src/types/sub-accounts/create.ts)
+- [`SubAccountsCreateResponse`](../../../src/types/sub-accounts/create.ts)
+- [`SubAccountsListOptions`](../../../src/types/sub-accounts/list.ts)
+- [`SubAccountsListResponse`](../../../src/types/sub-accounts/list.ts)
 
-  **Usage type declarations**
+**Usage type declarations**
 
-  <<< @/snippets/sub-accounts-usage.ts
-  <<< @/snippets/sub-accounts-usage-response.ts
+- [`SubAccountsUsage`](../../../src/types/sub-accounts/usage.ts)
+- [`SubAccountsUsageResponse`](../../../src/types/sub-accounts/usage.ts)
 
-  **API Keys type declarations**
+**API Keys type declarations**
 
-  <<< @/snippets/sub-accounts-api-key.ts
-  <<< @/snippets/sub-accounts-api-keys-create-response.ts
-  <<< @/snippets/sub-accounts-api-keys-list-response.ts
+- [`SubAccountsApiKey`](../../../src/types/sub-accounts/api-keys.ts)
+- [`SubAccountsApiKeysCreateResponse`](../../../src/types/sub-accounts/api-keys.ts)
+- [`SubAccountsApiKeysListResponse`](../../../src/types/sub-accounts/api-keys.ts)
 
-  **SMTP Passwords type declarations**
+**SMTP Passwords type declarations**
 
-  <<< @/snippets/sub-accounts-smtp-password.ts
-  <<< @/snippets/sub-accounts-smtp-passwords-create-response.ts
-  <<< @/snippets/sub-accounts-smtp-passwords-list-response.ts
+- [`SubAccountsSmtpPassword`](../../../src/types/sub-accounts/smtp-passwords.ts)
+- [`SubAccountsSmtpPasswordsCreateResponse`](../../../src/types/sub-accounts/smtp-passwords.ts)
+- [`SubAccountsSmtpPasswordsListResponse`](../../../src/types/sub-accounts/smtp-passwords.ts)
 
-  **Limits type declaration**
+**Limits type declaration**
 
-  <<< @/snippets/sub-accounts-limit.ts
-  <<< @/snippets/sub-accounts-limits-get-response.ts
-</details>
+- [`SubAccountsLimit`](../../../src/types/sub-accounts/limits.ts)
+- [`SubAccountsLimitsGetResponse`](../../../src/types/sub-accounts/limits.ts)

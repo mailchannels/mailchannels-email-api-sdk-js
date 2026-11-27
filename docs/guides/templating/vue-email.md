@@ -1,4 +1,4 @@
-# vue-email
+# Vue-email
 
 Use Vue components as server-side templates to render HTML for emails.
 
@@ -11,25 +11,30 @@ Use Vue components as server-side templates to render HTML for emails.
 
 Add the SDK and other dependencies to your project:
 
-::: code-group
-```sh [npm]
+```sh
+# npm
 npm i @mailchannels/sdk @vue-email/components @vue-email/render vue
 npm i -D tsdown typescript unplugin-vue vue-tsc
-```
 
-```sh [pnpm]
+# yarn
+yarn add @mailchannels/sdk @vue-email/components @vue-email/render vue
+yarn add -D tsdown typescript unplugin-vue vue-tsc
+
+# pnpm
 pnpm add @mailchannels/sdk @vue-email/components @vue-email/render vue
 pnpm add -D tsdown typescript unplugin-vue vue-tsc
 ```
-:::
 
-If your templates use Vue single-file components (`.vue`) in a bundler other than `tsdown`, ensure you have the appropriate Rollup/Rolldown/Vite plugin or loader configured to import `.vue` files.
+If your templates use Vue single-file components (`.vue`) in a bundler other than `tsdown`, ensure
+you have the appropriate Rollup/Rolldown/Vite plugin or loader configured to import `.vue` files.
 
 ## 2. Configure your API key
 
 Add your MailChannels API key to your `.env` file.
 
-```sh [.env]
+**.env**
+
+```sh
 MAILCHANNELS_API_KEY=your-api-key
 ```
 
@@ -39,7 +44,9 @@ MAILCHANNELS_API_KEY=your-api-key
 
 This component will serve as the email template.
 
-```vue [src/EmailTemplate.vue]
+**src/EmailTemplate.Vue**
+
+```vue
 <script setup lang="ts">
 import { Button, Html, Text } from '@vue-email/components'
 
@@ -55,14 +62,16 @@ defineProps<{
     <Button :href="url">Click me</Button>
   </Html>
 </template>
-
 ```
 
 ### Entry point file
 
-Create an entry point file that uses the `@vue-email/render` package to render a Vue component to HTML and send it using the MailChannels SDK.
+Create an entry point file that uses the `@vue-email/render` package to render a Vue component to
+HTML and send it using the MailChannels SDK.
 
-```ts [src/index.ts]
+**src/index.ts**
+
+```ts
 import { MailChannels } from '@mailchannels/sdk'
 import { render } from '@vue-email/render'
 import EmailTemplate from './EmailTemplate.vue'
@@ -93,11 +102,14 @@ console.info(data)
 
 ## 4. Build and run
 
-In our example, we use `tsdown` to bundle the code into a single file. You can use any bundler that supports Vue single-file components (`.vue`) and the Vue compiler.
+In our example, we use `tsdown` to bundle the code into a single file. You can use any bundler that
+supports Vue single-file components (`.vue`) and the Vue compiler.
 
 ### Configure `tsdown` and build the project
 
-```ts [tsdown.config.ts]
+**tsdown.config.ts**
+
+```ts
 import { defineConfig } from 'tsdown'
 import vue from 'unplugin-vue/rolldown'
 

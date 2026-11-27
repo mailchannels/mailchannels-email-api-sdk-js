@@ -18,24 +18,11 @@
     "moduleResolution": "Bundler",
     "declaration": true,
     "allowImportingTsExtensions": true,
-    "types": [
-      "node"
-    ],
+    "types": ["node"],
     "paths": {
       "~/*": ["./src/*"]
     }
   },
-  "include": [
-    "src",
-    "playground",
-    "docs",
-    "docs/.vitepress/**/*",
-    "test",
-    "**/*.ts"
-  ],
-  "exclude": [
-    "examples",
-    "docs/snippets",
-    "docs/.vitepress/theme"
-  ]
+  "include": ["src", "playground", "test", "**/*.ts"],
+  "exclude": ["examples"]
 }

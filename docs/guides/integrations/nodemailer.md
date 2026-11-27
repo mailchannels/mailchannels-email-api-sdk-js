@@ -12,19 +12,16 @@ by changing only the transport. Your `sendMail` calls stay the same.
 
 Add `@mailchannels/sdk` next to `nodemailer`. The SDK does not install Nodemailer for you.
 
-::: code-group
-```sh [npm]
+```sh
+# npm
 npm i @mailchannels/sdk nodemailer
-```
 
-```sh [yarn]
+# yarn
 yarn add @mailchannels/sdk nodemailer
-```
 
-```sh [pnpm]
+# pnpm
 pnpm add @mailchannels/sdk nodemailer
 ```
-:::
 
 ## 2. Replace the SMTP transport
 

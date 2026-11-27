@@ -12,21 +12,16 @@ Send emails using [NestJS](https://nestjs.com/), the MailChannels Node.js SDK, a
 
 Add `nestjs-mailchannels` to your NestJS project.
 
-::: code-group
-
-```sh [npm]
+```sh
+# npm
 npm i nestjs-mailchannels
-```
 
-```sh [yarn]
+# yarn
 yarn add nestjs-mailchannels
-```
 
-```sh [pnpm]
+# pnpm
 pnpm add nestjs-mailchannels
 ```
-
-:::
 
 ## 2. Configure your API key
 
@@ -34,7 +29,9 @@ Pass your API key directly to `MailChannelsModule.forRoot` or use `MailChannelsM
 to load it from environment variables or another secure source. Keep the key server-side and out of
 source control.
 
-```ts [src/app.module.ts]
+**src/app.module.ts**
+
+```ts
 import { Module } from '@nestjs/common'
 import { MailChannelsModule } from 'nestjs-mailchannels'
 
@@ -53,7 +50,9 @@ export class AppModule {}
 Create a new controller for handling email routes. Inject `MailChannelsService` into the constructor
 and add route handlers for sending emails.
 
-```ts [src/emails.controller.ts]
+**src/emails.controller.ts**
+
+```ts
 import { Controller, HttpException, Post } from '@nestjs/common'
 import { MailChannelsService } from 'nestjs-mailchannels'
 
