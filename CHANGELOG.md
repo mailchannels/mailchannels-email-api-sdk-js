@@ -1,6 +1,36 @@
 # Changelog
 
 
+## v1.12.0
+
+[compare changes](https://bitbucket.org/mailchannels/mailchannels-email-api-sdk-js/branches/compare/v1.12.0%0Dv1.11.0)
+
+### 🚀 Enhancements
+
+- **webhooks:** Support webhook failure alerts ([8fa5ff7](https://bitbucket.org/mailchannels/mailchannels-email-api-sdk-js/commits/8fa5ff7))
+- **cli:** Support webhook failure alerts ([75537de](https://bitbucket.org/mailchannels/mailchannels-email-api-sdk-js/commits/75537de))
+- **simulator:** Support in-memory webhook failure thresholds ([8786c65](https://bitbucket.org/mailchannels/mailchannels-email-api-sdk-js/commits/8786c65))
+
+### 🩹 Fixes
+
+- **cli:** Identify CLI requests by `mailchannels-cli/<version>` user agent ([21014c3](https://bitbucket.org/mailchannels/mailchannels-email-api-sdk-js/commits/21014c3))
+
+### 💅 Refactors
+
+- **docs:** Convert SDK docs to plain Markdown and remove VitePress ([8625a04](https://bitbucket.org/mailchannels/mailchannels-email-api-sdk-js/commits/8625a04))
+
+### 📖 Documentation
+
+- **emails:** Document header size limit ([84612b9](https://bitbucket.org/mailchannels/mailchannels-email-api-sdk-js/commits/84612b9))
+
+### 🏡 Chore
+
+- Update all deps ([0a7f8bf](https://bitbucket.org/mailchannels/mailchannels-email-api-sdk-js/commits/0a7f8bf))
+
+### ❤️ Contributors
+
+- Yizack Rangel [yizack@mailchannels.com](mailto:yizack@mailchannels.com)
+
 ## v1.11.0
 
 [compare changes](https://bitbucket.org/mailchannels/mailchannels-email-api-sdk-js/branches/compare/v1.11.0%0Dv1.10.0)

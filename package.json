@@ -1,6 +1,6 @@
 {
   "name": "@mailchannels/sdk",
-  "version": "1.11.0",
+  "version": "1.12.0",
   "description": "Official MailChannels Email API SDK for sending transactional email from server-side JavaScript and TypeScript applications.",
   "type": "module",
   "license": "MIT",
@@ -68,15 +68,15 @@
   },
   "devDependencies": {
     "@stylistic/eslint-plugin": "^6.0.1",
-    "@types/node": "^26.6.6",
-    "@vitest/coverage-v8": "^5.1.1",
+    "@types/node": "^26.6.11",
+    "@vitest/coverage-v8": "^5.1.2",
     "changelogen": "^0.6.2",
     "nodemailer": "^10.6.1",
     "obuild": "^0.4.45",
     "oxlint": "^1.95.0",
     "scule": "^1.3.0",
-    "typescript": "^6.0.3",
-    "vitest": "^5.1.1"
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=20"

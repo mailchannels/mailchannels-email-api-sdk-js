@@ -8,12 +8,12 @@
     "deploy": "netlify deploy"
   },
   "dependencies": {
-    "@mailchannels/sdk": "^1.11.0"
+    "@mailchannels/sdk": "^1.12.0"
   },
   "devDependencies": {
     "@netlify/edge-functions": "^4.0.4",
-    "@types/node": "^26.6.10",
-    "netlify-cli": "^27.20.1",
+    "@types/node": "^26.6.11",
+    "netlify-cli": "^27.21.0",
     "typescript": "^7.0.2"
   }
 }
