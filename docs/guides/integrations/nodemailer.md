@@ -69,7 +69,7 @@ const info = await transport.sendMail({
     { filename: 'notes.txt', content: Buffer.from('Thanks!') }
   ],
   mailchannels: {
-    // Optional Email API options: `campaignId`, `tracking`, `transactional`, `unsubscribe`
+    // Optional Email API options: `campaignId`, `tracking`, `transactional`, `unsubscribe`, `dryRun`
   }
 })
 
@@ -83,10 +83,32 @@ base64-encoded.
 
 | Field                   | Value                                                                                      |
 | ----------------------- | ------------------------------------------------------------------------------------------ |
-| `messageId`             | The Email API message ID (`sync` mode), or `null` for queued (`async`) sends               |
-| `accepted` / `rejected` | All envelope recipients, according to the delivery status (`sync` mode); empty for `async` |
+| `messageId`             | The Email API message ID, or `null` for queued sends and dry runs |
+| `accepted` / `rejected` | Envelope recipients by delivery status. Empty for `async` and dry runs |
 | `envelope`              | The Nodemailer envelope; `to` includes to, cc and bcc recipients                           |
 | `response`              | The SDK response, including the API `requestId`                                            |
+
+## Preview a message
+
+Use the sync transport configured above and pass `mailchannels: { dryRun: true }` to `sendMail()` to
+render a message without delivering it.
+
+```ts
+const info = await transport.sendMail({
+  from: 'noreply@example.com',
+  to: 'jane@example.com',
+  subject: 'Your invoice',
+  text: 'Your invoice is ready.',
+  mailchannels: {
+    dryRun: true
+  }
+})
+
+console.log(info.response?.data?.rendered?.[0])
+```
+
+`dryRun` defaults to `false`. An async transport rejects `dryRun: true` before queuing the message.
+Values such as strings, numbers, and `null` also make `sendMail()` reject with a plain `Error`.
 
 ## Handling errors
 

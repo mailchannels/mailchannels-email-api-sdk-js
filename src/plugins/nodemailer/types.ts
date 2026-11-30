@@ -10,7 +10,12 @@ import type {
 export type MailChannelsTransportSendOptions = Pick<
   EmailsSendOptions,
   "campaignId" | "tracking" | "transactional" | "unsubscribe"
->;
+> & {
+  /**
+   * Render the message without delivering it. Requires transport mode to be set to `sync`.
+   */
+  dryRun?: boolean;
+};
 
 export type MailChannelsTransportSendMode = "sync" | "async";
 

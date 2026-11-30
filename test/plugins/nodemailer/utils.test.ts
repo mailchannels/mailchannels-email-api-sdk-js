@@ -12,7 +12,8 @@ import {
   parseAttachments,
   parseDkim,
   parseHeaders,
-  parseIcalEvent
+  parseIcalEvent,
+  readMailChannelsOptions
 } from "~/plugins/nodemailer/utils";
 import type { EmailsSendRecipient, EmailsSendRecipientInput } from "~/types/emails/send";
 
@@ -361,5 +362,36 @@ describe("parseDkim", () => {
       privateKey: { key: "invalid", passphrase: "test" },
       domainName: "example.com"
     })).toThrow();
+  });
+});
+
+describe("readMailChannelsOptions", () => {
+  it("should reject a non-boolean dry run", () => {
+    expect(readMailChannelsOptions({
+      mailchannels: {
+        // @ts-expect-error testing invalid dryRun value
+        dryRun: "invalid"
+      }
+    }, true)).toEqual(new Error("Dry run must be a boolean"));
+  });
+
+  it("should return the original error when reading options fails", () => {
+    const error = new Error("Could not read MailChannels options");
+
+    expect(readMailChannelsOptions({
+      get mailchannels (): never {
+        throw error;
+      }
+    }, false)).toBe(error);
+  });
+
+  it("should return a fallback error when reading options throws undefined", () => {
+    expect(readMailChannelsOptions({
+      mailchannels: {
+        get tracking (): never {
+          throw undefined;
+        }
+      }
+    }, false)).toEqual(new Error("Failed to read MailChannels options"));
   });
 });

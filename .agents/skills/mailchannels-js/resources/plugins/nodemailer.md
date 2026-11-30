@@ -26,7 +26,7 @@ transport.sendMail({
   subject: 'Hello from Nodemailer',
   html: '<p>Hello World</p>',
   mailchannels: {
-    // SDK send options: `campaignId`, `tracking`, `transactional`, `unsubscribe`
+    // SDK send options: `campaignId`, `tracking`, `transactional`, `unsubscribe`, `dryRun`
   }
 }, (error, info) => {
   if (error) {
@@ -72,9 +72,38 @@ The SDK augments Nodemailer's `Mail.Options` type with a `mailchannels` property
 allowing MailChannels-specific send options to be passed directly through the
 `sendMail` options object.
 
-Supported options: `campaignId`, `tracking`, `transactional`, `unsubscribe`
+Supported options: `campaignId`, `tracking`, `transactional`, `unsubscribe`, `dryRun`
 
 Refer back to the original SKILL.md for links to full explanations of each field.
+
+### Dry Run
+
+To preview a message without delivering it, use `sendMode: 'sync'` and pass
+`mailchannels: { dryRun: true }` to `sendMail()`.
+
+```ts
+const previewTransport = nodemailer.createTransport(
+  mailchannelsTransport({
+    apiKey: 'YOUR-API-KEY',
+    sendMode: 'sync'
+  })
+)
+
+const info = await previewTransport.sendMail({
+  from: 'sender@example.com',
+  to: 'recipient@example.com',
+  subject: 'Hello from Nodemailer',
+  text: 'Hello World',
+  mailchannels: {
+    dryRun: true
+  }
+})
+
+console.log(info.response?.data?.rendered?.[0])
+```
+
+`dryRun` defaults to `false`. With an async transport, `dryRun: true` makes `sendMail()` reject with
+a plain `Error` before queuing the message.
 
 ### DKIM
 
@@ -93,9 +122,9 @@ with the following structure:
 
 ```ts
 interface MailChannelsTransportInfo<T extends MailChannelsTransportSendMode> {
-  messageId: string | null; // null for async sends
-  accepted: string[]; // empty array for async sends
-  rejected: string[]; // empty array for async sends
+  messageId: string | null; // null for async sends and sync dry runs
+  accepted: string[]; // empty array for async sends and sync dry runs
+  rejected: string[]; // empty array for async sends and sync dry runs
   envelope: MimeNode.Envelope; // `to` includes all recipients (to, cc, bcc)
   response: (T extends "sync" ? EmailsSendResponse : EmailsQueueResponse) | null; // SDK response
 }
