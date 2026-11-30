@@ -1,58 +1,59 @@
----
-title: 📊 Metrics
----
+# 📊 Metrics
 
-# 📊 Metrics<llm-exclude> <Badge>module</Badge> <Badge>Email API</Badge></llm-exclude>
-
-<!-- #region description -->
 This module allows you to retrieve metrics for messages sent from your account.
-<!-- #endregion description -->
+
+## Methods
+
+- [Engagement](./engagement.md)
+- [Performance](./performance.md)
+- [Recipient Behaviour](./recipient-behaviour.md)
+- [Volume](./volume.md)
+- [Usage](./usage.md)
+- [Senders](./senders.md)
 
 ## Type declarations
 
-<<< @/snippets/metrics.ts
+- [`Metrics`](../../../src/modules/metrics/index.ts)
 
-<details>
-  <summary>All type declarations</summary>
+**All type declarations**
 
-  **Response type declarations**
+**Response type declarations**
 
-  <<< @/snippets/error-response.ts
-  <<< @/snippets/data-response.ts
+- [`ErrorResponse`](../../../src/types/responses.ts)
+- [`DataResponse`](../../../src/types/responses.ts)
 
-  **Shared metrics type declarations**
+**Shared metrics type declarations**
 
-  <<< @/snippets/metrics-options.ts
-  <<< @/snippets/metrics-bucket.ts
+- [`MetricsOptions`](../../../src/types/metrics/index.ts)
+- [`MetricsBucket`](../../../src/types/metrics/index.ts)
 
-  **Engagement type declarations**
+**Engagement type declarations**
 
-  <<< @/snippets/metrics-engagement.ts
-  <<< @/snippets/metrics-engagement-response.ts
+- [`MetricsEngagement`](../../../src/types/metrics/engagement.ts)
+- [`MetricsEngagementResponse`](../../../src/types/metrics/engagement.ts)
 
-  **Performance type declarations**
+**Performance type declarations**
 
-  <<< @/snippets/metrics-performance.ts
-  <<< @/snippets/metrics-performance-response.ts
+- [`MetricsPerformance`](../../../src/types/metrics/performance.ts)
+- [`MetricsPerformanceResponse`](../../../src/types/metrics/performance.ts)
 
-  **Recipient Behaviour type declarations**
+**Recipient Behaviour type declarations**
 
-  <<< @/snippets/metrics-recipient-behaviour.ts
-  <<< @/snippets/metrics-recipient-behaviour-response.ts
+- [`MetricsRecipientBehaviour`](../../../src/types/metrics/recipient-behaviour.ts)
+- [`MetricsRecipientBehaviourResponse`](../../../src/types/metrics/recipient-behaviour.ts)
 
-  **Volume type declarations**
+**Volume type declarations**
 
-  <<< @/snippets/metrics-volume.ts
-  <<< @/snippets/metrics-volume-response.ts
+- [`MetricsVolume`](../../../src/types/metrics/volume.ts)
+- [`MetricsVolumeResponse`](../../../src/types/metrics/volume.ts)
 
-  **Usage type declarations**
+**Usage type declarations**
 
-  <<< @/snippets/metrics-usage-response.ts
+- [`MetricsUsageResponse`](../../../src/types/metrics/usage.ts)
 
-  **Senders type declarations**
+**Senders type declarations**
 
-  <<< @/snippets/metrics-senders-type.ts
-  <<< @/snippets/metrics-senders-options.ts
-  <<< @/snippets/metrics-senders.ts
-  <<< @/snippets/metrics-senders-response.ts
-</details>
+- [`MetricsSendersType`](../../../src/types/metrics/senders.ts)
+- [`MetricsSendersOptions`](../../../src/types/metrics/senders.ts)
+- [`MetricsSenders`](../../../src/types/metrics/senders.ts)
+- [`MetricsSendersResponse`](../../../src/types/metrics/senders.ts)

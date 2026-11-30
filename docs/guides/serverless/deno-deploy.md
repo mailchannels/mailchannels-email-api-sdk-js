@@ -2,10 +2,7 @@
 
 Send emails using [Deno Deploy](https://deno.com/deploy) and the MailChannels Node.js SDK.
 
-<DeployTo
-  platform="deno"
-  path="/examples/serverless/deno-deploy"
-/>
+[![Deploy on Deno](https://deno.com/button)](https://app.deno.com/new?clone=https://github.com/mailchannels/mailchannels-email-api-sdk-js&path=/examples/serverless/deno-deploy)
 
 ## Prerequisites
 
@@ -20,7 +17,9 @@ Go to [deno.com/deploy](https://deno.com/deploy) and create a new Deno Deploy pr
 
 Edit the `main.ts` file and add the following code:
 
-```ts [main.ts]
+**main.ts**
+
+```ts
 import { MailChannels } from 'npm:@mailchannels/sdk'
 
 const mailchannels = new MailChannels('your-api-key')

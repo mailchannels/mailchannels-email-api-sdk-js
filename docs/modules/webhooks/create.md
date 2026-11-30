@@ -1,9 +1,4 @@
----
-title: Create
-titleTemplate: 📢 Webhooks
----
-
-# Create<llm-exclude> <Badge type="info">method</Badge> <Badge><a href="/modules/webhooks">📢 Webhooks</a></Badge></llm-exclude>
+# Create
 
 Enrolls the user to receive event notifications via webhooks.
 
@@ -23,8 +18,9 @@ afterwards and call `webhooks.update()` if the threshold is missing.
 
 ## Usage
 
-::: code-group
-```ts [modular.ts]
+### Modular
+
+```ts
 import { MailChannelsClient, Webhooks } from '@mailchannels/sdk'
 
 const mailchannels = new MailChannelsClient('your-api-key')
@@ -35,7 +31,9 @@ const { success, error } = await webhooks.create('https://example.com/webhook', 
 })
 ```
 
-```ts [full.ts]
+### Full
+
+```ts
 import { MailChannels } from '@mailchannels/sdk'
 
 const mailchannels = new MailChannels('your-api-key')
@@ -44,32 +42,30 @@ const { success, error } = await mailchannels.webhooks.create('https://example.c
   failureThreshold: 1
 })
 ```
-:::
 
 ## Params
 
-- `endpoint` `string` <Badge type="danger">required</Badge>: The URL to receive event notifications.
-  Must be no longer than `8000` characters.
-- `options` `WebhooksCreateOptions` <Badge type="info">optional</Badge>: The options for webhook
-  creation.
-  - `failureThreshold` `number | null` <Badge type="info">optional</Badge>: The number of
-    consecutive failed deliveries to this webhook before a failure alert is triggered. Must be 1 or
-    greater to enable failure alerts. If omitted, `null`, or `0`, no failure threshold is set for
-    the webhook.
+- `endpoint` `string` **required**: The URL to receive event notifications. Must be no longer than
+  `8000` characters.
+- `options` `WebhooksCreateOptions` **optional**: The options for webhook creation.
+  - `failureThreshold` `number | null` **optional**: The number of consecutive failed deliveries to
+    this webhook before a failure alert is triggered. Must be 1 or greater to enable failure alerts.
+    If omitted, `null`, or `0`, no failure threshold is set for the webhook.
 
 ## Response
 
-- `success` `boolean` <Badge>guaranteed</Badge>: Whether the operation was successful.
-<!-- @include: ../_parts/error-response.md -->
+- `success` `boolean` **guaranteed**: Whether the operation was successful.
+
+[Error response](../_parts/error-response.md)
 
 ## Type declarations
 
 **Signature**
 
-<<< @/snippets/webhooks-method-create.ts
-<<< @/snippets/webhooks-create-options.ts
+- [`Webhooks.create()`](../../../src/modules/webhooks/index.ts)
+- [`WebhooksCreateOptions`](../../../src/types/webhooks/create.ts)
 
 **Response type declarations**
 
-<<< @/snippets/error-response.ts
-<<< @/snippets/success-response.ts
+- [`ErrorResponse`](../../../src/types/responses.ts)
+- [`SuccessResponse`](../../../src/types/responses.ts)

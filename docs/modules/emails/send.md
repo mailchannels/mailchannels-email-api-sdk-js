@@ -1,16 +1,12 @@
----
-title: Send
-titleTemplate: 📧 Emails
----
-
-# Send<llm-exclude> <Badge type="info">method</Badge> <Badge><a href="/modules/emails">📧 Emails</a></Badge></llm-exclude>
+# Send
 
 Sends an email message to one or more recipients.
 
 ## Usage
 
-::: code-group
-```ts [modular.ts]
+### Modular
+
+```ts
 import { MailChannelsClient, Emails } from '@mailchannels/sdk'
 
 const mailchannels = new MailChannelsClient('your-api-key')
@@ -21,11 +17,13 @@ const { data, error } = await emails.send({
   to: 'to@example.com',
   subject: 'Your subject',
   html: '<p>Your email content</p>',
-  text: 'Your email content',
+  text: 'Your email content'
 })
 ```
 
-```ts [full.ts]
+### Full
+
+```ts
 import { MailChannels } from '@mailchannels/sdk'
 
 const mailchannels = new MailChannels('your-api-key')
@@ -35,10 +33,9 @@ const { data, error } = await mailchannels.emails.send({
   to: 'to@example.com',
   subject: 'Your subject',
   html: '<p>Your email content</p>',
-  text: 'Your email content',
+  text: 'Your email content'
 })
 ```
-:::
 
 Every supplied email address is validated before sending. If any address in a list is invalid, the
 entire send is rejected.
@@ -47,7 +44,9 @@ entire send is rejected.
 
 To include attachments in your email, add an `attachments` array property to your send request.
 
-```ts [send-attachments.ts]
+**send-attachments.ts**
+
+```ts
 import { MailChannels } from '@mailchannels/sdk'
 
 const mailchannels = new MailChannels('your-api-key')
@@ -59,102 +58,108 @@ const { data, error } = await mailchannels.emails.send({
   html: '<p>Hello World</p>',
   attachments: [
     {
-      type: "image/png",
-      filename: "logo.png",
-      content: "iVBORw0KGgoAAAANSUhEUgAAAKIAAA... (truncated for brevity)"
+      type: 'image/png',
+      filename: 'logo.png',
+      content: 'iVBORw0KGgoAAAANSUhEUgAAAKIAAA... (truncated for brevity)'
     }
   ]
 })
 ```
 
-Alternatively, the SDK provides `Attachment` helper methods to create attachments from various sources, such as byte arrays, buffers and blobs. This can be especially useful when dealing with file uploads or fetching files from remote URLs or storage services.
+Alternatively, the SDK provides `Attachment` helper methods to create attachments from various
+sources, such as byte arrays, buffers and blobs. This can be especially useful when dealing with
+file uploads or fetching files from remote URLs or storage services.
 
-| Function                | Description                                       |
-| ----------------------- | ------------------------------------------------- |
-| `Attachment.fromBytes`  | Creates an attachment from a byte array or buffer |
-| `Attachment.fromBlob`   | Creates an attachment from a `Blob`               |
+| Function               | Description                                       |
+| ---------------------- | ------------------------------------------------- |
+| `Attachment.fromBytes` | Creates an attachment from a byte array or buffer |
+| `Attachment.fromBlob`  | Creates an attachment from a `Blob`               |
 
 For example, to send an email with attachments from remote URLs:
 
-::: code-group
-```ts [attachment-remote-array-buffer.ts]
+**attachment-remote-array-buffer.ts**
+
+```ts
 import { Attachment, MailChannels } from '@mailchannels/sdk'
 
 const mailchannels = new MailChannels('your-api-key')
 
-const fileData = await fetch("https://picsum.photos/id/1/50/50").then(res => res.arrayBuffer());
+const fileData = await fetch('https://picsum.photos/id/1/50/50').then((res) => res.arrayBuffer())
 
 const { data, error } = await mailchannels.emails.send({
   from: 'Name <from@example.com>',
   to: 'to@example.com',
   subject: 'Test email',
   html: '<p>Hello World</p>',
-  attachments: [
-    Attachment.fromBytes(fileData, { filename: "test-image-1.jpg" })
-  ]
+  attachments: [Attachment.fromBytes(fileData, { filename: 'test-image-1.jpg' })]
 })
 ```
 
-```ts [attachment-remote-blob.ts]
+**attachment-remote-blob.ts**
+
+```ts
 import { Attachment, MailChannels } from '@mailchannels/sdk'
 
 const mailchannels = new MailChannels('your-api-key')
 
-const fileBlob = await fetch("https://picsum.photos/id/1/50/50").then(res => res.blob());
+const fileBlob = await fetch('https://picsum.photos/id/1/50/50').then((res) => res.blob())
 
 const { data, error } = await mailchannels.emails.send({
   from: 'Name <from@example.com>',
   to: 'to@example.com',
   subject: 'Test email',
   html: '<p>Hello World</p>',
-  attachments: [
-    Attachment.fromBlob(fileBlob, { filename: "test-image-1.jpg" })
-  ]
+  attachments: [Attachment.fromBlob(fileBlob, { filename: 'test-image-1.jpg' })]
 })
 ```
-:::
 
 ## Params
 
-<!-- @include: ../_parts/emails-send-params.md -->
+[Email send parameters](../_parts/emails-send-params.md)
 
 ## Response
 
-- `data` `object | null` <Badge type="warning">nullable</Badge>
-  - `rendered` `string[]` <Badge type="info">optional</Badge>: Fully rendered message if `dryRun` was set to `true`. A string representation of a rendered message.
-  - `requestId` `string` <Badge type="info">optional</Badge>: The Request ID is a unique identifier generated by the service to track the HTTP request. It will also be included in all webhooks for reference.
-  - `results` `object` <Badge type="info">optional</Badge>:
-    - `index` `number` <Badge>guaranteed</Badge>: The index of the personalization in the request. Starts at 0.
-    - `messageId` `string` <Badge>guaranteed</Badge>: The Message ID is a unique identifier generated by the service. Each personalization has a distinct Message ID, which is also used in the `Message-Id` header and included in webhooks.
-    - `reason` `string` <Badge type="info">optional</Badge>: A human-readable explanation of the status.
-    - `status` `"sent" | "failed"` <Badge>guaranteed</Badge>: The status of the message. Note that 'sent' is a temporary status; the final status will be provided through webhooks, if configured.
-<!-- @include: ../_parts/error-response.md -->
+- `data` `object | null` **nullable**
+  - `rendered` `string[]` **optional**: Fully rendered message if `dryRun` was set to `true`. A
+    string representation of a rendered message.
+  - `requestId` `string` **optional**: The Request ID is a unique identifier generated by the
+    service to track the HTTP request. It will also be included in all webhooks for reference.
+  - `results` `object` **optional**:
+    - `index` `number` **guaranteed**: The index of the personalization in the request. Starts at 0.
+    - `messageId` `string` **guaranteed**: The Message ID is a unique identifier generated by the
+      service. Each personalization has a distinct Message ID, which is also used in the
+      `Message-Id` header and included in webhooks.
+    - `reason` `string` **optional**: A human-readable explanation of the status.
+    - `status` `"sent" | "failed"` **guaranteed**: The status of the message. Note that 'sent' is a
+      temporary status; the final status will be provided through webhooks, if configured.
+
+[Error response](../_parts/error-response.md)
 
 ## Type declarations
 
 **Signature**
 
-<<< @/snippets/emails-method-send.ts
+- [`Emails.send()`](../../../src/modules/emails/index.ts)
 
 **Response type declarations**
 
-<<< @/snippets/error-response.ts
-<<< @/snippets/data-response.ts
-<<< @/snippets/success-response.ts
+- [`ErrorResponse`](../../../src/types/responses.ts)
+- [`DataResponse`](../../../src/types/responses.ts)
+- [`SuccessResponse`](../../../src/types/responses.ts)
 
 **Send type declarations**
 
-<<< @/snippets/emails-send-recipient.ts
-<<< @/snippets/emails-send-recipient-input.ts
-<<< @/snippets/emails-send-dkim.ts
-<<< @/snippets/emails-send-personalization.ts
-<<< @/snippets/emails-send-attachment.ts
-<<< @/snippets/emails-send-tracking.ts
-<<< @/snippets/emails-send-template-type.ts
-<<< @/snippets/emails-send-template-value.ts
-<<< @/snippets/emails-send-template.ts
-<<< @/snippets/emails-send-options-base.ts
-<<< @/snippets/emails-send-target-options.ts
-<<< @/snippets/emails-send-content.ts
-<<< @/snippets/emails-send-options.ts
-<<< @/snippets/emails-send-response.ts
+- [`EmailsSendRecipient`](../../../src/types/emails/send.ts)
+- [`EmailsSendRecipientInput`](../../../src/types/emails/send.ts)
+- [`EmailsSendDkim`](../../../src/types/emails/send.ts)
+- [`EmailsSendPersonalization`](../../../src/types/emails/send.ts)
+- [`EmailsSendAttachment`](../../../src/types/emails/send.ts)
+- [`EmailsSendTracking`](../../../src/types/emails/send.ts)
+- [`EmailsSendTemplateType`](../../../src/types/emails/send.ts)
+- [`EmailsSendTemplateValue`](../../../src/types/emails/send.ts)
+- [`EmailsSendTemplate`](../../../src/types/emails/send.ts)
+- [`EmailsSendOptionsBase`](../../../src/types/emails/send.ts)
+- [`EmailsSendTargetOptions`](../../../src/types/emails/send.ts)
+- [`EmailsSendContent`](../../../src/types/emails/send.ts)
+- [`EmailsSendOptions`](../../../src/types/emails/send.ts)
+- [`EmailsSendResponse`](../../../src/types/emails/send.ts)

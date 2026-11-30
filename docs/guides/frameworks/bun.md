@@ -11,17 +11,24 @@ Send emails using [Bun](https://bun.sh/) and the MailChannels Node.js SDK.
 
 Add the `@mailchannels/sdk` package dependency to your Bun project.
 
-::: code-group
-```sh [bun]
-bun add @mailchannels/sdk
+```sh
+# npm
+npm i @mailchannels/sdk
+
+# yarn
+yarn add @mailchannels/sdk
+
+# pnpm
+pnpm add @mailchannels/sdk
 ```
-:::
 
 ## 2. Configure your API key
 
 Add your MailChannels API key to your `.env` file.
 
-```sh [.env]
+**.env**
+
+```sh
 MAILCHANNELS_API_KEY=your-api-key
 ```
 
@@ -31,7 +38,9 @@ Register a `/api/send` [Route handler](https://bun.sh/docs/runtime/http/server) 
 
 Use the `html` property to send an email with HTML content.
 
-```ts [src/index.ts]
+**src/index.ts**
+
+```ts
 import { MailChannels } from '@mailchannels/sdk'
 
 const mailchannels = new MailChannels(process.env.MAILCHANNELS_API_KEY as string)

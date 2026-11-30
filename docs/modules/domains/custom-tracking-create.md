@@ -1,21 +1,21 @@
----
-title: Create Custom Tracking Domain
-titleTemplate: 🌐 Domains
----
+# Create Custom Tracking Domain
 
-# Create Custom Tracking Domain<llm-exclude> <Badge type="info">method</Badge> <Badge><a href="/modules/domains">🌐 Domains</a></Badge></llm-exclude>
-
-Register a custom branded domain for click tracking, open tracking, or unsubscribe handling. By default, MailChannels uses shared domains for these links. Using a custom domain improves brand consistency by replacing shared domains with your own (e.g., `click.example.com`). Once registered, select the domain at send time using its `name`.
+Register a custom branded domain for click tracking, open tracking, or unsubscribe handling. By
+default, MailChannels uses shared domains for these links. Using a custom domain improves brand
+consistency by replacing shared domains with your own (e.g., `click.example.com`). Once registered,
+select the domain at send time using its `name`.
 
 Before registration completes, two DNS records must be in place:
 
-1. A TXT record at `_mailchannels-verify.<hostname>` containing the verification token (returned when DNS setup is required).
+1. A TXT record at `_mailchannels-verify.<hostname>` containing the verification token (returned
+   when DNS setup is required).
 2. A CNAME record at `<hostname>` pointing to `links.mailchannels.net`.
 
 ## Usage
 
-::: code-group
-```ts [modular.ts]
+### Modular
+
+```ts
 import { MailChannelsClient, Domains } from '@mailchannels/sdk'
 
 const mailchannels = new MailChannelsClient('your-api-key')
@@ -33,13 +33,14 @@ if (error) {
 
 if (data.dnsSetupRequired) {
   // DNS setup required fields available here
-}
-else {
+} else {
   // Domain fields available here
 }
 ```
 
-```ts [full.ts]
+### Full
+
+```ts
 import { MailChannels } from '@mailchannels/sdk'
 
 const mailchannels = new MailChannels('your-api-key')
@@ -56,57 +57,64 @@ if (error) {
 
 if (data.dnsSetupRequired) {
   // DNS setup required fields available here
-}
-else {
+} else {
   // Domain fields available here
 }
 ```
-:::
 
 ## Params
 
-- `name` `string` <Badge type="danger">required</Badge>: A unique label used to select this domain at message send time.
+- `name` `string` **required**: A unique label used to select this domain at message send time.
   > [!IMPORTANT]
   > Maximum length is `64` characters. Must match the pattern `^[a-z0-9-]+$`.
-- `hostname` `string` <Badge type="danger">required</Badge>: The hostname to register as a custom tracking domain. The hostname must have a CNAME record pointing to `links.mailchannels.net`.
-- `scope` `DomainsCustomTrackingScope` <Badge type="danger">required</Badge>: The event type this domain handles (`click`, `open`, `unsubscribe`).
+- `hostname` `string` **required**: The hostname to register as a custom tracking domain. The
+  hostname must have a CNAME record pointing to `links.mailchannels.net`.
+- `scope` `DomainsCustomTrackingScope` **required**: The event type this domain handles (`click`,
+  `open`, `unsubscribe`).
 
 ## Response
 
-- `data` `DomainsCustomTrackingWithDnsSetupRequired | null` <Badge type="warning">nullable</Badge>: The created domain or DNS verification info when pending.
+- `data` `DomainsCustomTrackingWithDnsSetupRequired | null` **nullable**: The created domain or DNS
+  verification info when pending.
   - When DNS setup is complete:
-    - `dnsSetupRequired` `false` <Badge>guaranteed</Badge>: Whether DNS setup is required for this domain.
-    - `name` `string` <Badge>guaranteed</Badge>: The label for this custom tracking domain.
-    - `hostname` `string` <Badge>guaranteed</Badge>: The registered domain hostname.
-    - `scope` `DomainsCustomTrackingScope` <Badge>guaranteed</Badge>: The event type this domain handles (`click`, `open`, `unsubscribe`).
-    - `status` `"active" | "disabled"` <Badge>guaranteed</Badge>: Current status of the custom tracking domain.
-    - `createdAt` `string` <Badge>guaranteed</Badge>: ISO 8601 timestamp when the domain was registered.
+    - `dnsSetupRequired` `false` **guaranteed**: Whether DNS setup is required for this domain.
+    - `name` `string` **guaranteed**: The label for this custom tracking domain.
+    - `hostname` `string` **guaranteed**: The registered domain hostname.
+    - `scope` `DomainsCustomTrackingScope` **guaranteed**: The event type this domain handles
+      (`click`, `open`, `unsubscribe`).
+    - `status` `"active" | "disabled"` **guaranteed**: Current status of the custom tracking domain.
+    - `createdAt` `string` **guaranteed**: ISO 8601 timestamp when the domain was registered.
   - When DNS setup is required:
-    - `dnsSetupRequired` `true` <Badge>guaranteed</Badge>: Whether DNS setup is required for this domain.
-    - `token` `string` <Badge type="info">optional</Badge>: UUID v4 nonce; also the TXT record value to set. Present only when TXT ownership verification is pending.
-    - `txtRecordName` `string` <Badge type="info">optional</Badge>: Fully-qualified DNS TXT record name to add. Present only when TXT ownership verification is pending.
-    - `txtRecordValue` `string` <Badge type="info">optional</Badge>: Value for the DNS TXT record. Present only when TXT ownership verification is pending.
-    - `instructions` `string` <Badge type="info">optional</Badge>: Human-readable guidance for the DNS records that must be in place before retrying.
-<!-- @include: ../_parts/error-response.md -->
+    - `dnsSetupRequired` `true` **guaranteed**: Whether DNS setup is required for this domain.
+    - `token` `string` **optional**: UUID v4 nonce; also the TXT record value to set. Present only
+      when TXT ownership verification is pending.
+    - `txtRecordName` `string` **optional**: Fully-qualified DNS TXT record name to add. Present
+      only when TXT ownership verification is pending.
+    - `txtRecordValue` `string` **optional**: Value for the DNS TXT record. Present only when TXT
+      ownership verification is pending.
+    - `instructions` `string` **optional**: Human-readable guidance for the DNS records that must be
+      in place before retrying.
+
+[Error response](../_parts/error-response.md)
 
 ## Type declarations
 
 **Signature**
 
-<<< @/snippets/domains-custom-tracking-method-create.ts
+- [`DomainsCustomTracking.create()`](../../../src/modules/domains/custom-tracking.ts)
 
 **Response type declarations**
 
-<<< @/snippets/error-response.ts
-<<< @/snippets/data-response.ts
+- [`ErrorResponse`](../../../src/types/responses.ts)
+- [`DataResponse`](../../../src/types/responses.ts)
 
 **Custom Tracking Domain type declarations**
 
-<<< @/snippets/domains-custom-tracking-scope.ts
-<<< @/snippets/domains-custom-tracking-domain.ts
+- [`DomainsCustomTrackingScope`](../../../src/types/domains/custom-tracking-create.ts)
+- [`DomainsCustomTrackingDomain`](../../../src/types/domains/custom-tracking-create.ts)
 
 **Create Custom Tracking Domain type declarations**
 
-<<< @/snippets/domains-custom-tracking-dns-setup-required.ts
-<<< @/snippets/domains-custom-tracking-with-dns-setup-required.ts
-<<< @/snippets/domains-custom-tracking-create-response.ts
+- [`DomainsCustomTrackingDnsSetupRequired`](../../../src/types/domains/custom-tracking-create.ts)
+- [`DomainsCustomTrackingWithDnsSetupRequired`](../../../src/types/domains/custom-tracking-create.ts)
+- [`DomainsCustomTrackingCreateResponse`](../../../src/types/domains/custom-tracking-create.ts)

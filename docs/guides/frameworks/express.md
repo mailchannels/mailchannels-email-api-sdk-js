@@ -11,43 +11,37 @@ Send emails using [Express](https://expressjs.com/) and the MailChannels Node.js
 
 Add the `@mailchannels/sdk` package dependency to your Express project.
 
-::: code-group
-```sh [npm]
+```sh
+# npm
 npm i @mailchannels/sdk
-```
 
-```sh [yarn]
+# yarn
 yarn add @mailchannels/sdk
-```
 
-```sh [pnpm]
+# pnpm
 pnpm add @mailchannels/sdk
 ```
-
-```sh [bun]
-bun add @mailchannels/sdk
-```
-
-```sh [deno]
-deno add npm:@mailchannels/sdk
-```
-:::
 
 ## 2. Configure your API key
 
 Add your MailChannels API key to your `.env` file.
 
-```sh [.env]
+**.env**
+
+```sh
 MAILCHANNELS_API_KEY=your-api-key
 ```
 
 ## 3. Send email using HTML
 
-Register a `/api/send` [Route handler](https://expressjs.com/en/guide/routing.html) for your Express app.
+Register a `/api/send` [Route handler](https://expressjs.com/en/guide/routing.html) for your Express
+app.
 
 Use the `html` property to send an email with HTML content.
 
-```ts [src/app.ts]
+**src/app.ts**
+
+```ts
 import express from 'express'
 import type { Request, Response } from 'express'
 import { MailChannels } from '@mailchannels/sdk'

@@ -1,18 +1,16 @@
----
-outline: deep
----
-
 # Getting Started
 
 Getting started with `@mailchannels/sdk`
 
 ## Overview
 
-<!-- @include: ../README.md#overview -->
+This library provides a simple way to interact with the
+[MailChannels Email API](https://docs.mailchannels.com/email-api). It is written in TypeScript and
+can be used in both JavaScript and TypeScript projects and in different runtimes.
 
 ## Features
 
-<!-- @include: ../README.md#features -->
+[SDK features](../README.md#features)
 
 ## Prerequisites
 
@@ -23,27 +21,16 @@ Getting started with `@mailchannels/sdk`
 
 Add `@mailchannels/sdk` dependency to your project
 
-::: code-group
-```sh [npm]
+```sh
+# npm
 npm i @mailchannels/sdk
-```
 
-```sh [yarn]
+# yarn
 yarn add @mailchannels/sdk
-```
 
-```sh [pnpm]
+# pnpm
 pnpm add @mailchannels/sdk
 ```
-
-```sh [bun]
-bun add @mailchannels/sdk
-```
-
-```sh [deno]
-deno add npm:@mailchannels/sdk
-```
-:::
 
 ## Quick Start
 
@@ -56,7 +43,7 @@ This library can be used in two ways:
 
 In this example, we import the whole library and use the `MailChannels` class to send an email.
 
-```ts {1}
+```ts
 import { MailChannels } from '@mailchannels/sdk'
 
 const mailchannels = new MailChannels('your-api-key')
@@ -69,13 +56,14 @@ const { data, error } = await mailchannels.emails.send({
 })
 ```
 
-This approach is useful when building an application on top of MailChannels and you need to use all or multiple modules from the library.
+This approach is useful when building an application on top of MailChannels and you need to use all
+or multiple modules from the library.
 
 ### Importing only the modules you need
 
 In this example, we import the `MailChannelsClient` and the `Emails` module to send an email.
 
-```ts {1}
+```ts
 import { MailChannelsClient, Emails } from '@mailchannels/sdk'
 
 const mailchannels = new MailChannelsClient('your-api-key')
@@ -89,11 +77,13 @@ const { data, error } = await emails.send({
 })
 ```
 
-This approach is tree-shakable and is useful when you only need to use specific modules from the library and want to reduce the bundle size of your application.
+This approach is tree-shakable and is useful when you only need to use specific modules from the
+library and want to reduce the bundle size of your application.
 
 ### Client Options
 
-Both `MailChannels` and `MailChannelsClient` accept an optional second argument to configure the client.
+Both `MailChannels` and `MailChannelsClient` accept an optional second argument to configure the
+client.
 
 ```ts
 import { MailChannels } from '@mailchannels/sdk'
@@ -107,10 +97,9 @@ const mailchannels = new MailChannels('your-api-key', {
 })
 ```
 
-<div class="vp-doc _modules">
-
-- `baseUrl` `string` <Badge type="info">optional</Badge>: Override the MailChannels client base URL. Useful for local testing against a [simulator](/simulator).
-- `retry` `number | false` <Badge type="info">optional</Badge>: Number of times to retry a request on failure.
+- `baseUrl` `string` **optional**: Override the MailChannels client base URL. Useful for local
+  testing against a [simulator](./simulator.md).
+- `retry` `number | false` **optional**: Number of times to retry a request on failure.
   > [!NOTE]
   > Retries apply only to the following status codes:
   >
@@ -118,19 +107,23 @@ const mailchannels = new MailChannels('your-api-key', {
   >
   > Network errors are also retried when retries remain. For GET requests, this includes timeouts
   > and other body-read failures after a `2xx` response or a retryable HTTP status.
-- `timeout` `number | false` <Badge type="info">optional</Badge>: Request timeout per attempt in milliseconds. Set to `false` or `0` to disable timeout handling. Default is `120000` (120 seconds/2 minutes).
-- `retryOnTimeout` `boolean` <Badge type="info">optional</Badge>: Enables retries on SDK timeouts. Defaults to `false`. A GET can retry a body-read timeout after a `2xx` or retryable HTTP status with either setting. Both cases require a remaining `retry` budget. Retrying a timed-out write can duplicate an operation the server already accepted.
-- `signal` `AbortSignal` <Badge type="info">optional</Badge>: Cancels requests made by the client and stops further retries.
-
-</div>
+- `timeout` `number | false` **optional**: Request timeout per attempt in milliseconds. Set to
+  `false` or `0` to disable timeout handling. Default is `120000` (120 seconds/2 minutes).
+- `retryOnTimeout` `boolean` **optional**: Enables retries on SDK timeouts. Defaults to `false`. A
+  GET can retry a body-read timeout after a `2xx` or retryable HTTP status with either setting. Both
+  cases require a remaining `retry` budget. Retrying a timed-out write can duplicate an operation
+  the server already accepted.
+- `signal` `AbortSignal` **optional**: Cancels requests made by the client and stops further
+  retries.
 
 **Type declaration**
 
-<<< @/snippets/mail-channels-client-options.ts
+- [`MailChannelsClientOptions`](../src/types/client.ts)
 
 ### Error handling
 
-All methods in this SDK return an object with both `data` and `error` properties to avoid throwing exceptions, making error handling more predictable and easier to manage.
+All methods in this SDK return an object with both `data` and `error` properties to avoid throwing
+exceptions, making error handling more predictable and easier to manage.
 
 **Success case:**
 
@@ -142,10 +135,11 @@ All methods in this SDK return an object with both `data` and `error` properties
 - `data`: Will be `null`
 - `error`: Contains an `ErrorResponse` object with the following properties:
   - `message`: A human-readable description of the error
-  - `statusCode`: The HTTP status code from the API (e.g., `400`, `404`), or `null` if the error is not related to an HTTP request
+  - `statusCode`: The HTTP status code from the API (e.g., `400`, `404`), or `null` if the error is
+    not related to an HTTP request
   - `type`: A string identifier for the type of error
 
-```ts {5,13-15,18}
+```ts
 import { MailChannels } from '@mailchannels/sdk'
 
 const mailchannels = new MailChannels('your-api-key')
@@ -168,4 +162,4 @@ console.log({ data })
 
 ## Naming Conventions
 
-<!-- @include: ../README.md#naming-conventions -->
+[Naming conventions](../README.md#naming-conventions)

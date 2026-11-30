@@ -1,16 +1,13 @@
----
-title: List DKIM Keys
-titleTemplate: 🌐 Domains
----
+# List DKIM Keys
 
-# List DKIM Keys<llm-exclude> <Badge type="info">method</Badge> <Badge><a href="/modules/domains">🌐 Domains</a></Badge></llm-exclude>
-
-Search for DKIM keys by domain, with optional filters. If selector is provided, at most one key will be returned.
+Search for DKIM keys by domain, with optional filters. If selector is provided, at most one key will
+be returned.
 
 ## Usage
 
-::: code-group
-```ts [modular.ts]
+### Modular
+
+```ts
 import { MailChannelsClient, Domains } from '@mailchannels/sdk'
 
 const mailchannels = new MailChannelsClient('your-api-key')
@@ -21,7 +18,9 @@ const { data, error } = await domains.dkim.list('example.com', {
 })
 ```
 
-```ts [full.ts]
+### Full
+
+```ts
 import { MailChannels } from '@mailchannels/sdk'
 
 const mailchannels = new MailChannels('your-api-key')
@@ -30,57 +29,64 @@ const { data, error } = await mailchannels.domains.dkim.list('example.com', {
   includeDnsRecord: true
 })
 ```
-:::
 
 ## Params
 
-- `domain` `string` <Badge type="danger">required</Badge>: The domain to get the DKIM keys for.
-- `options` `DomainsDkimListOptions` <Badge type="info">optional</Badge>: Optional filter options.
-  - `selector` `string` <Badge type="info">optional</Badge>: Selector to filter keys by. Must be a maximum of 63 characters.
-  - `status` `"active" | "revoked" | "retired" | "rotated"` <Badge type="info">optional</Badge>: Status to filter keys by.
+- `domain` `string` **required**: The domain to get the DKIM keys for.
+- `options` `DomainsDkimListOptions` **optional**: Optional filter options.
+  - `selector` `string` **optional**: Selector to filter keys by. Must be a maximum of 63
+    characters.
+  - `status` `"active" | "revoked" | "retired" | "rotated"` **optional**: Status to filter keys by.
     > [!TIP]
     > Possible values: `active`, `revoked`, `retired`, `rotated`.
-  - `offset` `number` <Badge type="info">optional</Badge>: Number of results to skip from the start. Must be a positive integer. Defaults to `0`.
-  - `limit` `number` <Badge type="info">optional</Badge>: Maximum number of keys to return. Maximum is `100` and minimum is `1`. Defaults to `10`.
-  - `includeDnsRecord` `boolean` <Badge type="info">optional</Badge>: If `true`, includes the suggested DKIM DNS record for each returned key. Defaults to `false`.
+  - `offset` `number` **optional**: Number of results to skip from the start. Must be a positive
+    integer. Defaults to `0`.
+  - `limit` `number` **optional**: Maximum number of keys to return. Maximum is `100` and minimum is
+    `1`. Defaults to `10`.
+  - `includeDnsRecord` `boolean` **optional**: If `true`, includes the suggested DKIM DNS record for
+    each returned key. Defaults to `false`.
 
 ## Response
 
-- `data` `Optional<DomainsDkimKey, "dnsRecords">[] | null` <Badge type="warning">nullable</Badge>: List of keys matching the filter. Empty if no keys match the filter.
-  - `algorithm` `string` <Badge>guaranteed</Badge>: Algorithm used for the key pair.
-  - `createdAt` `string` <Badge type="info">optional</Badge>: Timestamp when the key pair was created.
-  - `dnsRecords` `object[]` <Badge type="info">optional</Badge>: Suggested DNS records for the DKIM key. Only included if `includeDnsRecord` is `true`.
-    - `name` `string` <Badge>guaranteed</Badge>
-    - `type` `string` <Badge>guaranteed</Badge>
-    - `value` `string` <Badge>guaranteed</Badge>
-  - `domain` `string` <Badge>guaranteed</Badge>: Domain associated with the key pair.
-  - `gracePeriodExpiresAt` `string` <Badge type="info">optional</Badge>: UTC timestamp after which you can no longer use the rotated key for signing.
-  - `length` `1024 | 2048 | 3072 | 4096` <Badge>guaranteed</Badge>: Key length in bits.
-  - `publicKey` `string` <Badge>guaranteed</Badge>
-  - `retiresAt` `string` <Badge type="info">optional</Badge>: UTC timestamp when a rotated key pair is retired.
-  - `selector` `string` <Badge>guaranteed</Badge>: Selector assigned to the key pair.
-  - `status` `"active" | "revoked" | "retired" | "rotated"` <Badge>guaranteed</Badge>: Status of the key.
-  - `statusModifiedAt` `string` <Badge type="info">optional</Badge>: Timestamp when the key was last modified.
-<!-- @include: ../_parts/error-response.md -->
+- `data` `Optional<DomainsDkimKey, "dnsRecords">[] | null` **nullable**: List of keys matching the
+  filter. Empty if no keys match the filter.
+  - `algorithm` `string` **guaranteed**: Algorithm used for the key pair.
+  - `createdAt` `string` **optional**: Timestamp when the key pair was created.
+  - `dnsRecords` `object[]` **optional**: Suggested DNS records for the DKIM key. Only included if
+    `includeDnsRecord` is `true`.
+    - `name` `string` **guaranteed**
+    - `type` `string` **guaranteed**
+    - `value` `string` **guaranteed**
+  - `domain` `string` **guaranteed**: Domain associated with the key pair.
+  - `gracePeriodExpiresAt` `string` **optional**: UTC timestamp after which you can no longer use
+    the rotated key for signing.
+  - `length` `1024 | 2048 | 3072 | 4096` **guaranteed**: Key length in bits.
+  - `publicKey` `string` **guaranteed**
+  - `retiresAt` `string` **optional**: UTC timestamp when a rotated key pair is retired.
+  - `selector` `string` **guaranteed**: Selector assigned to the key pair.
+  - `status` `"active" | "revoked" | "retired" | "rotated"` **guaranteed**: Status of the key.
+  - `statusModifiedAt` `string` **optional**: Timestamp when the key was last modified.
+
+[Error response](../_parts/error-response.md)
 
 ## Type declarations
 
 **Signature**
 
-<<< @/snippets/domains-dkim-method-list.ts
+- [`DomainsDkim.list()`](../../../src/modules/domains/dkim.ts)
 
 **Response type declarations**
 
-<<< @/snippets/error-response.ts
-<<< @/snippets/data-response.ts
+- [`ErrorResponse`](../../../src/types/responses.ts)
+- [`DataResponse`](../../../src/types/responses.ts)
 
 **DKIM key type declarations**
 
-<<< @/snippets/domains-dkim-key-status.ts
-<<< @/snippets/domains-dkim-key.ts
+- [`DomainsDkimKeyStatus`](../../../src/types/domains/dkim-create.ts)
+- [`DomainsDkimKey`](../../../src/types/domains/dkim-create.ts)
 
 **List DKIM Keys type declarations**
 
-<<< @/snippets/domains-dkim-list-options.ts
-<<< @/snippets/optional.ts
-<<< @/snippets/domains-dkim-list-response.ts
+- [`DomainsDkimListOptions`](../../../src/types/domains/dkim-list.ts)
+- [`Optional`](../../../src/types/domains/dkim-list.ts)
+- [`DomainsDkimListResponse`](../../../src/types/domains/dkim-list.ts)

@@ -1,16 +1,12 @@
----
-title: Get Usage
-titleTemplate: 🪪 Sub-Accounts
----
-
-# Get Usage<llm-exclude> <Badge type="info">method</Badge> <Badge><a href="/modules/sub-accounts">🪪 Sub-Accounts</a></Badge></llm-exclude>
+# Get Usage
 
 Retrieves usage statistics for the specified sub-account during the current billing period.
 
 ## Usage
 
-::: code-group
-```ts [modular.ts]
+### Modular
+
+```ts
 import { MailChannelsClient, SubAccounts } from '@mailchannels/sdk'
 
 const mailchannels = new MailChannelsClient('your-api-key')
@@ -19,40 +15,45 @@ const subAccounts = new SubAccounts(mailchannels)
 const { data, error } = await subAccounts.getUsage('validhandle123')
 ```
 
-```ts [full.ts]
+### Full
+
+```ts
 import { MailChannels } from '@mailchannels/sdk'
 
 const mailchannels = new MailChannels('your-api-key')
 
 const { data, error } = await mailchannels.subAccounts.getUsage('validhandle123')
 ```
-:::
 
 ## Params
 
-- `handle` `string` <Badge type="danger">required</Badge>: The handle of the sub-account to query usage stats for.
+- `handle` `string` **required**: The handle of the sub-account to query usage stats for.
 
 ## Response
 
-- `data` `SubAccountsUsage | null` <Badge type="warning">nullable</Badge>
-  - `endDate` `string` <Badge type="info">optional</Badge>: The end date of the current billing period (ISO 8601 format).
-  - `startDate` `string` <Badge type="info">optional</Badge>: The start date of the current billing period (ISO 8601 format).
-  - `total` `number` <Badge>guaranteed</Badge>: The total usage for the current billing period.
-  - `monthlyLimit` `number` <Badge>guaranteed</Badge>: The effective monthly limit for the current billing period. A limit of zero means the account cannot send any messages. For sub-accounts with no explicit limit set (i.e., -1), the monthly limit for the parent account is returned.
-<!-- @include: ../_parts/error-response.md -->
+- `data` `SubAccountsUsage | null` **nullable**
+  - `endDate` `string` **optional**: The end date of the current billing period (ISO 8601 format).
+  - `startDate` `string` **optional**: The start date of the current billing period (ISO 8601
+    format).
+  - `total` `number` **guaranteed**: The total usage for the current billing period.
+  - `monthlyLimit` `number` **guaranteed**: The effective monthly limit for the current billing
+    period. A limit of zero means the account cannot send any messages. For sub-accounts with no
+    explicit limit set (i.e., -1), the monthly limit for the parent account is returned.
+
+[Error response](../_parts/error-response.md)
 
 ## Type declarations
 
 **Signature**
 
-<<< @/snippets/sub-accounts-method-get-usage.ts
+- [`SubAccounts.getUsage()`](../../../src/modules/sub-accounts/index.ts)
 
 **Response type declarations**
 
-<<< @/snippets/error-response.ts
-<<< @/snippets/data-response.ts
+- [`ErrorResponse`](../../../src/types/responses.ts)
+- [`DataResponse`](../../../src/types/responses.ts)
 
 **Usage type declarations**
 
-<<< @/snippets/sub-accounts-usage.ts
-<<< @/snippets/sub-accounts-usage-response.ts
+- [`SubAccountsUsage`](../../../src/types/sub-accounts/usage.ts)
+- [`SubAccountsUsageResponse`](../../../src/types/sub-accounts/usage.ts)
