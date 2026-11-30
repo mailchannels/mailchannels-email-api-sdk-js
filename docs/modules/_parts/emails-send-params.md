@@ -49,6 +49,10 @@
     >   root headers, the value from personalizations will be used.
     > - **Case sensitivity**: Headers are treated as case-insensitive. If multiple headers differ
     >   only by case, only one will be used, with no guarantee of which one.
+    > - **Size limit**: The combined size of header names and values, in bytes, must not exceed 5
+    >   KB. This applies to the merged headers that actually apply to each personalization (root
+    >   headers plus that personalization's own overrides), not to the root and personalization
+    >   headers checked independently. Requests exceeding it are rejected.
   - `to` `EmailsSendRecipient[] | EmailsSendRecipient | string[] | string` **required**: The
     recipients of the email.
   - `tracking` `EmailsSendTracking` **optional**: Adjust open and click tracking for the message.
