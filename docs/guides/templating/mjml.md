@@ -11,31 +11,38 @@ Use MJML markup as a server-side template to render HTML for emails.
 
 Add the SDK, MJML, and the tools needed to run the TypeScript entry point:
 
-::: code-group
-```sh [npm]
+```sh
+# npm
 npm i @mailchannels/sdk mjml
 npm i -D @types/mjml tsx typescript
-```
 
-```sh [pnpm]
+# yarn
+yarn add @mailchannels/sdk mjml
+yarn add -D @types/mjml tsx typescript
+
+# pnpm
 pnpm add @mailchannels/sdk mjml
 pnpm add -D @types/mjml tsx typescript
 ```
-:::
 
 ## 2. Configure your API key
 
 Add your MailChannels API key to your `.env` file.
 
-```sh [.env]
+**.env**
+
+```sh
 MAILCHANNELS_API_KEY=your-api-key
 ```
 
 ## 3. Create an MJML template
 
-Create an MJML file that describes the structure and styling of your email. MJML compiles this markup into email-compatible HTML.
+Create an MJML file that describes the structure and styling of your email. MJML compiles this
+markup into email-compatible HTML.
 
-```xml [src/email-template.mjml]
+**src/email-template.mjml**
+
+```xml
 <mjml>
   <mj-body>
     <mj-section>
@@ -50,9 +57,12 @@ Create an MJML file that describes the structure and styling of your email. MJML
 
 ## 4. Render and send the email
 
-Read the MJML file, convert it to HTML with `mjml2html`, and pass the rendered HTML to `mailchannels.emails.send`.
+Read the MJML file, convert it to HTML with `mjml2html`, and pass the rendered HTML to
+`mailchannels.emails.send`.
 
-```ts [src/index.ts]
+**src/index.ts**
+
+```ts
 import { readFile } from 'node:fs/promises'
 import { MailChannels } from '@mailchannels/sdk'
 import mjml2html from 'mjml'
@@ -83,7 +93,9 @@ console.info(data)
 
 Add a script that runs the TypeScript entry point with `tsx`:
 
-```json [package.json]
+**package.json**
+
+```json
 {
   "scripts": {
     "send": "tsx src/index.ts"
@@ -93,12 +105,14 @@ Add a script that runs the TypeScript entry point with `tsx`:
 
 Run the script from your project directory:
 
-::: code-group
-```sh [npm]
+**npm**
+
+```sh
 npm run send
 ```
 
-```sh [pnpm]
+**pnpm**
+
+```sh
 pnpm send
 ```
-:::

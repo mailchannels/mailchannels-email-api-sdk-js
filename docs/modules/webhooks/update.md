@@ -1,9 +1,4 @@
----
-title: Update
-titleTemplate: 📢 Webhooks
----
-
-# Update<llm-exclude> <Badge type="info">method</Badge> <Badge><a href="/modules/webhooks">📢 Webhooks</a></Badge></llm-exclude>
+# Update
 
 Updates settings on an enrolled webhook.
 
@@ -12,9 +7,9 @@ remove the threshold and disable failure alerts, use `webhooks.deleteFailureThre
 
 ## Usage
 
-::: code-group
+### Modular
 
-```ts [modular.ts]
+```ts
 import { MailChannelsClient, Webhooks } from '@mailchannels/sdk'
 
 const mailchannels = new MailChannelsClient('your-api-key')
@@ -23,7 +18,9 @@ const webhooks = new Webhooks(mailchannels)
 const { success, error } = await webhooks.update('https://example.com/webhook', 2)
 ```
 
-```ts [full.ts]
+### Full
+
+```ts
 import { MailChannels } from '@mailchannels/sdk'
 
 const mailchannels = new MailChannels('your-api-key')
@@ -31,27 +28,24 @@ const mailchannels = new MailChannels('your-api-key')
 const { success, error } = await mailchannels.webhooks.update('https://example.com/webhook', 2)
 ```
 
-:::
-
 ## Params
 
-- `endpoint` `string` <Badge type="danger">required</Badge>: The URL of the webhook endpoint to
-  update.
-- `failureThreshold` `number` <Badge type="danger">required</Badge>: The new failure threshold for
-  the webhook.
+- `endpoint` `string` **required**: The URL of the webhook endpoint to update.
+- `failureThreshold` `number` **required**: The new failure threshold for the webhook.
 
 ## Response
 
-- `success` `boolean` <Badge>guaranteed</Badge> indicates whether the update succeeded.
-<!-- @include: ../_parts/error-response.md -->
+- `success` `boolean` **guaranteed** indicates whether the update succeeded.
+
+[Error response](../_parts/error-response.md)
 
 ## Type declarations
 
 **Signature**
 
-<<< @/snippets/webhooks-method-update.ts
+- [`Webhooks.update()`](../../../src/modules/webhooks/index.ts)
 
 **Response type declarations**
 
-<<< @/snippets/error-response.ts
-<<< @/snippets/success-response.ts
+- [`ErrorResponse`](../../../src/types/responses.ts)
+- [`SuccessResponse`](../../../src/types/responses.ts)

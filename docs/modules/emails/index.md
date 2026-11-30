@@ -1,44 +1,41 @@
----
-title: 📧 Emails
----
+# 📧 Emails
 
-# 📧 Emails<llm-exclude> <Badge>module</Badge> <Badge>Email API</Badge></llm-exclude>
-
-<!-- #region description -->
 This module allows you to send emails.
-<!-- #endregion description -->
+
+## Methods
+
+- [Send Email](./send.md)
+- [Queue Email](./queue.md)
 
 ## Type declarations
 
-<<< @/snippets/emails.ts
+- [`Emails`](../../../src/modules/emails/index.ts)
 
-<details>
-  <summary>All type declarations</summary>
+**All type declarations**
 
-  **Response type declarations**
+**Response type declarations**
 
-  <<< @/snippets/error-response.ts
-  <<< @/snippets/data-response.ts
-  <<< @/snippets/success-response.ts
+- [`ErrorResponse`](../../../src/types/responses.ts)
+- [`DataResponse`](../../../src/types/responses.ts)
+- [`SuccessResponse`](../../../src/types/responses.ts)
 
-  **Send type declarations**
+**Send type declarations**
 
-  <<< @/snippets/emails-send-recipient.ts
-  <<< @/snippets/emails-send-recipient-input.ts
-  <<< @/snippets/emails-send-dkim.ts
-  <<< @/snippets/emails-send-personalization.ts
-  <<< @/snippets/emails-send-attachment.ts
-  <<< @/snippets/emails-send-tracking.ts
-  <<< @/snippets/emails-send-template-type.ts
-  <<< @/snippets/emails-send-template-value.ts
-  <<< @/snippets/emails-send-template.ts
-  <<< @/snippets/emails-send-options-base.ts
-  <<< @/snippets/emails-send-target-options.ts
-  <<< @/snippets/emails-send-content.ts
-  <<< @/snippets/emails-send-options.ts
-  <<< @/snippets/emails-send-response.ts
+- [`EmailsSendRecipient`](../../../src/types/emails/send.ts)
+- [`EmailsSendRecipientInput`](../../../src/types/emails/send.ts)
+- [`EmailsSendDkim`](../../../src/types/emails/send.ts)
+- [`EmailsSendPersonalization`](../../../src/types/emails/send.ts)
+- [`EmailsSendAttachment`](../../../src/types/emails/send.ts)
+- [`EmailsSendTracking`](../../../src/types/emails/send.ts)
+- [`EmailsSendTemplateType`](../../../src/types/emails/send.ts)
+- [`EmailsSendTemplateValue`](../../../src/types/emails/send.ts)
+- [`EmailsSendTemplate`](../../../src/types/emails/send.ts)
+- [`EmailsSendOptionsBase`](../../../src/types/emails/send.ts)
+- [`EmailsSendTargetOptions`](../../../src/types/emails/send.ts)
+- [`EmailsSendContent`](../../../src/types/emails/send.ts)
+- [`EmailsSendOptions`](../../../src/types/emails/send.ts)
+- [`EmailsSendResponse`](../../../src/types/emails/send.ts)
 
-  **Queue type declarations**
+**Queue type declarations**
 
-  <<< @/snippets/emails-queue-response.ts
-</details>
+- [`EmailsQueueResponse`](../../../src/types/emails/queue.ts)

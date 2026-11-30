@@ -1,52 +1,61 @@
----
-title: 📢 Webhooks
----
+# 📢 Webhooks
 
-# 📢 Webhooks<llm-exclude> <Badge>module</Badge> <Badge>Email API</Badge></llm-exclude>
-
-<!-- #region description -->
 Receive notifications of your email events via webhooks.
-<!-- #endregion description -->
+
+## Methods
+
+- [Create Webhook](./create.md)
+- [List Webhooks](./list.md)
+- [Delete All Webhooks](./delete-all.md)
+- [Update Webhook](./update.md)
+- [Remove Webhook Failure Threshold](./delete-failure-threshold.md)
+- [Get Signing Key](./get-signing-key.md)
+- [Validate Webhooks](./validate.md)
+- [Verify a message](./verify.md)
+- [Retrieve Webhook Batches](./batches.md)
+- [Resend Batch](./resend-batch.md)
 
 ## Type declarations
 
-<<< @/snippets/webhooks.ts
+- [`Webhooks`](../../../src/modules/webhooks/index.ts)
 
-<details>
-  <summary>All type declarations</summary>
+**All type declarations**
 
-  **Response type declarations**
+**Response type declarations**
 
-  <<< @/snippets/error-response.ts
-  <<< @/snippets/data-response.ts
-  <<< @/snippets/success-response.ts
+- [`ErrorResponse`](../../../src/types/responses.ts)
+- [`DataResponse`](../../../src/types/responses.ts)
+- [`SuccessResponse`](../../../src/types/responses.ts)
 
-  **List type declarations**
+**Create type declarations**
 
-  <<< @/snippets/webhooks-list-response.ts
+- [`WebhooksCreateOptions`](../../../src/types/webhooks/create.ts)
 
-  **Signing Key type declarations**
+**List type declarations**
 
-  <<< @/snippets/webhooks-signing-key-response.ts
+- [`WebhooksListResponse`](../../../src/types/webhooks/list.ts)
 
-  **Validate type declarations**
+**Signing Key type declarations**
 
-  <<< @/snippets/webhooks-validate-response.ts
+- [`WebhooksSigningKeyResponse`](../../../src/types/webhooks/signing-key.ts)
 
-  **Verify type declarations**
+**Validate type declarations**
 
-  <<< @/snippets/webhooks-verify-options.ts
+- [`WebhooksValidateResponse`](../../../src/types/webhooks/validate.ts)
 
-  **Batches type declarations**
+**Verify type declarations**
 
-  <<< @/snippets/webhooks-batch-status.ts
-  <<< @/snippets/webhooks-batches-options.ts
-  <<< @/snippets/webhooks-batch-response-status.ts
-  <<< @/snippets/webhooks-batch.ts
-  <<< @/snippets/webhooks-batches-response.ts
+- [`WebhooksVerifyOptions`](../../../src/types/webhooks/verify.ts)
 
-  **Resend Batch type declarations**
+**Batches type declarations**
 
-  <<< @/snippets/webhooks-resend-batch.ts
-  <<< @/snippets/webhooks-resend-batch-response.ts
-</details>
+- [`WebhooksBatchStatus`](../../../src/types/webhooks/batches.ts)
+- [`WebhooksBatchesOptions`](../../../src/types/webhooks/batches.ts)
+- [`WebhooksBatchResponseStatus`](../../../src/types/webhooks/batches.ts)
+- [`WebhooksBatch`](../../../src/types/webhooks/batches.ts)
+- [`WebhooksBatchesResponse`](../../../src/types/webhooks/batches.ts)
+
+**Resend Batch type declarations**
+
+- [`WebhooksResendBatch`](../../../src/types/webhooks/resend-batch.ts)
+- [`WebhooksResendBatchResponse`](../../../src/types/webhooks/resend-batch.ts)

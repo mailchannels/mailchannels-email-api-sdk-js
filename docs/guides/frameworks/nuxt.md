@@ -11,39 +11,34 @@ Send emails using [Nuxt](https://nuxt.com/) and the MailChannels Node.js SDK.
 
 Add the `@mailchannels/sdk` package dependency to your Nuxt project.
 
-::: code-group
-```sh [npm]
+```sh
+# npm
 npm i @mailchannels/sdk
-```
 
-```sh [yarn]
+# yarn
 yarn add @mailchannels/sdk
-```
 
-```sh [pnpm]
+# pnpm
 pnpm add @mailchannels/sdk
 ```
-
-```sh [bun]
-bun add @mailchannels/sdk
-```
-
-```sh [deno]
-deno add npm:@mailchannels/sdk
-```
-:::
 
 ## 2. Configure your API key
 
 Add your MailChannels API key to your `.env` file.
 
-```sh [.env]
+**.env**
+
+```sh
 NUXT_MAILCHANNELS_API_KEY=your-api-key
 ```
 
-Then, add the `mailchannels` object and `apiKey` property to the `runtimeConfig` in your `nuxt.config.ts`. The value of `apiKey` should be an empty string, which will be automatically set at runtime using the value of `process.env.NUXT_MAILCHANNELS_API_KEY`.
+Then, add the `mailchannels` object and `apiKey` property to the `runtimeConfig` in your
+`nuxt.config.ts`. The value of `apiKey` should be an empty string, which will be automatically set
+at runtime using the value of `process.env.NUXT_MAILCHANNELS_API_KEY`.
 
-```ts [nuxt.config.ts]
+**Nuxt.config.ts**
+
+```ts
 export default defineNuxtConfig({
   runtimeConfig: {
     mailchannels: {
@@ -55,11 +50,14 @@ export default defineNuxtConfig({
 
 ## 3. Send email using HTML
 
-Register a [Server handler](https://nuxt.com/docs/guide/directory-structure/server) under `server/api/emails/send.post.ts`.
+Register a [Server handler](https://nuxt.com/docs/guide/directory-structure/server) under
+`server/api/emails/send.post.ts`.
 
 Use the `html` property to send an email with HTML content.
 
-```ts [server/api/emails/send.post.ts]
+**server/api/emails/send.post.ts**
+
+```ts
 import { MailChannels } from '@mailchannels/sdk'
 
 export default defineEventHandler(async (event) => {
@@ -89,7 +87,9 @@ export default defineEventHandler(async (event) => {
 
 Create a form in your Nuxt app to call the `send` API route.
 
-```vue [app/pages/emails/send.vue]
+**app/pages/emails/send.Vue**
+
+```vue
 <script setup lang="ts">
 import type { EmailsSendResponse } from '@mailchannels/sdk'
 
@@ -99,12 +99,14 @@ const result = ref<EmailsSendResponse['data']>()
 const sendEmail = async () => {
   loading.value = true
   $fetch('/api/emails/send', {
-    method: "POST"
-  }).then((response) => {
-    result.value = response
-  }).finally(() => {
-    loading.value = false
+    method: 'POST'
   })
+    .then((response) => {
+      result.value = response
+    })
+    .finally(() => {
+      loading.value = false
+    })
 }
 </script>
 
@@ -123,45 +125,18 @@ const sendEmail = async () => {
 
 ## Examples
 
-<ExampleBoxes :examples="[
-  {
-    title: 'Send',
-    description: 'Send a predefined email',
-    path: '/examples/frameworks/nuxt/server/api/emails/send.post.ts'
-  },
-  {
-    title: 'Queue email',
-    description: 'Queue a predefined email',
-    path: '/examples/frameworks/nuxt/server/api/emails/queue.post.ts'
-  },
-  {
-    title: 'Send with form',
-    description: 'Send an email using a form',
-    path: '/examples/frameworks/nuxt/server/api/emails/send-form.post.ts'
-  },
-  {
-    title: 'Send with attachment',
-    description: 'Send an email with an attachment using a form',
-    path: '/examples/frameworks/nuxt/server/api/emails/send-attachment.post.ts'
-  },
-  {
-    title: 'Send with template',
-    description: 'Send an email using a template engine with a form',
-    path: '/examples/frameworks/nuxt/server/api/emails/send-template.post.ts'
-  },
-  {
-    title: 'Check domain',
-    description: 'Perform a DKIM, SPF & Domain Lockdown Check',
-    path: '/examples/frameworks/nuxt/server/api/domains/check.post.ts'
-  },
-  {
-    title: 'Create webhook',
-    description: 'Create a webhook',
-    path: '/examples/frameworks/nuxt/server/api/webhooks/index.post.ts'
-  },
-  {
-    title: 'Webhooks events',
-    description: 'Handle webhook events',
-    path: '/examples/frameworks/nuxt/server/api/webhooks/mailchannels.post.ts'
-  }
-]" />
+- [Send](../../../examples/frameworks/nuxt/server/api/emails/send.post.ts) — Send a predefined email
+- [Queue email](../../../examples/frameworks/nuxt/server/api/emails/queue.post.ts) — Queue a
+  predefined email
+- [Send with form](../../../examples/frameworks/nuxt/server/api/emails/send-form.post.ts) — Send an
+  email using a form
+- [Send with attachment](../../../examples/frameworks/nuxt/server/api/emails/send-attachment.post.ts)
+  — Send an email with an attachment using a form
+- [Send with template](../../../examples/frameworks/nuxt/server/api/emails/send-template.post.ts) —
+  Send an email using a template engine with a form
+- [Check domain](../../../examples/frameworks/nuxt/server/api/domains/check.post.ts) — Perform a
+  DKIM, SPF & Domain Lockdown Check
+- [Create webhook](../../../examples/frameworks/nuxt/server/api/webhooks/index.post.ts) — Create a
+  webhook
+- [Webhooks events](../../../examples/frameworks/nuxt/server/api/webhooks/mailchannels.post.ts) —
+  Handle webhook events

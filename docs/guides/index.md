@@ -1,21 +1,32 @@
-<script setup lang="ts">
-import sidebar from '../.vitepress/sidebar'
-
-const guides = sidebar.find(item => item.text === 'Guides')?.items?.filter(item => item.text !== 'Examples') ?? []
-</script>
-
 # Guides
 
-Learn how to integrate the MailChannels Node.js SDK into your preferred framework or serverless platform.
+Learn how to integrate the MailChannels Node.js SDK into your preferred framework or serverless
+platform.
 
-<template v-for="group in guides" :key="group.text">
+## Frameworks
 
-## {{ group.text }}
+- [Next.js](./frameworks/nextjs.md)
+- [Nuxt](./frameworks/nuxt.md)
+- [Express](./frameworks/express.md)
+- [Astro](./frameworks/astro.md)
+- [SvelteKit](./frameworks/sveltekit.md)
+- [Hono](./frameworks/hono.md)
+- [Bun](./frameworks/bun.md)
+- [NestJS](./frameworks/nestjs.md)
 
-<ul>
-  <li v-for="item in group.items" :key="item.link">
-    <a :href="item.link">{{ item.text }}</a>
-  </li>
-</ul>
+## Serverless
 
-</template>
+- [Vercel Functions](./serverless/vercel-functions.md)
+- [Cloudflare Workers](./serverless/cloudflare-workers.md)
+- [Deno Deploy](./serverless/deno-deploy.md)
+- [Netlify Edge](./serverless/netlify-edge.md)
+
+## Templating
+
+- [React Email](./templating/react-email.md)
+- [Vue Email](./templating/vue-email.md)
+- [MJML](./templating/mjml.md)
+
+## Integrations
+
+- [Nodemailer](./integrations/nodemailer.md)

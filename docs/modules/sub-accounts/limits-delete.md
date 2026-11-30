@@ -1,16 +1,13 @@
----
-title: Delete Limit
-titleTemplate: 🪪 Sub-Accounts
----
+# Delete Limit
 
-# Delete Limit<llm-exclude> <Badge type="info">method</Badge> <Badge><a href="/modules/sub-accounts">🪪 Sub-Accounts</a></Badge></llm-exclude>
-
-Deletes the limit for the specified sub-account. After a successful deletion, the specified sub-account will be limited to the parent account's limit.
+Deletes the limit for the specified sub-account. After a successful deletion, the specified
+sub-account will be limited to the parent account's limit.
 
 ## Usage
 
-::: code-group
-```ts [modular.ts]
+### Modular
+
+```ts
 import { MailChannelsClient, SubAccounts } from '@mailchannels/sdk'
 
 const mailchannels = new MailChannelsClient('your-api-key')
@@ -19,31 +16,33 @@ const subAccounts = new SubAccounts(mailchannels)
 const { success, error } = await subAccounts.limits.delete('validhandle123')
 ```
 
-```ts [full.ts]
+### Full
+
+```ts
 import { MailChannels } from '@mailchannels/sdk'
 
 const mailchannels = new MailChannels('your-api-key')
 
 const { success, error } = await mailchannels.subAccounts.limits.delete('validhandle123')
 ```
-:::
 
 ## Params
 
-- `handle` `string` <Badge type="danger">required</Badge>: The handle of the sub-account to delete the limit for.
+- `handle` `string` **required**: The handle of the sub-account to delete the limit for.
 
 ## Response
 
-- `success` `boolean` <Badge>guaranteed</Badge>: Whether the operation was successful.
-<!-- @include: ../_parts/error-response.md -->
+- `success` `boolean` **guaranteed**: Whether the operation was successful.
+
+[Error response](../_parts/error-response.md)
 
 ## Type declarations
 
 **Signature**
 
-<<< @/snippets/sub-accounts-limits-method-delete.ts
+- [`SubAccountsLimits.delete()`](../../../src/modules/sub-accounts/limits.ts)
 
 **Response type declarations**
 
-<<< @/snippets/error-response.ts
-<<< @/snippets/success-response.ts
+- [`ErrorResponse`](../../../src/types/responses.ts)
+- [`SuccessResponse`](../../../src/types/responses.ts)

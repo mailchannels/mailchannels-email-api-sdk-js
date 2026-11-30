@@ -1,22 +1,31 @@
-<script setup lang="ts">
-import sidebar from '../.vitepress/sidebar'
-
-const guides = sidebar.find(item => item.text === 'Guides')?.items?.filter(item => item.text !== 'Examples') ?? []
-</script>
-
 # Examples
 
 Explore our collection of sample projects on Bitbucket.
 
-<template v-for="group in guides" :key="group.text">
+## Frameworks
 
-## {{ group.text }}
+- [Next.js](../../examples/frameworks/nextjs)
+- [Nuxt](../../examples/frameworks/nuxt)
+- [Express](../../examples/frameworks/express)
+- [Astro](../../examples/frameworks/astro)
+- [SvelteKit](../../examples/frameworks/sveltekit)
+- [Hono](../../examples/frameworks/hono)
+- [Bun](../../examples/frameworks/bun)
+- [NestJS](../../examples/frameworks/nestjs)
 
-<ExampleBoxes
-  :examples="group.items.map(item => ({
-    title: item.text,
-    path: item.link.replace('/guides', '/examples')
-  }))"
-/>
+## Serverless
 
-</template>
+- [Vercel Functions](../../examples/serverless/vercel-functions)
+- [Cloudflare Workers](../../examples/serverless/cloudflare-workers)
+- [Deno Deploy](../../examples/serverless/deno-deploy)
+- [Netlify Edge](../../examples/serverless/netlify-edge)
+
+## Templating
+
+- [React Email](../../examples/templating/react-email)
+- [Vue Email](../../examples/templating/vue-email)
+- [MJML](../../examples/templating/mjml)
+
+## Integrations
+
+- [Nodemailer](../../examples/integrations/nodemailer)

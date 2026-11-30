@@ -1,77 +1,82 @@
----
-title: 🌐 Domains
----
+# 🌐 Domains
 
-# 🌐 Domains<llm-exclude> <Badge>module</Badge> <Badge>Email API</Badge></llm-exclude>
+This module allows you to check a domain's email authentication, manage DKIM keys for secure email
+delivery, and manage custom tracking domains.
 
-<!-- #region description -->
-This module allows you to check a domain's email authentication, manage DKIM keys for secure email delivery, and manage custom tracking domains.
-<!-- #endregion description -->
+## Methods
+
+- [Check Domain](./check.md)
+- [Create DKIM Key](./dkim-create.md)
+- [List DKIM Keys](./dkim-list.md)
+- [Update DKIM Key Status](./dkim-update-status.md)
+- [Rotate DKIM Key](./dkim-rotate.md)
+- [Create Custom Tracking Domain](./custom-tracking-create.md)
+- [List Custom Tracking Domains](./custom-tracking-list.md)
+- [Delete Custom Tracking Domain](./custom-tracking-delete.md)
+- [Update Custom Tracking Domain](./custom-tracking-update.md)
 
 ## Type declarations
 
-<<< @/snippets/domains.ts
-<<< @/snippets/domains-dkim.ts
-<<< @/snippets/domains-custom-tracking.ts
+- [`Domains`](../../../src/modules/domains/index.ts)
+- [`DomainsDkim`](../../../src/modules/domains/dkim.ts)
+- [`DomainsCustomTracking`](../../../src/modules/domains/custom-tracking.ts)
 
-<details>
-  <summary>All type declarations</summary>
+**All type declarations**
 
-  **Response type declarations**
+**Response type declarations**
 
-  <<< @/snippets/error-response.ts
-  <<< @/snippets/data-response.ts
-  <<< @/snippets/success-response.ts
+- [`ErrorResponse`](../../../src/types/responses.ts)
+- [`DataResponse`](../../../src/types/responses.ts)
+- [`SuccessResponse`](../../../src/types/responses.ts)
 
-  **Domain check type declarations**
+**Domain check type declarations**
 
-  <<< @/snippets/domains-check-dkim.ts
-  <<< @/snippets/domains-check-options.ts
-  <<< @/snippets/domains-check-verdict.ts
-  <<< @/snippets/domains-check-response.ts
+- [`DomainsCheckDkim`](../../../src/types/domains/check.ts)
+- [`DomainsCheckOptions`](../../../src/types/domains/check.ts)
+- [`DomainsCheckVerdict`](../../../src/types/domains/check.ts)
+- [`DomainsCheckResponse`](../../../src/types/domains/check.ts)
 
-  **Create DKIM Key type declarations**
+**Create DKIM Key type declarations**
 
-  <<< @/snippets/domains-dkim-create-options.ts
-  <<< @/snippets/domains-dkim-key-status.ts
-  <<< @/snippets/domains-dkim-key.ts
-  <<< @/snippets/domains-dkim-create-response.ts
+- [`DomainsDkimCreateOptions`](../../../src/types/domains/dkim-create.ts)
+- [`DomainsDkimKeyStatus`](../../../src/types/domains/dkim-create.ts)
+- [`DomainsDkimKey`](../../../src/types/domains/dkim-create.ts)
+- [`DomainsDkimCreateResponse`](../../../src/types/domains/dkim-create.ts)
 
-  **List DKIM Keys type declarations**
+**List DKIM Keys type declarations**
 
-  <<< @/snippets/domains-dkim-list-options.ts
-  <<< @/snippets/optional.ts
-  <<< @/snippets/domains-dkim-list-response.ts
+- [`DomainsDkimListOptions`](../../../src/types/domains/dkim-list.ts)
+- [`Optional`](../../../src/types/domains/dkim-list.ts)
+- [`DomainsDkimListResponse`](../../../src/types/domains/dkim-list.ts)
 
-  **Update DKIM Key type declarations**
+**Update DKIM Key type declarations**
 
-  <<< @/snippets/domains-dkim-update-status-options.ts
+- [`DomainsDkimUpdateStatusOptions`](../../../src/types/domains/dkim-update-status.ts)
 
-  **Rotate DKIM Key type declarations**
+**Rotate DKIM Key type declarations**
 
-  <<< @/snippets/domains-dkim-rotate-options.ts
-  <<< @/snippets/domains-dkim-rotate-response.ts
+- [`DomainsDkimRotateOptions`](../../../src/types/domains/dkim-rotate.ts)
+- [`DomainsDkimRotateResponse`](../../../src/types/domains/dkim-rotate.ts)
 
-  **Custom Tracking Domain type declarations**
+**Custom Tracking Domain type declarations**
 
-  <<< @/snippets/domains-custom-tracking-scope.ts
-  <<< @/snippets/domains-custom-tracking-domain.ts
-  <<< @/snippets/domains-custom-tracking-with-dns-setup-required.ts
+- [`DomainsCustomTrackingScope`](../../../src/types/domains/custom-tracking-create.ts)
+- [`DomainsCustomTrackingDomain`](../../../src/types/domains/custom-tracking-create.ts)
+- [`DomainsCustomTrackingWithDnsSetupRequired`](../../../src/types/domains/custom-tracking-create.ts)
 
-  **Create Custom Tracking Domain type declarations**
+**Create Custom Tracking Domain type declarations**
 
-  <<< @/snippets/domains-custom-tracking-dns-setup-required.ts
-  <<< @/snippets/domains-custom-tracking-create-response.ts
+- [`DomainsCustomTrackingDnsSetupRequired`](../../../src/types/domains/custom-tracking-create.ts)
+- [`DomainsCustomTrackingCreateResponse`](../../../src/types/domains/custom-tracking-create.ts)
 
-  **List Custom Tracking Domains response type declarations**
+**List Custom Tracking Domains response type declarations**
 
-  <<< @/snippets/domains-custom-tracking-list-options.ts
-  <<< @/snippets/domains-custom-tracking-list-response.ts
+- [`DomainsCustomTrackingListOptions`](../../../src/types/domains/custom-tracking-list.ts)
+- [`DomainsCustomTrackingListResponse`](../../../src/types/domains/custom-tracking-list.ts)
 
-  **Update Custom Tracking Domain type declarations**
+**Update Custom Tracking Domain type declarations**
 
-  <<< @/snippets/domains-custom-tracking-update-options.ts
-  <<< @/snippets/domains-custom-tracking-dns-setup-required.ts
-  <<< @/snippets/domains-custom-tracking-with-dns-setup-required.ts
-  <<< @/snippets/domains-custom-tracking-update-response.ts
-</details>
+- [`DomainsCustomTrackingUpdateOptions`](../../../src/types/domains/custom-tracking-update.ts)
+- [`DomainsCustomTrackingDnsSetupRequired`](../../../src/types/domains/custom-tracking-create.ts)
+- [`DomainsCustomTrackingWithDnsSetupRequired`](../../../src/types/domains/custom-tracking-create.ts)
+- [`DomainsCustomTrackingUpdateResponse`](../../../src/types/domains/custom-tracking-update.ts)

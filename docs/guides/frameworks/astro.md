@@ -11,37 +11,29 @@ Send emails using [Astro](https://astro.build/) and the MailChannels Node.js SDK
 
 Add the `@mailchannels/sdk` package dependency to your Astro project.
 
-::: code-group
-```sh [npm]
+```sh
+# npm
 npm i @mailchannels/sdk
-```
 
-```sh [yarn]
+# yarn
 yarn add @mailchannels/sdk
-```
 
-```sh [pnpm]
+# pnpm
 pnpm add @mailchannels/sdk
 ```
 
-```sh [bun]
-bun add @mailchannels/sdk
-```
-
-```sh [deno]
-deno add npm:@mailchannels/sdk
-```
-:::
-
 ## 2. Install SSR adapter
 
-Enable server-side rendering (SSR) in your Astro project by [installing an SSR adapter](https://docs.astro.build/en/guides/on-demand-rendering/).
+Enable server-side rendering (SSR) in your Astro project by
+[installing an SSR adapter](https://docs.astro.build/en/guides/on-demand-rendering/).
 
 ## 3. Configure your API key
 
 Add your MailChannels API key to your `.env` file.
 
-```sh [.env]
+**.env**
+
+```sh
 MAILCHANNELS_API_KEY=your-api-key
 ```
 
@@ -49,8 +41,10 @@ MAILCHANNELS_API_KEY=your-api-key
 
 Export the server [Actions](https://docs.astro.build/en/guides/actions/) in `src/actions/index.ts`.
 
-```ts [src/actions/index.ts]
-import emailsSend from "./emails/send"
+**src/actions/index.ts**
+
+```ts
+import emailsSend from './emails/send'
 
 export const server = {
   emails: {
@@ -63,7 +57,9 @@ Define the `send` action in `src/actions/emails/send.ts`.
 
 Use the `html` property to send an email with HTML content.
 
-```ts [src/actions/emails/send.ts]
+**src/actions/emails/send.ts**
+
+```ts
 import { ActionError, defineAction } from 'astro:actions'
 import { MailChannels } from '@mailchannels/sdk'
 
@@ -93,10 +89,13 @@ export default defineAction({
 
 ## 5. Call the action
 
-Call the `send` action from an Astro page. Use a native HTML form with `Astro.getActionResult()` for server-side handling, or intercept the form submission in a `<script>` tag for client-side updates without a page reload.
+Call the `send` action from an Astro page. Use a native HTML form with `Astro.getActionResult()` for
+server-side handling, or intercept the form submission in a `<script>` tag for client-side updates
+without a page reload.
 
-::: code-group
-```astro [src/pages/emails/send.astro]
+**src/pages/emails/send.astro**
+
+```astro
 ---
 ---
 
@@ -134,7 +133,9 @@ form.addEventListener('submit', async (e) => {
 </script>
 ```
 
-```astro [src/pages/emails/send-basic.astro]
+**src/pages/emails/send-basic.astro**
+
+```astro
 ---
 import { actions } from 'astro:actions'
 
@@ -148,49 +149,21 @@ const result = Astro.getActionResult(actions.emails.send)
 {result?.error && <p>Error: {result.error.message}</p>}
 {result && !result.error && <p>Email sent successfully!</p>}
 ```
-:::
 
 ## Examples
 
-<ExampleBoxes :examples="[
-  {
-    title: 'Send',
-    description: 'Send a predefined email',
-    path: '/examples/frameworks/astro/src/actions/emails/send.ts'
-  },
-  {
-    title: 'Queue email',
-    description: 'Queue a predefined email',
-    path: '/examples/frameworks/astro/src/actions/emails/queue.ts'
-  },
-  {
-    title: 'Send with form',
-    description: 'Send an email using a form',
-    path: '/examples/frameworks/astro/src/actions/emails/send-form.ts'
-  },
-  {
-    title: 'Send with attachment',
-    description: 'Send an email with an attachment using a form',
-    path: '/examples/frameworks/astro/src/actions/emails/send-attachment.ts'
-  },
-  {
-    title: 'Send with template',
-    description: 'Send an email using a template engine with a form',
-    path: '/examples/frameworks/astro/src/actions/emails/send-template.ts'
-  },
-  {
-    title: 'Check domain',
-    description: 'Perform a DKIM, SPF & Domain Lockdown Check',
-    path: '/examples/frameworks/astro/src/actions/domains/check.ts'
-  },
-  {
-    title: 'Create webhook',
-    description: 'Create a webhook',
-    path: '/examples/frameworks/astro/src/actions/webhooks/create.ts'
-  },
-  {
-    title: 'Webhooks events',
-    description: 'Handle webhook events',
-    path: '/examples/frameworks/astro/src/pages/api/webhooks/mailchannels.ts'
-  }
-]" />
+- [Send](../../../examples/frameworks/astro/src/actions/emails/send.ts) — Send a predefined email
+- [Queue email](../../../examples/frameworks/astro/src/actions/emails/queue.ts) — Queue a predefined
+  email
+- [Send with form](../../../examples/frameworks/astro/src/actions/emails/send-form.ts) — Send an
+  email using a form
+- [Send with attachment](../../../examples/frameworks/astro/src/actions/emails/send-attachment.ts) —
+  Send an email with an attachment using a form
+- [Send with template](../../../examples/frameworks/astro/src/actions/emails/send-template.ts) —
+  Send an email using a template engine with a form
+- [Check domain](../../../examples/frameworks/astro/src/actions/domains/check.ts) — Perform a DKIM,
+  SPF & Domain Lockdown Check
+- [Create webhook](../../../examples/frameworks/astro/src/actions/webhooks/create.ts) — Create a
+  webhook
+- [Webhooks events](../../../examples/frameworks/astro/src/pages/api/webhooks/mailchannels.ts) —
+  Handle webhook events

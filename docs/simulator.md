@@ -1,7 +1,3 @@
----
-outline: deep
----
-
 # Local Simulator
 
-<!-- @include: ../README.md#simulator -->
+[Local simulator setup](../README.md#local-simulator)

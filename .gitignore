@@ -56,9 +56,6 @@ Network Trash Folder
 Temporary Items
 .apdisk
 
-# Docs
-docs/snippets
-
 # Playwright MCP artifacts
 .playwright-mcp/
 

@@ -11,35 +11,37 @@ Send emails using [Hono](https://hono.dev/) and the MailChannels Node.js SDK.
 
 Add the `@mailchannels/sdk` package dependency to your Hono project.
 
-::: code-group
-```sh [npm]
+```sh
+# npm
 npm i @mailchannels/sdk
-```
 
-```sh [yarn]
+# yarn
 yarn add @mailchannels/sdk
-```
 
-```sh [pnpm]
+# pnpm
 pnpm add @mailchannels/sdk
 ```
-:::
 
 ## 2. Configure your API key
 
 Add your MailChannels API key to your `.env` file.
 
-```sh [.env]
+**.env**
+
+```sh
 MAILCHANNELS_API_KEY=your-api-key
 ```
 
 ## 3. Email sending route
 
-Create a file at `src/index.ts` and register a `/api/send` [Route handler](https://hono.dev/docs/api/routing) for your Hono app.
+Create a file at `src/index.ts` and register a `/api/send`
+[Route handler](https://hono.dev/docs/api/routing) for your Hono app.
 
 Use the `html` property to send an email with HTML content.
 
-```ts [src/index.ts]
+**src/index.ts**
+
+```ts
 import { Hono } from 'hono'
 import { serve } from '@hono/node-server'
 import { MailChannels } from '@mailchannels/sdk'
@@ -54,9 +56,12 @@ app.post('/api/send', async (c) => {
   const body = await c.req.json()
 
   if (!body.to || !body.subject || !body.message) {
-    return c.json({
-      message: 'Missing required fields: \'to\', \'subject\', \'message\''
-    }, 400)
+    return c.json(
+      {
+        message: "Missing required fields: 'to', 'subject', 'message'"
+      },
+      400
+    )
   }
 
   const { data, error } = await mailchannels.emails.send({
@@ -79,7 +84,10 @@ console.info('Listening on http://localhost:3000')
 
 ### Receiving webhook events
 
-To receive webhook events from MailChannels, add a `POST` route (for example, `/webhooks/mailchannels`) to your Hono app. Then, register the corresponding full HTTPS URL (for example, `https://example.com/webhooks/mailchannels`) in the [MailChannels dashboard](https://dash.mailchannels.com/webhooks).
+To receive webhook events from MailChannels, add a `POST` route (for example,
+`/webhooks/mailchannels`) to your Hono app. Then, register the corresponding full HTTPS URL (for
+example, `https://example.com/webhooks/mailchannels`) in the
+[MailChannels dashboard](https://dash.mailchannels.com/webhooks).
 
 ```ts
 app.post('/webhooks/mailchannels', async (c) => {
@@ -98,7 +106,7 @@ app.post('/webhooks/mailchannels', async (c) => {
 
   return c.json({
     received: true,
-    types: data.map(webhook => webhook.event)
+    types: data.map((webhook) => webhook.event)
   })
 })
 ```
@@ -115,7 +123,8 @@ npx tsx src/index.ts
 node src/index.ts
 ```
 
-You can now send an email by making a `POST` request to `http://localhost:3000/api/send` with the following JSON payload:
+You can now send an email by making a `POST` request to `http://localhost:3000/api/send` with the
+following JSON payload:
 
 ```json
 {

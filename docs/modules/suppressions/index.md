@@ -1,36 +1,34 @@
----
-title: 🚫 Suppressions
----
+# 🚫 Suppressions
 
-# 🚫 Suppressions<llm-exclude> <Badge>module</Badge> <Badge>Email API</Badge></llm-exclude>
-
-<!-- #region description -->
 Manage your MailChannels account suppressions list.
-<!-- #endregion description -->
+
+## Methods
+
+- [Create Suppression](./create.md)
+- [Delete Suppression](./delete.md)
+- [List Suppressions](./list.md)
 
 ## Type declarations
 
-<<< @/snippets/suppressions.ts
+- [`Suppressions`](../../../src/modules/suppressions/index.ts)
 
-<details>
-  <summary>All type declarations</summary>
+**All type declarations**
 
-  **Response type declarations**
+**Response type declarations**
 
-  <<< @/snippets/error-response.ts
-  <<< @/snippets/data-response.ts
-  <<< @/snippets/success-response.ts
+- [`ErrorResponse`](../../../src/types/responses.ts)
+- [`DataResponse`](../../../src/types/responses.ts)
+- [`SuccessResponse`](../../../src/types/responses.ts)
 
-  **Create type declarations**
+**Create type declarations**
 
-  <<< @/snippets/suppressions-types.ts
-  <<< @/snippets/suppressions-create-options.ts
-  <<< @/snippets/suppressions-create-entry.ts
+- [`SuppressionsTypes`](../../../src/types/suppressions/create.ts)
+- [`SuppressionsCreateOptions`](../../../src/types/suppressions/create.ts)
+- [`SuppressionsCreateEntry`](../../../src/types/suppressions/create.ts)
 
-  **List type declarations**
+**List type declarations**
 
-  <<< @/snippets/suppressions-source.ts
-  <<< @/snippets/suppressions-list-options.ts
-  <<< @/snippets/suppressions-list-entry.ts
-  <<< @/snippets/suppressions-list-response.ts
-</details>
+- [`SuppressionsSource`](../../../src/types/suppressions/list.ts)
+- [`SuppressionsListOptions`](../../../src/types/suppressions/list.ts)
+- [`SuppressionsListEntry`](../../../src/types/suppressions/list.ts)
+- [`SuppressionsListResponse`](../../../src/types/suppressions/list.ts)

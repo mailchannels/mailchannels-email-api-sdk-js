@@ -1,45 +1,15 @@
----
-# https://vitepress.dev/reference/default-theme-home-page
-layout: home
+# MailChannels Node.js SDK
 
-hero:
-  name: "MailChannels"
-  text: "Node.js SDK"
-  tagline: "Integrate MailChannels Email API into your JavaScript or TypeScript server-side applications."
-  image:
-    src: /favicon.svg
-    alt: "@mailchannels/sdk"
-  actions:
-    - theme: brand
-      text: Get Started
-      link: /getting-started
-    - theme: alt
-      text: View on Bitbucket
-      link: https://bitbucket.org/mailchannels/mailchannels-email-api-sdk-js
+Integrate MailChannels Email API into your JavaScript or TypeScript server-side applications.
 
-features:
-  - icon: 📧
-    title: Emails module
-    details: Send transactional emails
-    link: /modules/emails
-  - icon: 🌐
-    title: Domains module
-    details: Domain auth, DKIM & custom tracking
-    link: /modules/domains
-  - icon: 📢
-    title: Webhooks module
-    details: Notifications for email events
-    link: /modules/webhooks
-  - icon: 🪪
-    title: Sub-accounts module
-    details: Manage sub-accounts
-    link: /modules/sub-accounts
-  - icon: 📊
-    title: Metrics module
-    details: Retrieve account metrics
-    link: /modules/metrics
-  - icon: 🚫
-    title: Suppressions module
-    details: Manage account suppressions
-    link: /modules/suppressions
----
+- [Get Started](./getting-started.md)
+- [View on Bitbucket](https://bitbucket.org/mailchannels/mailchannels-email-api-sdk-js)
+
+## Modules
+
+- [📧 Emails module](./modules/emails/index.md) — Send transactional emails
+- [🌐 Domains module](./modules/domains/index.md) — Domain auth, DKIM & custom tracking
+- [📢 Webhooks module](./modules/webhooks/index.md) — Notifications for email events
+- [🪪 Sub-accounts module](./modules/sub-accounts/index.md) — Manage sub-accounts
+- [📊 Metrics module](./modules/metrics/index.md) — Retrieve account metrics
+- [🚫 Suppressions module](./modules/suppressions/index.md) — Manage account suppressions
