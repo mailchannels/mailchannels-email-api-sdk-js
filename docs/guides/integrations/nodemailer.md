@@ -86,7 +86,7 @@ base64-encoded.
 | `messageId`             | The Email API message ID, or `null` for queued sends and dry runs |
 | `accepted` / `rejected` | Envelope recipients by delivery status. Empty for `async` and dry runs |
 | `envelope`              | The Nodemailer envelope; `to` includes to, cc and bcc recipients                           |
-| `response`              | The SDK response, including the API `requestId`                                            |
+| `response`              | SDK response with `data.requestId` when the API returns one. For dry runs, it is `undefined`. |
 
 ## Preview a message
 
