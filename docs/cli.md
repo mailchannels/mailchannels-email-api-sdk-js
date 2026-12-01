@@ -864,6 +864,37 @@ The CLI prints the response returned after the batch is queued for resend.
 See the [Local Simulator](./simulator.md) page for instructions and limitations on running the
 simulator with the CLI.
 
+## Shell completion
+
+Load the completion script for your current shell session.
+
+### Bash
+
+```bash
+source <(mailchannels completion bash)
+```
+
+### Zsh
+
+```zsh
+autoload -Uz compinit && compinit
+source <(mailchannels completion zsh)
+```
+
+If your Zsh configuration already runs `compinit`, use just the `source` line after it.
+
+### Fish
+
+```fish
+mailchannels completion fish | source
+```
+
+### PowerShell
+
+```powershell
+mailchannels completion powershell | Out-String | Invoke-Expression
+```
+
 ## Exit behavior
 
 The CLI exits with exit code `1` when required input is missing or invalid, an API request fails, or

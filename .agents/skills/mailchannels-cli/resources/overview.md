@@ -72,9 +72,41 @@ By default, it installs the latest release.
 | `simulate` | Start the local API simulator. | [simulator](simulator.md) |
 | `docs` | Open https://docs.mailchannels.com in the default browser. | — |
 | `dashboard` | Open https://dash.mailchannels.com/ in the default browser. | — |
+| `completion` | Print a Bash, Zsh, Fish, or PowerShell completion script. | [Shell completion](#shell-completion) |
 
 `docs` and `dashboard` launch a GUI browser (`cmd /c start`, `open`, or `xdg-open`). Skip them in
 headless or agent sessions.
+
+## Shell Completion
+
+With `mailchannels` on your PATH, load the completion script for your current shell session.
+
+### Bash
+
+```bash
+source <(mailchannels completion bash)
+```
+
+### Zsh
+
+```zsh
+autoload -Uz compinit && compinit
+source <(mailchannels completion zsh)
+```
+
+If your Zsh configuration already runs `compinit`, use just the `source` line after it.
+
+### Fish
+
+```fish
+mailchannels completion fish | source
+```
+
+### PowerShell
+
+```powershell
+mailchannels completion powershell | Out-String | Invoke-Expression
+```
 
 ## Getting Help
 

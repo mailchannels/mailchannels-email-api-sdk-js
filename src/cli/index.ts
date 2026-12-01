@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { defineCommand, runMain, showUsage } from "citty";
+import { type CommandDef, defineCommand, runMain, showUsage } from "citty";
 import pkg from "../../package.json";
 import simulate from "./commands/simulate";
 import emails from "./commands/emails";
@@ -12,9 +12,10 @@ import usage from "./commands/usage";
 import webhooks from "./commands/webhooks";
 import docs from "./commands/docs";
 import dashboard from "./commands/dashboard";
+import { createCompletionCommand } from "./commands/completion";
 import { checkUpdate } from "./utils/shared/check-update";
 
-const main = defineCommand({
+const main: CommandDef = defineCommand({
   meta: {
     name: "pkg" in process ? "mailchannels" : pkg.name,
     description: "MailChannels CLI",
@@ -31,7 +32,8 @@ const main = defineCommand({
     usage,
     webhooks,
     docs,
-    dashboard
+    dashboard,
+    "completion": createCompletionCommand(() => main)
   },
   setup () {
     const LOGGER_NAME = "[MailChannels-CLI]";
