@@ -78,33 +78,11 @@ Refer back to the original SKILL.md for links to full explanations of each field
 
 ### Dry Run
 
-To preview a message without delivering it, use `sendMode: 'sync'` and pass
-`mailchannels: { dryRun: true }` to `sendMail()`.
-
-```ts
-const previewTransport = nodemailer.createTransport(
-  mailchannelsTransport({
-    apiKey: 'YOUR-API-KEY',
-    sendMode: 'sync'
-  })
-)
-
-const info = await previewTransport.sendMail({
-  from: 'sender@example.com',
-  to: 'recipient@example.com',
-  subject: 'Hello from Nodemailer',
-  text: 'Hello World',
-  mailchannels: {
-    dryRun: true
-  }
-})
-
-console.log(info.response?.data?.rendered?.[0])
-```
+In the sending example above, set `sendMode: 'sync'` and pass `mailchannels: { dryRun: true }`
+to `sendMail()`. The rendered MIME is in `info.response?.data?.rendered?.[0]`.
 
 `dryRun` defaults to `false`. With an async transport, `dryRun: true` makes `sendMail()` reject with
 a plain `Error` before queuing the message.
-
 ### DKIM
 
 - Multiple DKIM signatures with the Nodemailer's `dkim.keys` field are not
