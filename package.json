@@ -59,8 +59,7 @@
     "lint:fix": "oxlint --fix",
     "test": "vitest run --reporter=verbose --coverage",
     "test:types": "tsc --noEmit",
-    "test:watch": "vitest watch",
-    "test:package": "pnpm build && node scripts/check-packed-consumer.mjs && node scripts/check-packed-consumer.mjs --pnpm"
+    "test:watch": "vitest watch"
   },
   "dependencies": {
     "citty": "^0.2.2",
