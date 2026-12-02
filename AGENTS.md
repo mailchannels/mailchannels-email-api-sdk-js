@@ -29,9 +29,11 @@
 - For IDE support, write JSDoc for functions, classes, methods, and types exposed to SDK users
   through `@mailchannels/sdk` or its `/simulator` and `/nodemailer` subpaths. Include a description, an `@example`, and `@param`
   for each parameter where applicable.
-- Add explicit return types to new functions and methods in that same public package API. Both rules
-  exclude internal wire types, internal module exports, and methods outside the public package API,
-  even if TypeScript declares those methods `public`.
+- Add explicit return types to new functions and methods in that same public package API entry
+  points. Both rules exclude internal wire types, internal module exports, and methods outside the
+  public package API. For methods consumers can call or override through those entry points,
+  including inherited public methods and protected subclass hooks, this exception requires a JSDoc
+  `@internal` tag on the method declaration.
 - Keep functions focused and composable; split logic when a function starts doing multiple jobs.
 - Keep comments high-signal and sparse; prefer readable code over explanatory noise.
 - If SDK behavior or public API usage changes, update docs and `.agents/skills/mailchannels-js/` guidance in the same change.
