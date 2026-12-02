@@ -27,7 +27,7 @@
 - Commit every change you make and ask the user to push changes when a significant batch of changes has been made.
 - Preserve current TypeScript strictness and avoid introducing `any` where a concrete type is possible.
 - For IDE support, write JSDoc for functions, classes, methods, and types exposed to SDK users
-  through the public API of `@mailchannels/sdk`. Include a description, an `@example`, and `@param`
+  through `@mailchannels/sdk` or its `/simulator` and `/nodemailer` subpaths. Include a description, an `@example`, and `@param`
   for each parameter where applicable.
 - Add explicit return types to new functions and methods in that same public package API. Both rules
   exclude internal wire types, internal module exports, and methods outside the public package API,
