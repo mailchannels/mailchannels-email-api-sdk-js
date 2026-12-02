@@ -26,8 +26,12 @@
 - Keep internal wire types in `src/types/**/internal.ts`; keep exported consumer types in non-`internal` files.
 - Commit every change you make and ask the user to push changes when a significant batch of changes has been made.
 - Preserve current TypeScript strictness and avoid introducing `any` where a concrete type is possible.
-- Write JSDoc comments for all methods and functions in exported classes and modules, include description, parameters (`@param`), and example usage (`@example`). Even if the types are self-explanatory. This improves IDE support.
-- Add explicit parameter and return types for new functions and methods in exported classes and modules. Never write a function that has no typing on parameters.
+- For IDE support, write JSDoc for functions, classes, methods, and types exposed to SDK users
+  through the public API of `@mailchannels/sdk`. Include a description, an `@example`, and `@param`
+  for each parameter where applicable.
+- Add explicit return types to new functions and methods in that same public package API. Both rules
+  exclude internal wire types, internal module exports, and methods outside the public package API,
+  even if TypeScript declares those methods `public`.
 - Keep functions focused and composable; split logic when a function starts doing multiple jobs.
 - Keep comments high-signal and sparse; prefer readable code over explanatory noise.
 - If SDK behavior or public API usage changes, update docs and `.agents/skills/mailchannels-js/` guidance in the same change.
