@@ -18,7 +18,7 @@ export interface SimulatorOptions {
   silent?: boolean;
 }
 
-type SimulatorApiKeyScope =
+export type SimulatorApiKeyScope =
   | { account: Record<string, unknown>, handle: null, type: "parent" }
   | { account: Record<string, unknown>, handle: string, type: "sub-account" };
 
