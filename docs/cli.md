@@ -664,10 +664,11 @@ All limit commands require `--handle`.
 ```sh
 mailchannels sub-accounts api-keys create --handle "acme"
 mailchannels sub-accounts api-keys list --handle "acme" --limit 50 --offset 0
+mailchannels sub-accounts api-keys update --handle "acme" --id 123 --enabled false
 mailchannels sub-accounts api-keys delete --handle "acme" --id 123
 ```
 
-All API keys commands require `--handle`.
+All API key commands require `--handle`.
 
 #### Retrieve sub-account API keys flags
 
@@ -689,6 +690,16 @@ The default pagination is a limit of `100` and an offset of `0`.
 | ------------------- | ------------------ | -------- |
 | `--handle <handle>` | Sub-account handle | Yes      |
 | `--id <id>`         | API key ID         | Yes      |
+
+#### Update sub-account API key flags
+
+`mailchannels sub-accounts api-keys update`
+
+| Flag                      | Description                            | Required |
+| ------------------------- | -------------------------------------- | -------- |
+| `--handle <handle>`       | Sub-account handle                     | Yes      |
+| `--id <id>`               | API key ID shown by `list`             | Yes      |
+| `--enabled <true\|false>` | `true` to enable or `false` to disable | Yes      |
 
 ### Manage sub-account SMTP passwords
 
