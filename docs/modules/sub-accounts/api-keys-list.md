@@ -1,7 +1,8 @@
 # List API Keys
 
 Retrieves details of all API keys associated with the specified sub-account. For security reasons,
-the full API key is not returned; only the key ID and a partially redacted version are provided.
+the full API key is not returned; only the key ID, a partially redacted version of the key, and
+whether the key is enabled are provided.
 
 ## Usage
 
@@ -40,7 +41,8 @@ const { data, error } = await mailchannels.subAccounts.apiKeys.list('validhandle
 
 - `data` `SubAccountsApiKey[] | null` **nullable**
   - `id` `number` **guaranteed**: The API key ID for the sub-account.
-  - `key` `string` **guaranteed**: API key for the sub-account.
+  - `key` `string` **guaranteed**: Partially redacted API key for the sub-account.
+  - `enabled` `boolean` **guaranteed**: Whether the API key is enabled.
 
 [Error response](../_parts/error-response.md)
 

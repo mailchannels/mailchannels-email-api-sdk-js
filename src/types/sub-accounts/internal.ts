@@ -16,6 +16,7 @@ export interface SubAccountsUsageApiResponse {
 export interface SubAccountsApiKeysCreateApiResponse {
   id: number;
   key: string;
+  enabled: boolean;
 }
 
 export type SubAccountsApiKeysListApiResponse = SubAccountsApiKeysCreateApiResponse[];
