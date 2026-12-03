@@ -256,6 +256,44 @@ describe("Email API simulator", () => {
     expect(recreatedWebhooks.data).toEqual([{ webhook: webhookEndpoint }]);
   });
 
+  it("should disable and re-enable authentication for an individual sub-account API key", async () => {
+    const { subAccounts } = new MailChannels(parentApiKey, { baseUrl });
+    const handle = "keytoggle";
+    expect((await subAccounts.create("Simulator Company", handle)).data?.handle).toBe(handle);
+
+    const first = await subAccounts.apiKeys.create(handle);
+    const second = await subAccounts.apiKeys.create(handle);
+    if (!first.data || !second.data) throw new Error("Expected two sub-account API keys.");
+    expect(first.data.enabled).toBe(true);
+    expect(second.data.enabled).toBe(true);
+
+    const firstClient = new MailChannels(first.data.key, { baseUrl });
+    const secondClient = new MailChannels(second.data.key, { baseUrl });
+    expect((await firstClient.metrics.usage()).error).toBeNull();
+
+    const disableResult = await subAccounts.apiKeys.update(handle, first.data.id, false);
+    expect(disableResult).toEqual({
+      success: true,
+      error: null
+    });
+    expect((await subAccounts.apiKeys.list(handle)).data).toEqual([
+      expect.objectContaining({ id: first.data.id, enabled: false }),
+      expect.objectContaining({ id: second.data.id, enabled: true })
+    ]);
+    expect((await firstClient.metrics.usage()).error).toMatchObject({
+      statusCode: 403,
+      type: "permission_error"
+    });
+    expect((await secondClient.metrics.usage()).error).toBeNull();
+
+    expect((await subAccounts.apiKeys.update(handle, first.data.id, true)).success).toBe(true);
+    expect((await subAccounts.apiKeys.list(handle)).data).toEqual([
+      expect.objectContaining({ id: first.data.id, enabled: true }),
+      expect.objectContaining({ id: second.data.id, enabled: true })
+    ]);
+    expect((await firstClient.metrics.usage()).error).toBeNull();
+  });
+
   it("should support sub-account, metrics, and suppression workflows against a local server", async () => {
     const mailchannels = new MailChannels(parentApiKey, { baseUrl });
     const parentSendResult = await mailchannels.emails.send({
