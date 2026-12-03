@@ -1,15 +1,27 @@
 import { createServer } from "node:http";
 import type { Socket } from "node:net";
 import { createEmailApiHandler } from "./email-api.mjs";
+import type { SimulatorOptions, SimulatorResponse } from "./types";
+export * from "./types";
 
 const DEFAULT_HOST = "127.0.0.1";
 const DEFAULT_PORT = 8787;
 
-export const createSimulator = (options: {
-  host?: string;
-  port?: number;
-  silent?: boolean;
-} = {}) => {
+/**
+ * Creates a local Email API simulator for development and testing.
+ *
+ * Call `listen()` to start the server and `close()` when you're done.
+ *
+ * @param options - Optional host, port, and logging settings.
+ * @example
+ * ```ts
+ * import { createSimulator } from "@mailchannels/sdk/simulator";
+ *
+ * const simulator = createSimulator()
+ * const simulatorUrl = await simulator.listen()
+ * ```
+ */
+export const createSimulator = (options: SimulatorOptions = {}): SimulatorResponse => {
   const { host = DEFAULT_HOST, port = DEFAULT_PORT } = options;
 
   if (port !== undefined && (isNaN(port) || port < 0 || port > 65535)) {
@@ -60,7 +72,7 @@ export const createSimulator = (options: {
         server.close(error => (error ? reject(error) : resolve()));
       });
     },
-    async listen (listenOptions: { host?: string, port?: number } = {}) {
+    async listen (listenOptions = {}) {
       const nextHost = listenOptions.host || host;
       const nextPort = listenOptions.port ?? port;
 
