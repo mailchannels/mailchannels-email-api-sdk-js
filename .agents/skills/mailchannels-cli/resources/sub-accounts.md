@@ -76,6 +76,8 @@ Each sub-account has its own API keys and SMTP passwords.
 mailchannels sub-accounts api-keys create --handle "acme"
 mailchannels sub-accounts api-keys list --handle "acme" --limit 50 --offset 0
 mailchannels sub-accounts api-keys delete --handle "acme" --id 123
+mailchannels sub-accounts api-keys update --handle "acme" --id 123 --enabled false
+mailchannels sub-accounts api-keys update --handle "acme" --id 123 --enabled true
 
 mailchannels sub-accounts smtp-passwords create --handle "acme"
 mailchannels sub-accounts smtp-passwords list --handle "acme"
@@ -87,6 +89,7 @@ mailchannels sub-accounts smtp-passwords delete --handle "acme" --id 123
 | `api-keys create` | `--handle` (required) |
 | `api-keys list` | `--handle` (required), `--limit`/`-l` (1–1000, default 100), `--offset`/`-o` (default 0) |
 | `api-keys delete` | `--handle` and `--id` (both required) — the numeric ID shown by `list` |
+| `api-keys update` | `--handle`, `--id`, and `--enabled true\|false` (all required) |
 | `smtp-passwords create` | `--handle` (required) |
 | `smtp-passwords list` | `--handle` (required); no pagination |
 | `smtp-passwords delete` | `--handle` and `--id` (both required) — the numeric ID shown by `list` |
@@ -97,6 +100,9 @@ Each sub-account has server-side caps on how many API keys and SMTP passwords it
 the cap, `create` fails (for API keys:
 `You have reached the limit of API keys you can create for this sub-account.`) — delete an
 unused credential first.
+
+`api-keys create` and `api-keys list` display `Enabled`. A disabled key cannot authenticate until
+it is re-enabled.
 
 `api-keys list` and `smtp-passwords list` print a table; `api-keys list` adds a footer
 `Total API keys retrieved: N (with limit: …, offset: …)`. When `--limit` is omitted the footer
