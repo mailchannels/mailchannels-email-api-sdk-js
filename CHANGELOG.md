@@ -1,6 +1,38 @@
 # Changelog
 
 
+## v1.13.0
+
+[compare changes](https://bitbucket.org/mailchannels/mailchannels-email-api-sdk-js/branches/compare/v1.13.0%0Dv1.12.0)
+
+### 🚀 Enhancements
+
+- **sub-accounts:** Add support for enabling or disabling API keys ([80cfdc8](https://bitbucket.org/mailchannels/mailchannels-email-api-sdk-js/commits/80cfdc8))
+- **cli:** Add update sub-account API keys command ([14f40bd](https://bitbucket.org/mailchannels/mailchannels-email-api-sdk-js/commits/14f40bd))
+- **simulator:** Add disable sub-account API keys feature ([cb42001](https://bitbucket.org/mailchannels/mailchannels-email-api-sdk-js/commits/cb42001))
+
+### 🩹 Fixes
+
+- **attachments:** Infer type from decoded filename ([1b5b695](https://bitbucket.org/mailchannels/mailchannels-email-api-sdk-js/commits/1b5b695))
+- **simulator:** Capture messages and return correct send status ([5055178](https://bitbucket.org/mailchannels/mailchannels-email-api-sdk-js/commits/5055178))
+
+### 📖 Documentation
+
+- **attachment:** Add JSDoc to attachment factories ([a237ac7](https://bitbucket.org/mailchannels/mailchannels-email-api-sdk-js/commits/a237ac7))
+
+### 🏡 Chore
+
+- **client:** Strip internal http methods from ts declarations ([b424807](https://bitbucket.org/mailchannels/mailchannels-email-api-sdk-js/commits/b424807))
+- **simulator:** Add JSDoc and expose simulator types ([4fbdcfb](https://bitbucket.org/mailchannels/mailchannels-email-api-sdk-js/commits/4fbdcfb))
+
+### ✅ Tests
+
+- **package:** Move packed consumer check to Vitest ([f22a2ec](https://bitbucket.org/mailchannels/mailchannels-email-api-sdk-js/commits/f22a2ec))
+
+### ❤️ Contributors
+
+- Yizack Rangel [yizack@mailchannels.com](mailto:yizack@mailchannels.com)
+
 ## v1.12.0
 
 [compare changes](https://bitbucket.org/mailchannels/mailchannels-email-api-sdk-js/branches/compare/v1.12.0%0Dv1.11.0)
