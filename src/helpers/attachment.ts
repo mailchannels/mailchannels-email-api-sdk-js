@@ -15,6 +15,16 @@ const guessContentType = (filename: string) => {
 type AttachmentOptions = Omit<EmailsSendAttachment, "content">;
 
 export class Attachment {
+  /**
+   * Creates an attachment for email sending from raw bytes.
+   * @param data - The attachment data.
+   * @param options - Additional attachment options such as filename, type, and contentId.
+   * @example
+   * ```ts
+   * const bytes = new Uint8Array([1, 2, 3]);
+   * const attachment = Attachment.fromBytes(bytes, { filename: "example.txt" });
+   * ```
+   */
   static fromBytes (
     data: ArrayBuffer | Uint8Array,
     options: AttachmentOptions
@@ -29,6 +39,15 @@ export class Attachment {
     };
   }
 
+  /**
+   * Creates an attachment for email sending from a Blob object.
+   * @param blob - The Blob object containing the attachment data.
+   * @param options - Additional attachment options such as filename, type, and contentId.
+   * @example
+   * ```ts
+   * const attachment = await Attachment.fromBlob(blob, { filename: "report.pdf" });
+   * ```
+   */
   static async fromBlob (blob: Blob, options: AttachmentOptions): Promise<EmailsSendAttachment> {
     if (!(blob instanceof Blob)) {
       throw new Error("Unable to create attachment: expected a Blob");
