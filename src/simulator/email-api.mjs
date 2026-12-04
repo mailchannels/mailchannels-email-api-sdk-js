@@ -226,7 +226,8 @@ export const createEmailApiHandler = ({ logRequests = true } = {}) => {
     const scope = ensureParentScope(apiKey);
     return {
       account: scope.account,
-      scopeHandle: scope.handle
+      scopeHandle: scope.handle,
+      credential: scope.credential
     };
   };
 
@@ -242,14 +243,20 @@ export const createEmailApiHandler = ({ logRequests = true } = {}) => {
       }
 
       const publicPaths = ["/tx/v1/webhook/public-key"];
+      const requiresApiKey = !publicPaths.includes(url.pathname);
 
       const apiKey = request.headers["x-api-key"];
-      if (!publicPaths.includes(url.pathname) && (typeof apiKey !== "string" || !apiKey)) {
+      if (requiresApiKey && (typeof apiKey !== "string" || !apiKey)) {
         sendJson(response, 401, { error: "Missing X-API-Key header." });
         return;
       }
 
-      const { account, scopeHandle } = resolveScope(apiKey);
+      const { account, scopeHandle, credential: scopedKey } = resolveScope(apiKey);
+      if (requiresApiKey && scopedKey?.enabled === false) {
+        sendJson(response, 403, { error: "API key is disabled." });
+        return;
+      }
+
       const body = await readBody(request).catch(() => undefined);
       if (body === undefined) {
         sendJson(response, 400, { error: "Invalid JSON request body." });
@@ -778,17 +785,25 @@ export const createEmailApiHandler = ({ logRequests = true } = {}) => {
           const apiKeyId = subAccount.apiKeys.length
             ? Math.max(...subAccount.apiKeys.map(key => key.id)) + 1
             : account.nextIds.apiKey++;
-          const keyValue = createId(`subkey_${handle}`);
-          subAccount.apiKeys.push({ id: apiKeyId, key: keyValue });
+
+          const credential = {
+            id: apiKeyId,
+            key: createId(`subkey_${handle}`),
+            enabled: true
+          };
+
+          subAccount.apiKeys.push(credential);
 
           const scope = {
             account,
+            credential,
             handle,
             type: "sub-account"
           };
-          apiKeyScopes.set(keyValue, scope);
 
-          sendJson(response, 201, { id: apiKeyId, key: keyValue });
+          apiKeyScopes.set(credential.key, scope);
+
+          sendJson(response, 201, credential);
           return;
         }
 
@@ -798,6 +813,24 @@ export const createEmailApiHandler = ({ logRequests = true } = {}) => {
         }
 
         const apiKeyItemMatch = suffix.match(/^api-key\/(\d+)$/);
+        if (apiKeyItemMatch && method === "PATCH") {
+          if (typeof body?.enabled !== "boolean") {
+            sendJson(response, 400, { error: "'enabled' must be a boolean." });
+            return;
+          }
+
+          const apiKeyId = Number(apiKeyItemMatch[1]);
+          const key = subAccount.apiKeys.find(key => key.id === apiKeyId);
+          if (!key) {
+            sendJson(response, 404, { error: `API key '${apiKeyId}' not found.` });
+            return;
+          }
+
+          key.enabled = body.enabled;
+          sendNoContent(response);
+          return;
+        }
+
         if (apiKeyItemMatch && method === "DELETE") {
           const apiKeyId = Number(apiKeyItemMatch[1]);
           const deletedKey = subAccount.apiKeys.find(key => key.id === apiKeyId);
