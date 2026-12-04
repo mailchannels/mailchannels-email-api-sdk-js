@@ -93,6 +93,14 @@ it('queues an email', async () => {
 
   expect(error).toBeNull()
   expect(data?.requestId).toBeDefined()
+  const scope = simulator.state.emailApi.apiKeyScopes.get('test-key')
+  expect(scope?.account.messages).toContainEqual(expect.objectContaining({
+    requestId: data?.requestId,
+    status: 'queued',
+    subject: 'Test',
+    to: ['recipient@example.net'],
+    content: [{ type: 'text/plain', value: 'Hello' }]
+  }))
 })
 ```
 
