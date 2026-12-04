@@ -30,11 +30,12 @@ export class Attachment {
     options: AttachmentOptions
   ): EmailsSendAttachment {
     const { filename, type, contentId } = options;
+    const decodedFilename = decodeFilename(filename) || "attachment";
 
     return {
       content: base64Content(data),
-      filename: decodeFilename(filename) || "attachment",
-      type: type || guessContentType(filename),
+      filename: decodedFilename,
+      type: type || guessContentType(decodedFilename),
       contentId
     };
   }
