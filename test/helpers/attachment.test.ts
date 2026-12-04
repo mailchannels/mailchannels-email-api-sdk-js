@@ -42,6 +42,14 @@ describe("Attachment", () => {
     expect(result.contentId).toBeUndefined();
   });
 
+  it("should infer the content type from the decoded filename in fromBytes", () => {
+    const bytes = new Uint8Array([65, 66, 67]);
+    const result = Attachment.fromBytes(bytes, { filename: "archive%2Epdf" });
+
+    expect(result.filename).toBe("archive.pdf");
+    expect(result.type).toBe("application/pdf");
+  });
+
   it("should keep the original filename in fromBytes when it is not valid URI encoding", () => {
     const buffer = new Uint8Array([68, 69, 70]).buffer;
     const result = Attachment.fromBytes(buffer, { filename: "100% complete.txt" });
@@ -94,6 +102,14 @@ describe("Attachment", () => {
     expect(result.filename).toBe("file.txt");
     expect(result.type).toBe("text/plain");
     expect(result.contentId).toBe("example-id");
+  });
+
+  it("should infer the content type from the decoded filename when blob.type is empty", async () => {
+    const blob = new Blob([new Uint8Array([80, 81, 82])]);
+    const result = await Attachment.fromBlob(blob, { filename: "archive%2Epdf" });
+
+    expect(result.filename).toBe("archive.pdf");
+    expect(result.type).toBe("application/pdf");
   });
 
   it("should throw an error in fromBlob if input is not a Blob", async () => {
