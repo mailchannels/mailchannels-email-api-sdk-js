@@ -1,4 +1,4 @@
-import { MailChannels, MailChannelsClient } from "@mailchannels/sdk";
+import { Emails, MailChannels, MailChannelsClient } from "@mailchannels/sdk";
 
 const sdk = new MailChannels("fixture-only-key");
 
@@ -17,16 +17,9 @@ void sdk.emails.send({
 }, true);
 
 const client = new MailChannelsClient("fixture-only-key");
+const emails = new Emails(client);
 
-void client.post<{ ok: boolean }>("/fixture", {
-  query: { test: true },
-  onResponse ({ response }) {
-    const status: number = response.status;
-    void status;
-  }
-});
-
-void sdk.emails.send({
+void emails.send({
   from: "sender@example.test",
   to: "recipient@example.test",
   subject: "Fixture",

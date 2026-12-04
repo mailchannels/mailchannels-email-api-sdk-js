@@ -9,7 +9,7 @@
 [![TypeScript][typescript-src]][typescript-href]
 [![Node.js][node-src]][node-href]
 
-> Built and tested against Email API `1.9.0`
+> Built and tested against Email API `1.10.0`
 
 Node.js SDK to integrate [MailChannels Email API](https://docs.mailchannels.com/email-api) into your
 JavaScript or TypeScript server-side applications.
@@ -181,9 +181,16 @@ const { data, error } = await mailchannels.emails.send({
 })
 ```
 
+If you started the simulator programmatically, use the same API key to find the captured messages.
+
+```ts
+const scope = simulator.state.emailApi.apiKeyScopes.get('local-test-key')
+const messages = scope?.account.messages
+```
+
 ### What the simulator supports today
 
-- Email sends and async sends
+- Email sends and async sends with in-memory message capture
 - Domain checks
 - DKIM key create, list, rotate, and update
 - Custom tracking domain create, list, update, and delete

@@ -34,6 +34,7 @@ const { data, error } = await mailchannels.subAccounts.apiKeys.create('validhand
 - `data` `SubAccountsApiKey | null` **nullable**
   - `id` `number` **guaranteed**: The API key ID for the sub-account.
   - `key` `string` **guaranteed**: API key for the sub-account.
+  - `enabled` `boolean` **guaranteed**: Whether the API key is enabled.
 
 [Error response](../_parts/error-response.md)
 

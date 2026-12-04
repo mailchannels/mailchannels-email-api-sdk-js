@@ -12,7 +12,7 @@ const fake = {
     offset: 5
   },
   response: {
-    data: [{ id: 123, key: "mc-sub-account-api-key" }],
+    data: [{ id: 123, key: "mc-sub-account-api-key", enabled: false }],
     error: null
   } satisfies SubAccountsApiKeysListResponse
 };

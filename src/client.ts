@@ -47,22 +47,27 @@ export class MailChannelsClient {
     });
   }
 
+  /** @internal */
   async post<T> (path: string, options?: Omit<MailChannelsFetchOptions, "method">) {
     return this._fetch<T>(path, { method: "POST", ...options });
   }
 
+  /** @internal */
   async get<T> (path: string, options?: Omit<MailChannelsFetchOptions, "method">) {
     return this._fetch<T>(path, { method: "GET", ...options });
   }
 
+  /** @internal */
   async delete<T> (path: string, options?: Omit<MailChannelsFetchOptions, "method">) {
     return this._fetch<T>(path, { method: "DELETE", ...options });
   }
 
+  /** @internal */
   async put<T> (path: string, options?: Omit<MailChannelsFetchOptions, "method">) {
     return this._fetch<T>(path, { method: "PUT", ...options });
   }
 
+  /** @internal */
   async patch<T> (path: string, options?: Omit<MailChannelsFetchOptions, "method">) {
     return this._fetch<T>(path, { method: "PATCH", ...options });
   }

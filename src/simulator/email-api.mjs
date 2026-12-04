@@ -70,6 +70,29 @@ const buildRenderedMessage = (payload, personalization) => {
   ].join("\n");
 };
 
+const captureMessages = (payload, personalizations, requestId, scopeHandle, status) => {
+  const timestamp = currentTimestamp();
+
+  return personalizations.map((personalization) => {
+    const to = (personalization.to || []).map(recipient => recipient.email);
+    const cc = (personalization.cc || []).map(recipient => recipient.email);
+    const bcc = (personalization.bcc || []).map(recipient => recipient.email);
+
+    return {
+      bcc,
+      cc,
+      content: (payload.content || []).map(({ type, value }) => ({ type, value })),
+      recipientCount: to.length + cc.length + bcc.length,
+      requestId,
+      scopeHandle,
+      status,
+      subject: personalization.subject ?? payload.subject ?? "",
+      timestamp,
+      to
+    };
+  });
+};
+
 const createMetricsBuckets = count => [{
   count,
   period_start: currentTimestamp()
@@ -172,6 +195,7 @@ const recordWebhookBatch = (
 
 const collectMessages = (account, filters = {}) => {
   return account.messages.filter((message) => {
+    if (message.status === "queued") return false;
     if (filters.campaignId && message.campaignId !== filters.campaignId) return false;
     if (
       filters.scopeHandle !== undefined
@@ -226,7 +250,8 @@ export const createEmailApiHandler = ({ logRequests = true } = {}) => {
     const scope = ensureParentScope(apiKey);
     return {
       account: scope.account,
-      scopeHandle: scope.handle
+      scopeHandle: scope.handle,
+      credential: scope.credential
     };
   };
 
@@ -242,14 +267,20 @@ export const createEmailApiHandler = ({ logRequests = true } = {}) => {
       }
 
       const publicPaths = ["/tx/v1/webhook/public-key"];
+      const requiresApiKey = !publicPaths.includes(url.pathname);
 
       const apiKey = request.headers["x-api-key"];
-      if (!publicPaths.includes(url.pathname) && (typeof apiKey !== "string" || !apiKey)) {
+      if (requiresApiKey && (typeof apiKey !== "string" || !apiKey)) {
         sendJson(response, 401, { error: "Missing X-API-Key header." });
         return;
       }
 
-      const { account, scopeHandle } = resolveScope(apiKey);
+      const { account, scopeHandle, credential: scopedKey } = resolveScope(apiKey);
+      if (requiresApiKey && scopedKey?.enabled === false) {
+        sendJson(response, 403, { error: "API key is disabled." });
+        return;
+      }
+
       const body = await readBody(request).catch(() => undefined);
       if (body === undefined) {
         sendJson(response, 400, { error: "Invalid JSON request body." });
@@ -271,15 +302,12 @@ export const createEmailApiHandler = ({ logRequests = true } = {}) => {
           return;
         }
 
-        const results = personalizations.map((personalization, index) => {
+        const messages = captureMessages(body, personalizations, requestId, scopeHandle, "sent");
+        const results = messages.map((message, index) => {
           const messageId = `<${randomUUID()}@simulator.mailchannels.local>`;
-          const recipientCount = [
-            ...(personalization.to || []),
-            ...(personalization.cc || []),
-            ...(personalization.bcc || [])
-          ].length;
 
           account.messages.push({
+            ...message,
             bounced: 0,
             campaignId: body?.campaign_id || "uncategorized",
             complained: 0,
@@ -290,10 +318,6 @@ export const createEmailApiHandler = ({ logRequests = true } = {}) => {
             open: body?.tracking_settings?.open_tracking?.enable ? 1 : 0,
             openTrackingDelivered: body?.tracking_settings?.open_tracking?.enable ? 1 : 0,
             processed: 1,
-            recipientCount,
-            requestId,
-            scopeHandle,
-            timestamp: currentTimestamp(),
             unsubscribeDelivered: body?.transactional === false ? 1 : 0,
             unsubscribed: 0
           });
@@ -316,7 +340,7 @@ export const createEmailApiHandler = ({ logRequests = true } = {}) => {
           recordWebhookBatch(account, webhook, eventCount);
         }
 
-        sendJson(response, 200, {
+        sendJson(response, 202, {
           request_id: requestId,
           results
         });
@@ -324,14 +348,20 @@ export const createEmailApiHandler = ({ logRequests = true } = {}) => {
       }
 
       if (method === "POST" && url.pathname === "/tx/v1/send-async") {
-        const eventCount = body?.personalizations?.length || 0;
+        const requestId = createId("request");
+        const personalizations = Array.isArray(body?.personalizations) ? body.personalizations : [];
+        const messages = captureMessages(body, personalizations, requestId, scopeHandle, "queued");
+        for (const message of messages) {
+          account.messages.push(message);
+        }
+
         for (const webhook of account.webhooks) {
-          recordWebhookBatch(account, webhook, eventCount);
+          recordWebhookBatch(account, webhook, messages.length);
         }
 
         sendJson(response, 202, {
           queued_at: currentTimestamp(),
-          request_id: createId("request")
+          request_id: requestId
         });
         return;
       }
@@ -778,17 +808,25 @@ export const createEmailApiHandler = ({ logRequests = true } = {}) => {
           const apiKeyId = subAccount.apiKeys.length
             ? Math.max(...subAccount.apiKeys.map(key => key.id)) + 1
             : account.nextIds.apiKey++;
-          const keyValue = createId(`subkey_${handle}`);
-          subAccount.apiKeys.push({ id: apiKeyId, key: keyValue });
+
+          const credential = {
+            id: apiKeyId,
+            key: createId(`subkey_${handle}`),
+            enabled: true
+          };
+
+          subAccount.apiKeys.push(credential);
 
           const scope = {
             account,
+            credential,
             handle,
             type: "sub-account"
           };
-          apiKeyScopes.set(keyValue, scope);
 
-          sendJson(response, 201, { id: apiKeyId, key: keyValue });
+          apiKeyScopes.set(credential.key, scope);
+
+          sendJson(response, 201, credential);
           return;
         }
 
@@ -798,6 +836,24 @@ export const createEmailApiHandler = ({ logRequests = true } = {}) => {
         }
 
         const apiKeyItemMatch = suffix.match(/^api-key\/(\d+)$/);
+        if (apiKeyItemMatch && method === "PATCH") {
+          if (typeof body?.enabled !== "boolean") {
+            sendJson(response, 400, { error: "'enabled' must be a boolean." });
+            return;
+          }
+
+          const apiKeyId = Number(apiKeyItemMatch[1]);
+          const key = subAccount.apiKeys.find(key => key.id === apiKeyId);
+          if (!key) {
+            sendJson(response, 404, { error: `API key '${apiKeyId}' not found.` });
+            return;
+          }
+
+          key.enabled = body.enabled;
+          sendNoContent(response);
+          return;
+        }
+
         if (apiKeyItemMatch && method === "DELETE") {
           const apiKeyId = Number(apiKeyItemMatch[1]);
           const deletedKey = subAccount.apiKeys.find(key => key.id === apiKeyId);
@@ -1009,7 +1065,7 @@ export const createEmailApiHandler = ({ logRequests = true } = {}) => {
       }
 
       if (url.pathname === "/tx/v1/usage" && method === "GET") {
-        let totalUsage = account.messages.length;
+        let totalUsage = collectMessages(account).length;
         let monthlyLimit = account.limit.sends;
 
         if (scopeHandle) {

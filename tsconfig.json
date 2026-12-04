@@ -18,6 +18,7 @@
     "moduleResolution": "Bundler",
     "declaration": true,
     "allowImportingTsExtensions": true,
+    "stripInternal": true,
     "types": ["node"],
     "paths": {
       "~/*": ["./src/*"]

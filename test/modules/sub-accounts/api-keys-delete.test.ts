@@ -4,7 +4,8 @@ import { SubAccounts } from "~/modules/sub-accounts";
 import { ErrorCode } from "~/internal/errors";
 
 const fake = {
-  validHandle: "validhandle123"
+  validHandle: "validhandle123",
+  id: 1
 };
 
 describe("apiKeys.delete", () => {
@@ -14,12 +15,12 @@ describe("apiKeys.delete", () => {
     } as unknown as MailChannelsClient;
 
     const subAccounts = new SubAccounts(mockClient);
-    const { success, error } = await subAccounts.apiKeys.delete(fake.validHandle, 1);
+    const { success, error } = await subAccounts.apiKeys.delete(fake.validHandle, fake.id);
 
     expect(success).toBe(true);
     expect(error).toBeNull();
     expect(mockClient.delete).toHaveBeenCalledWith(
-      `/tx/v1/sub-account/${encodeURIComponent(fake.validHandle)}/api-key/1`,
+      `/tx/v1/sub-account/${encodeURIComponent(fake.validHandle)}/api-key/${fake.id}`,
       expect.any(Object)
     );
   });
@@ -30,7 +31,7 @@ describe("apiKeys.delete", () => {
     } as unknown as MailChannelsClient;
 
     const subAccounts = new SubAccounts(mockClient);
-    const { success, error } = await subAccounts.apiKeys.delete("", 1);
+    const { success, error } = await subAccounts.apiKeys.delete("", fake.id);
 
     expect(error).toBeTruthy();
     expect(success).toBe(false);
@@ -45,7 +46,7 @@ describe("apiKeys.delete", () => {
     } as unknown as MailChannelsClient;
 
     const subAccounts = new SubAccounts(mockClient);
-    const { success, error } = await subAccounts.apiKeys.delete(fake.validHandle, 1);
+    const { success, error } = await subAccounts.apiKeys.delete(fake.validHandle, fake.id);
 
     expect(error).toBeTruthy();
     expect(success).toBe(false);
@@ -58,7 +59,7 @@ describe("apiKeys.delete", () => {
     } as unknown as MailChannelsClient;
 
     const subAccounts = new SubAccounts(mockClient);
-    const { success, error } = await subAccounts.apiKeys.delete(fake.validHandle, 1);
+    const { success, error } = await subAccounts.apiKeys.delete(fake.validHandle, fake.id);
 
     expect(error).toBeTruthy();
     expect(success).toBe(false);
@@ -71,7 +72,7 @@ describe("apiKeys.delete", () => {
     } as unknown as MailChannelsClient;
 
     const subAccounts = new SubAccounts(mockClient);
-    const { success, error } = await subAccounts.apiKeys.delete(fake.validHandle, 1);
+    const { success, error } = await subAccounts.apiKeys.delete(fake.validHandle, fake.id);
 
     expect(error).toBeTruthy();
     expect(success).toBe(false);
@@ -84,8 +85,8 @@ describe("apiKeys.delete", () => {
     } as unknown as MailChannelsClient;
 
     const subAccounts = new SubAccounts(mockClient);
-    const result = await subAccounts.apiKeys.delete(fake.validHandle, 1);
-    const deprecatedResult = await subAccounts.deleteApiKey(fake.validHandle, 1);
+    const result = await subAccounts.apiKeys.delete(fake.validHandle, fake.id);
+    const deprecatedResult = await subAccounts.deleteApiKey(fake.validHandle, fake.id);
 
     expect(result).toStrictEqual(deprecatedResult);
     expect(mockClient.delete).toHaveBeenCalledTimes(2);

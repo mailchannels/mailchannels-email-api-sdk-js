@@ -45,6 +45,9 @@ if (deleteError) { /*...*/ }
 
 Each sub-account has its own API keys and SMTP passwords.
 
+API key create and list responses include the `enabled` status. A disabled key cannot authenticate
+until it is re-enabled. Pass `true` to `apiKeys.update(handle, id, enabled)` to re-enable a key.
+
 ```ts
 // API keys
 const { data: createdKey, error: createErr } = await mc.subAccounts.apiKeys.create('clienta')
@@ -53,6 +56,9 @@ if (createErr) { /*...*/ }
 
 const { data: keys, error: listErr } = await mc.subAccounts.apiKeys.list('clienta')
 if (listErr) { /*...*/ }
+
+const { error: disableErr } = await mc.subAccounts.apiKeys.update('clienta', storedKeyId, false)
+if (disableErr) { /*...*/ }
 
 const { error: deleteErr } = await mc.subAccounts.apiKeys.delete('clienta', storedKeyId)
 if (deleteErr) { /*...*/ }

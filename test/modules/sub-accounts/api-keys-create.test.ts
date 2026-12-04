@@ -7,9 +7,13 @@ import { ErrorCode } from "~/internal/errors";
 
 const fake = {
   validHandle: "validhandle123",
-  apiResponse: { id: 1, key: "api-key-value" } satisfies SubAccountsApiKeysCreateApiResponse,
+  apiResponse: {
+    id: 1,
+    key: "api-key-value",
+    enabled: true
+  } satisfies SubAccountsApiKeysCreateApiResponse,
   expectedResponse: {
-    data: { id: 1, key: "api-key-value" },
+    data: { id: 1, key: "api-key-value", enabled: true },
     error: null
   } satisfies SubAccountsApiKeysCreateResponse
 };
