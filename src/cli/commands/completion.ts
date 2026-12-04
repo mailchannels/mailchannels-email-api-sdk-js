@@ -1,5 +1,6 @@
 import { type CommandDef, type SubCommandsDef, defineCommand } from "citty";
 import { collectEntries } from "../utils/completion/collect-entries";
+import { install } from "../utils/completion/install";
 import { renderBash, renderFish, renderPowerShell, renderZsh } from "../utils/completion/render";
 
 export const createCompletionCommand = (getRoot: () => CommandDef) => {
@@ -15,11 +16,29 @@ export const createCompletionCommand = (getRoot: () => CommandDef) => {
     subCommands[shell] = defineCommand({
       meta: {
         name: shell,
-        description: `Render the ${shell} completion script`
+        description: `Render or install the ${shell} completion script`
       },
-      async run () {
-        const entries = await collectEntries(getRoot());
-        process.stdout.write(render(entries));
+      args: {
+        install: { type: "boolean" }
+      },
+      async run ({ args }) {
+        if (!args.install) {
+          const entries = await collectEntries(getRoot());
+          process.stdout.write(render(entries));
+          return;
+        }
+
+        try {
+          for (const profile of await install(shell)) {
+            if (profile.added) console.info(`[Completion] Installed in ${profile.path}`);
+            else console.info(`[Completion] Already installed in ${profile.path}`);
+          }
+          console.info("[Completion] Open a new shell to load completions.");
+        }
+        catch (error) {
+          console.error(`[Completion] ${error instanceof Error ? error.message : String(error)}`);
+          process.exitCode = 1;
+        }
       }
     });
   }
@@ -27,7 +46,7 @@ export const createCompletionCommand = (getRoot: () => CommandDef) => {
   return defineCommand({
     meta: {
       name: "completion",
-      description: "Render a shell completion script"
+      description: "Render or install a shell completion script"
     },
     subCommands
   });

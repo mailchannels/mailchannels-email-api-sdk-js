@@ -866,15 +866,32 @@ simulator with the CLI.
 
 ## Shell completion
 
-Load the completion script for your current shell session.
+Run the command for the shell you want to set up.
+
+```sh
+mailchannels completion bash --install
+mailchannels completion zsh --install
+mailchannels completion fish --install
+mailchannels completion powershell --install
+```
+
+### Manual shell completion setup
+
+For manual setup, run the command below for your current session or add it to the indicated startup
+file for future sessions.
 
 ### Bash
+
+Add the command to `~/.bashrc`. If you use login sessions, source `~/.bashrc` from your Bash login
+profile.
 
 ```bash
 source <(mailchannels completion bash)
 ```
 
 ### Zsh
+
+Add these commands to `$ZDOTDIR/.zshrc` if `ZDOTDIR` is set, or to `~/.zshrc` otherwise.
 
 ```zsh
 autoload -Uz compinit && compinit
@@ -885,11 +902,15 @@ If your Zsh configuration already runs `compinit`, use just the `source` line af
 
 ### Fish
 
+Add the command to your `config.fish`.
+
 ```fish
 mailchannels completion fish | source
 ```
 
 ### PowerShell
+
+Add the command to `$PROFILE.CurrentUserCurrentHost`.
 
 ```powershell
 mailchannels completion powershell | Out-String | Invoke-Expression
