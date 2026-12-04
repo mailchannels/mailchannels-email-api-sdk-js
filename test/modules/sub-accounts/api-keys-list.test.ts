@@ -12,13 +12,13 @@ const fake = {
   validHandle: "validhandle123",
   options: { limit: 10, offset: 0 } satisfies SubAccountsApiKeysListOptions,
   apiResponse: [
-    { id: 1, key: "api-key-1" },
-    { id: 2, key: "api-key-2" }
+    { id: 1, key: "api-key-1", enabled: true },
+    { id: 2, key: "api-key-2", enabled: false }
   ] satisfies SubAccountsApiKeysListApiResponse,
   expectedResponse: {
     data: [
-      { id: 1, key: "api-key-1" },
-      { id: 2, key: "api-key-2" }
+      { id: 1, key: "api-key-1", enabled: true },
+      { id: 2, key: "api-key-2", enabled: false }
     ],
     error: null
   } satisfies SubAccountsApiKeysListResponse

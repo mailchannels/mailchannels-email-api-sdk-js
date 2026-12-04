@@ -1,5 +1,5 @@
 {
-  "version": "1.9.0",
+  "version": "1.10.0",
   "endpoints": [
     {
       "module": "domains",
@@ -137,6 +137,12 @@
       "module": "subAccounts",
       "method": "apiKeys.delete",
       "httpMethod": "DELETE",
+      "path": "/sub-account/{handle}/api-key/{id}"
+    },
+    {
+      "module": "subAccounts",
+      "method": "apiKeys.update",
+      "httpMethod": "PATCH",
       "path": "/sub-account/{handle}/api-key/{id}"
     },
     {

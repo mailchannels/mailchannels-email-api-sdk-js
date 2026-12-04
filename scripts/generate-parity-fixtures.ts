@@ -101,6 +101,10 @@ const methodMap = {
     module: "subAccounts",
     method: "apiKeys.delete"
   },
+  "PATCH /sub-account/{handle}/api-key/{id}": {
+    module: "subAccounts",
+    method: "apiKeys.update"
+  },
   "DELETE /sub-account/{handle}/limit": {
     module: "subAccounts",
     method: "limits.delete"

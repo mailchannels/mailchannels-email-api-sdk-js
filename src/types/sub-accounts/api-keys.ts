@@ -9,6 +9,10 @@ export interface SubAccountsApiKey {
    * API key for the sub-account.
    */
   key: string;
+  /**
+   * Whether the API key is enabled.
+   */
+  enabled: boolean;
 }
 
 export type SubAccountsApiKeysCreateResponse = DataResponse<SubAccountsApiKey>;

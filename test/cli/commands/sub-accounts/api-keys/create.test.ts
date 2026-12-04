@@ -8,7 +8,7 @@ const fake = {
   args: ["--api-key", "test-api-key"],
   handle: "acme",
   response: {
-    data: { id: 123, key: "mc-sub-account-api-key" },
+    data: { id: 123, key: "mc-sub-account-api-key", enabled: true },
     error: null
   } satisfies SubAccountsApiKeysCreateResponse
 };
