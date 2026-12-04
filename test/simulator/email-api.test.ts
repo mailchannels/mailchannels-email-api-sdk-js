@@ -32,6 +32,87 @@ describe("Email API simulator", () => {
     errorSpy.mockRestore();
   });
 
+  it.each([
+    { path: "/tx/v1/send", status: 202, field: "results" },
+    { path: "/tx/v1/send?dry-run=true", status: 200, field: "data" },
+    { path: "/tx/v1/send-async", status: 202, field: "queued_at" }
+  ])("should return HTTP $status and $field for $path", async ({ path, status, field }) => {
+    const fake = {
+      content: [{ type: "text/plain", value: "Hello" }],
+      from: { email: "sender@example.com" },
+      personalizations: [{ to: [{ email: "recipient@example.com" }] }],
+      subject: "Hello"
+    };
+    const response = await fetch(`${baseUrl}${path}`, {
+      body: JSON.stringify(fake),
+      headers: { "Content-Type": "application/json", "X-Api-Key": "send-contract-key" },
+      method: "POST"
+    });
+
+    expect(response.status).toBe(status);
+    expect(await response.json()).toHaveProperty(field);
+  });
+
+  it.each(["send", "queue"] as const)("should capture email details from %s", async (method) => {
+    const apiKey = `capture-${method}-key`;
+    const mailchannels = new MailChannels(apiKey, { baseUrl });
+    const fake = {
+      from: "sender@example.com",
+      html: "<p>Hello {{name}}</p>",
+      personalizations: [
+        {
+          bcc: "archive@example.com",
+          cc: "copy@example.com",
+          subject: "Welcome Alice",
+          to: [{ email: "alice@example.com", name: "Alice" }, "team@example.com"]
+        },
+        {
+          to: "bob@example.com"
+        }
+      ],
+      subject: "Welcome",
+      template: { type: "mustache" as const, data: { name: "Reader" } },
+      text: "Hello {{name}}"
+    };
+
+    const { data, error } = await mailchannels.emails[method](fake);
+
+    expect(error).toBeNull();
+    expect(data?.requestId).toBeTruthy();
+
+    const scope = simulator.state.emailApi.apiKeyScopes.get(apiKey);
+    const content = [
+      { type: "text/plain", value: fake.text },
+      { type: "text/html", value: fake.html }
+    ];
+    const status = method === "send" ? "sent" : "queued";
+    expect(scope?.account.messages).toMatchObject([
+      {
+        bcc: ["archive@example.com"],
+        cc: ["copy@example.com"],
+        content,
+        requestId: data?.requestId,
+        status,
+        subject: "Welcome Alice",
+        timestamp: expect.any(String),
+        to: ["alice@example.com", "team@example.com"]
+      },
+      {
+        bcc: [],
+        cc: [],
+        content,
+        requestId: data?.requestId,
+        status,
+        subject: fake.subject,
+        timestamp: expect.any(String),
+        to: ["bob@example.com"]
+      }
+    ]);
+    const sentCount = method === "send" ? 2 : 0;
+    expect((await mailchannels.metrics.usage()).data?.total).toBe(sentCount);
+    expect((await mailchannels.metrics.volume()).data?.delivered).toBe(sentCount);
+  });
+
   it("should support the primary email and webhook flows against a local server", async () => {
     const mailchannels = new MailChannels(parentApiKey, { baseUrl });
 
@@ -84,6 +165,8 @@ describe("Email API simulator", () => {
     }, true);
 
     expect(dryRunResult.data?.rendered?.[0]).toContain("Hello Bob");
+    const parentScope = simulator.state.emailApi.apiKeyScopes.get(parentApiKey);
+    expect(parentScope?.account.messages).toHaveLength(1);
 
     const queueResult = await mailchannels.emails.queue({
       from: "sender@example.com",
@@ -316,6 +399,12 @@ describe("Email API simulator", () => {
       subject: "Sub-account"
     });
     expect(subAccountSendResult.data?.requestId).toBeTruthy();
+    const subAccountScope = simulator.state.emailApi.apiKeyScopes.get(createdApiKey.key);
+    expect(subAccountScope?.account.messages).toContainEqual(expect.objectContaining({
+      requestId: subAccountSendResult.data?.requestId,
+      scopeHandle: "simacct",
+      subject: "Sub-account"
+    }));
 
     const usageResult = await mailchannels.metrics.usage();
     expect((usageResult.data?.total || 0) >= 1).toBe(true);
