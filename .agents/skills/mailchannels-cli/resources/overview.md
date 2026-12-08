@@ -72,9 +72,76 @@ By default, it installs the latest release.
 | `simulate` | Start the local API simulator. | [simulator](simulator.md) |
 | `docs` | Open https://docs.mailchannels.com in the default browser. | — |
 | `dashboard` | Open https://dash.mailchannels.com/ in the default browser. | — |
+| `completion` | Print or install completion for Bash, Zsh, Fish, or PowerShell. | [Shell completion](#shell-completion) |
 
 `docs` and `dashboard` launch a GUI browser (`cmd /c start`, `open`, or `xdg-open`). Skip them in
 headless or agent sessions.
+
+## Shell Completion
+
+Run `mailchannels completion <shell> --install` with `bash`, `zsh`, `fish`, or `powershell` to set
+up completion for new sessions. On Windows, installation looks for the calling PowerShell executable
+through launchers. If it finds no caller, it uses `pwsh.exe` from PATH when available, or Windows
+PowerShell. On macOS and Linux, PowerShell installation uses `pwsh` on PATH.
+
+For Bash, the installer uses the first existing login profile among `~/.bash_profile`,
+`~/.bash_login`, and `~/.profile`, in that order. If none exists, it creates `~/.bash_profile` on
+macOS or `~/.profile` elsewhere. It also updates `~/.bashrc` for interactive non-login sessions.
+Repeated installs skip profiles that already contain the block. Open a new shell with `mailchannels`
+on PATH to load completions.
+
+Zsh installation runs `zsh` from PATH to locate `.zshrc` after loading `.zshenv`, including when
+`ZDOTDIR` is set there without being exported. Use [manual setup](#manual-shell-completion-setup)
+if `.zprofile` sets `ZDOTDIR` without exporting it.
+
+PowerShell installs into the standard console profile, including for VS Code's regular terminal.
+Use [manual setup](#manual-shell-completion-setup) for the PowerShell extension's Integrated
+Console. Automatic installation reports an error for UTF-32 profiles.
+
+For Fish, the installer writes `fish/completions/mailchannels.fish` under an absolute
+`$XDG_CONFIG_HOME`, or under `~/.config` by default. Fish loads the script when completion is first
+requested.
+
+### Manual shell completion setup
+
+For manual setup, run the command below for your current session or add it to the indicated startup
+file for future sessions.
+
+#### Bash
+
+Add the command to `~/.bashrc`. If you use login sessions, source `~/.bashrc` from your Bash login
+profile.
+
+```bash
+source <(mailchannels completion bash)
+```
+
+#### Zsh
+
+Add these commands to `$ZDOTDIR/.zshrc` if `ZDOTDIR` is set, or to `~/.zshrc` otherwise.
+
+```zsh
+autoload -Uz compinit && compinit
+source <(mailchannels completion zsh)
+```
+
+If your Zsh configuration already runs `compinit`, use just the `source` line after it.
+
+#### Fish
+
+Add the command to your `config.fish`.
+
+```fish
+mailchannels completion fish | source
+```
+
+#### PowerShell
+
+Add the command to `$PROFILE.CurrentUserCurrentHost`.
+
+```powershell
+mailchannels completion powershell | Out-String | Invoke-Expression
+```
 
 ## Getting Help
 
