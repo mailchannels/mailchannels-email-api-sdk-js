@@ -30,3 +30,4 @@ platform.
 ## Integrations
 
 - [Nodemailer](./integrations/nodemailer.md)
+- [Better Auth](./integrations/better-auth.md)
