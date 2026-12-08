@@ -875,6 +875,10 @@ mailchannels completion fish --install
 mailchannels completion powershell --install
 ```
 
+`--install` works best with standard shell startup files, including PowerShell in VS Code's regular
+terminal. Use [manual setup](#manual-shell-completion-setup) for the PowerShell extension's
+Integrated Console or for a Zsh login shell that sets `ZDOTDIR` in `.zprofile` without exporting it.
+
 ### Manual shell completion setup
 
 For manual setup, run the command below for your current session or add it to the indicated startup

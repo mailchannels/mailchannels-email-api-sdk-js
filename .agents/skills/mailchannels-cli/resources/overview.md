@@ -91,10 +91,12 @@ Repeated installs skip profiles that already contain the block. Open a new shell
 on PATH to load completions.
 
 Zsh installation runs `zsh` from PATH to locate `.zshrc` after loading `.zshenv`, including when
-`ZDOTDIR` is set there without being exported.
+`ZDOTDIR` is set there without being exported. Use [manual setup](#manual-shell-completion-setup)
+if `.zprofile` sets `ZDOTDIR` without exporting it.
 
-PowerShell installs into the console host's `$PROFILE.CurrentUserCurrentHost`. Automatic
-installation reports an error for UTF-32 profiles
+PowerShell installs into the standard console profile, including for VS Code's regular terminal.
+Use [manual setup](#manual-shell-completion-setup) for the PowerShell extension's Integrated
+Console. Automatic installation reports an error for UTF-32 profiles.
 
 For Fish, the installer writes `fish/completions/mailchannels.fish` under an absolute
 `$XDG_CONFIG_HOME`, or under `~/.config` by default. Fish loads the script when completion is first
