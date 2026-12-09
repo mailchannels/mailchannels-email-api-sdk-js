@@ -1,6 +1,6 @@
 # Examples
 
-Explore our collection of sample projects on Bitbucket.
+Explore our collection of sample projects.
 
 ## Frameworks
 
@@ -29,3 +29,4 @@ Explore our collection of sample projects on Bitbucket.
 ## Integrations
 
 - [Nodemailer](../../examples/integrations/nodemailer)
+- [Better Auth](../../examples/integrations/better-auth)
