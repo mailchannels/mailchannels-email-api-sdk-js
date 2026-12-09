@@ -46,8 +46,10 @@ export default defineCommand({
       process.exit(1);
     }
 
-    console.info("[Custom Tracking] Custom tracking domain updated successfully:"
-      + tabulatedSections(data)
-    );
+    const message = data.dnsSetupRequired
+      ? "DNS setup required to complete domain update."
+      : "Custom tracking domain updated successfully:";
+
+    console.info(`[Custom Tracking] ${message}` + tabulatedSections(data));
   }
 });

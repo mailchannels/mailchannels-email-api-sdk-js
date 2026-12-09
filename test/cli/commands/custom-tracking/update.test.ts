@@ -88,6 +88,27 @@ describe("custom-tracking update", () => {
     });
   });
 
+  it("should print DNS verification details when reactivation requires setup", async () => {
+    const response = {
+      data: {
+        dnsSetupRequired: true,
+        token: "550e8400-e29b-41d4-a716-446655440000",
+        txtRecordName: "_mailchannels-verify.click.example.com",
+        txtRecordValue: "550e8400-e29b-41d4-a716-446655440000",
+        instructions: "Add this TXT record"
+      },
+      error: null
+    } satisfies DomainsCustomTrackingUpdateResponse;
+    mockUpdate.mockResolvedValueOnce(response);
+
+    await runCommand(update, { rawArgs: fake.args });
+
+    expect(console.info).toHaveBeenCalledWith(
+      "[Custom Tracking] DNS setup required to complete domain update."
+      + tabulatedSections(response.data)
+    );
+  });
+
   it("should exit with error when hostname or scope is missing", async () => {
     await expect(
       runCommand(update, { rawArgs: ["--api-key", "test-api-key", "--hostname", fake.hostname] })

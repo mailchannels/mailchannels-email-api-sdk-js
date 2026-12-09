@@ -101,10 +101,9 @@ mailchannels custom-tracking update \
 Providing neither `--name` nor `--status` fails with
 `At least one of 'name' or 'status' must be provided.`
 
-`update` always prints `Custom tracking domain updated successfully:` — **even when re-activating
-a domain whose DNS verification has lapsed**. Check the `Dns Setup Required` field in the output:
-when it is `true`, complete the DNS setup described above, then repeat the update with the same
-`--hostname` and `--scope`, plus `--status active`.
+When DNS verification is pending, `update` prints `DNS setup required to complete domain update.`
+along with the DNS record details and instructions. Complete the DNS setup described above, then
+repeat the update with the same `--hostname` and `--scope`, plus `--status active`.
 
 ## Delete
 
