@@ -1,0 +1,22 @@
+{
+  "name": "mailchannels-better-auth-example",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file=.env src/app.ts",
+    "dev": "node --env-file=.env --watch src/app.ts",
+    "test:types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@mailchannels/sdk": "^1.13.0",
+    "better-auth": "^1.7.30"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  },
+  "engines": {
+    "node": ">=22.18.0"
+  }
+}
