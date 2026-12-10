@@ -1,5 +1,6 @@
 import { defineCommand } from "citty";
 import { getApiKey } from "../../../utils/shared/get-api-key";
+import { writeJsonOutput } from "../../../utils/shared/output";
 import { sharedArgs } from "../../../utils/shared/args";
 import { SubAccounts } from "../../../../mailchannels";
 import { MailChannelsCliClient } from "../../../client";
@@ -19,7 +20,9 @@ export default defineCommand({
     const client = new MailChannelsCliClient(apiKey);
     const subAccounts = new SubAccounts(client);
 
-    const { error } = await subAccounts.apiKeys.delete(args["handle"], Number(args["id"]));
+    const { success, error } = await subAccounts.apiKeys.delete(args["handle"], Number(args["id"]));
+
+    if (args["json"]) return writeJsonOutput({ success, error });
 
     if (error) {
       console.error(`[Sub-Accounts] ${error.message}`);

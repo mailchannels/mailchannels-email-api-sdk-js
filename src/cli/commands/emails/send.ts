@@ -1,5 +1,6 @@
 import { defineCommand } from "citty";
 import { getApiKey } from "../../utils/shared/get-api-key";
+import { writeJsonOutput } from "../../utils/shared/output";
 import { emailArgs } from "../../utils/emails/args";
 import { parseOptions } from "../../utils/emails/parse-options";
 import { tabulatedSections } from "../../utils/shared/sections";
@@ -22,6 +23,8 @@ export default defineCommand({
 
     const sendOptions = await parseOptions(args);
     const { data, error } = await emails.send(sendOptions, args["dry-run"]);
+
+    if (args["json"]) return writeJsonOutput({ data, error });
 
     if (error) {
       console.error(`[Emails] ${error.message}`);

@@ -14,7 +14,7 @@ const fake = {
   } satisfies SuccessResponse
 };
 
-const mockDeleteAll = vi.fn().mockResolvedValue({ error: null });
+const mockDeleteAll = vi.fn().mockResolvedValue(fake.response);
 
 vi.mock("~/mailchannels", async () => ({
   ...(await vi.importActual("~/mailchannels")),
@@ -48,5 +48,16 @@ describe("delete-all", () => {
     await expect(
       runCommand(deleteAll, { rawArgs: fake.args })
     ).rejects.toThrow();
+  });
+
+  it("should write command response as JSON with --json", async ({ onTestFinished }) => {
+    const write = vi.spyOn(process.stdout, "write").mockReturnValue(true);
+    onTestFinished(() => write.mockRestore());
+
+    await runCommand(deleteAll, { rawArgs: [...fake.args, "--json"] });
+
+    expect(write).toHaveBeenCalledExactlyOnceWith(
+      `${JSON.stringify({ success: fake.response.success }, null, 2)}\n`
+    );
   });
 });

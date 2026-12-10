@@ -1,5 +1,6 @@
 import { defineCommand } from "citty";
 import { getApiKey } from "../../../utils/shared/get-api-key";
+import { writeJsonOutput } from "../../../utils/shared/output";
 import { sharedArgs } from "../../../utils/shared/args";
 import { SubAccounts } from "../../../../mailchannels";
 import { MailChannelsCliClient } from "../../../client";
@@ -24,9 +25,11 @@ export default defineCommand({
       process.exit(1);
     }
 
-    const { error } = await subAccounts.limits.set(args["handle"], {
+    const { success, error } = await subAccounts.limits.set(args["handle"], {
       sends: Number(args["sends"])
     });
+
+    if (args["json"]) return writeJsonOutput({ success, error });
 
     if (error) {
       console.error(`[Sub-Accounts] ${error.message}`);

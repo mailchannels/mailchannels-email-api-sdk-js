@@ -1,5 +1,6 @@
 import { defineCommand } from "citty";
 import { getApiKey } from "../../utils/shared/get-api-key";
+import { writeJsonOutput } from "../../utils/shared/output";
 import { parsePagination } from "../../utils/shared/parse-pagination";
 import { tabulatedSections } from "../../utils/shared/sections";
 import { toWordsKeys } from "../../utils/shared/style";
@@ -36,6 +37,8 @@ export default defineCommand({
       sortOrder: args["sort-order"] as MetricsSendersOptions["sortOrder"],
       ...parsePagination(args["limit"], args["offset"])
     });
+
+    if (args["json"]) return writeJsonOutput({ data, error });
 
     if (error) {
       console.error(`[Metrics] ${error.message}`);

@@ -1,5 +1,6 @@
 import { defineCommand } from "citty";
 import { getApiKey } from "../../utils/shared/get-api-key";
+import { writeJsonOutput } from "../../utils/shared/output";
 import { buildMetricsTimeSeries } from "../../utils/metrics/time-series";
 import { tabulatedSections } from "../../utils/shared/sections";
 import { toWordsKeys } from "../../utils/shared/style";
@@ -26,6 +27,8 @@ export default defineCommand({
       campaignId: args["campaign-id"],
       interval: args["interval"] as MetricsOptions["interval"]
     });
+
+    if (args["json"]) return writeJsonOutput({ data, error });
 
     if (error) {
       console.error(`[Metrics] ${error.message}`);
