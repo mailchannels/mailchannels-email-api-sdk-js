@@ -73,6 +73,7 @@ describe("completion", () => {
     expect(sendOptions).toEqual(expect.arrayContaining([
       expect.stringMatching(/ -l 'text-file' -r$/),
       expect.stringMatching(/ -s 'k' -r$/),
+      expect.stringMatching(/ -l 'json'$/),
       expect.stringMatching(/ -l 'no-transactional'$/)
     ]));
   });
