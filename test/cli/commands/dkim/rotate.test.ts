@@ -122,4 +122,15 @@ describe("rotate", () => {
       runCommand(rotate, { rawArgs: fake.args })
     ).rejects.toThrow();
   });
+
+  it("should write command response as JSON with --json", async ({ onTestFinished }) => {
+    const write = vi.spyOn(process.stdout, "write").mockReturnValue(true);
+    onTestFinished(() => write.mockRestore());
+
+    await runCommand(rotate, { rawArgs: [...fake.args, "--json"] });
+
+    expect(write).toHaveBeenCalledExactlyOnceWith(
+      `${JSON.stringify({ data: fake.response.data }, null, 2)}\n`
+    );
+  });
 });

@@ -1,5 +1,6 @@
 import { defineCommand } from "citty";
 import { getApiKey } from "../../../utils/shared/get-api-key";
+import { writeJsonOutput } from "../../../utils/shared/output";
 import { sharedArgs } from "../../../utils/shared/args";
 import { toWordsKeys } from "../../../utils/shared/style";
 import { SubAccounts } from "../../../../mailchannels";
@@ -20,6 +21,8 @@ export default defineCommand({
     const subAccounts = new SubAccounts(client);
 
     const { data, error } = await subAccounts.smtpPasswords.list(args["handle"]);
+
+    if (args["json"]) return writeJsonOutput({ data, error });
 
     if (error) {
       console.error(`[Sub-Accounts] ${error.message}`);

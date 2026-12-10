@@ -1,5 +1,6 @@
 import { defineCommand } from "citty";
 import { getApiKey } from "../../utils/shared/get-api-key";
+import { writeJsonOutput } from "../../utils/shared/output";
 import { sharedArgs } from "../../utils/shared/args";
 import { Webhooks } from "../../../mailchannels";
 import { MailChannelsCliClient } from "../../client";
@@ -26,9 +27,11 @@ export default defineCommand({
       process.exit(1);
     }
 
-    const { error } = await webhooks.create(args["endpoint"], {
+    const { success, error } = await webhooks.create(args["endpoint"], {
       failureThreshold: failureThreshold !== undefined ? Number(failureThreshold) : undefined
     });
+
+    if (args["json"]) return writeJsonOutput({ success, error });
 
     if (error) {
       console.error(`[Webhooks] ${error.message}`);

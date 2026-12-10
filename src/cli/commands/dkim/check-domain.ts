@@ -1,5 +1,6 @@
 import { defineCommand } from "citty";
 import { getApiKey } from "../../utils/shared/get-api-key";
+import { writeJsonOutput } from "../../utils/shared/output";
 import { sharedArgs } from "../../utils/shared/args";
 import { styleText, styleUrls, toWordsKeys } from "../../utils/shared/style";
 import { Domains, type DomainsCheckVerdict } from "../../../mailchannels";
@@ -33,6 +34,8 @@ export default defineCommand({
       envelopeFromDomain: args["envelope-from-domain"],
       senderId: args["sender-id"]
     });
+
+    if (args["json"]) return writeJsonOutput({ data, error });
 
     if (error) {
       console.error(`[DKIM] ${error.message}`);

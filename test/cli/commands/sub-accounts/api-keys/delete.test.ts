@@ -52,4 +52,16 @@ describe("api-keys delete", () => {
       })
     ).rejects.toThrow();
   });
+
+  it("should write command response as JSON with --json", async ({ onTestFinished }) => {
+    const write = vi.spyOn(process.stdout, "write").mockReturnValue(true);
+    onTestFinished(() => write.mockRestore());
+
+    const args = [...fake.args, "--handle", fake.handle, "--id", String(fake.id), "--json"];
+    await runCommand(deleteApiKey, { rawArgs: args });
+
+    expect(write).toHaveBeenCalledExactlyOnceWith(
+      `${JSON.stringify({ success: fake.response.success }, null, 2)}\n`
+    );
+  });
 });

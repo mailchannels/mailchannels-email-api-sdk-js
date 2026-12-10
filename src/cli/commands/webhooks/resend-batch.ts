@@ -1,5 +1,6 @@
 import { defineCommand } from "citty";
 import { getApiKey } from "../../utils/shared/get-api-key";
+import { writeJsonOutput } from "../../utils/shared/output";
 import { sharedArgs } from "../../utils/shared/args";
 import { tabulatedSections } from "../../utils/shared/sections";
 import { Webhooks } from "../../../mailchannels";
@@ -20,6 +21,8 @@ export default defineCommand({
     const webhooks = new Webhooks(client);
 
     const { data, error } = await webhooks.resendBatch(Number(args["batch-id"]));
+
+    if (args["json"]) return writeJsonOutput({ data, error });
 
     if (error) {
       console.error(`[Webhooks] ${error.message}`);

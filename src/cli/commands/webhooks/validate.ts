@@ -2,6 +2,7 @@ import { defineCommand } from "citty";
 import { getApiKey } from "../../utils/shared/get-api-key";
 import { sharedArgs } from "../../utils/shared/args";
 import { toWordsKeys } from "../../utils/shared/style";
+import { writeJsonOutput } from "../../utils/shared/output";
 import { Webhooks } from "../../../mailchannels";
 import { MailChannelsCliClient } from "../../client";
 
@@ -20,6 +21,8 @@ export default defineCommand({
     const webhooks = new Webhooks(client);
 
     const { data, error } = await webhooks.validate(args["request-id"]);
+
+    if (args["json"]) return writeJsonOutput({ data, error });
 
     if (error) {
       console.error(`[Webhooks] ${error.message}`);
