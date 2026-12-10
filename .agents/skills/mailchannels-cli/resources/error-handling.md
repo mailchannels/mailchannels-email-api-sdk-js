@@ -12,6 +12,10 @@ HTTP status code, so infer them from the wording. (The `mailchannels-js` skill's
 a command's own code runs — a missing API key, argument-parsing errors — have no `[<Area>]`
 tag.
 
+With `--json`, the CLI writes an SDK failure as a JSON object with a single `error` field to
+stderr and exits with code `1`. Read `error.message`, `error.type`, `error.statusCode`, and
+`error.response`. See [JSON output](output-format.md#json-output).
+
 ## Where Failures Come From
 
 | Source | Examples | Happens |
@@ -53,9 +57,8 @@ tag.
 | Missing or invalid flags, validation messages, `Invalid API key.`, access denied, conflicts, payload too large | **No.** The caller must fix the input or credentials. |
 | Rate limiting, server errors, network failures, timeouts | Yes, after backing off. The CLI has no built-in retry. |
 
-Rate-limit (429) and server (5xx) responses reach you as generic wording such as
-`Unknown error.` plus whatever detail the API sent — the status code is not printed. Treat an
-unexplained failure as possibly transient.
+Rate-limit (429) and server (5xx) responses can have a generic message such as `Unknown error.`
+plus whatever detail the API sent. Use `--json` to read the HTTP status code.
 
 **Don't blindly re-run `emails send` or `emails queue`.** There are no idempotency keys, so a
 timeout or error may still have delivered the message. Check `webhooks batches` or

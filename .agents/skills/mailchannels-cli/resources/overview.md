@@ -240,7 +240,7 @@ Read-only commands — every `list`, `usage`, `metrics …`, `dkim check-domain`
 
 | Use the CLI for | Use the SDK (the `mailchannels-js` skill) for |
 | --- | --- |
-| One-off operations, ops checks, shell scripts, CI smoke tests, DNS preparation (DKIM keys, custom tracking domains), quick metrics. | Application code, structured results, mustache templates, personalizations, webhook signature verification, client options, tests against the simulator. |
+| One-off operations, ops checks, shell scripts and CI smoke tests with `--json`, DNS preparation (DKIM keys, custom tracking domains), quick metrics. | Application code, mustache templates, personalizations, webhook signature verification, client options, tests against the simulator. |
 
 ## What The CLI Does Not Cover
 

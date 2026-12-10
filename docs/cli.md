@@ -65,6 +65,33 @@ Open the MailChannels dashboard in your default browser:
 mailchannels dashboard
 ```
 
+## Shared flags
+
+These flags are available for the commands indicated below.
+
+| Flag                     | Available on        | Description                          |
+| ------------------------ | ------------------- | ------------------------------------ |
+| `--help` (`-h`)          | Every command level | Show available commands and options  |
+| `--api-key <key>` (`-k`) | Email API commands  | Override the API key for the command |
+| `--json`                 | Email API commands  | Write JSON output                    |
+
+### JSON output
+
+Add `--json` after the full name of any Email API command:
+
+```sh
+mailchannels usage --json
+mailchannels webhooks list --json | jq -r '.data[].webhook'
+```
+
+On success, the CLI writes a JSON object to stdout and exits with code `0`. Data commands return
+their result under `data`. Confirmation commands return `{"success": true}`.
+
+If the SDK reports an error, the CLI writes a JSON object with a single `error` field to stderr and
+exits with code `1`. The CLI skips update checks in JSON mode.
+
+JSON output preserves the SDK's `camelCase` field names.
+
 ## Authentication
 
 Commands that call the Email API require an API key. Provide it with `--api-key`, or set the

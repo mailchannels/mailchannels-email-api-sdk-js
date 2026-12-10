@@ -41,10 +41,13 @@ const main: CommandDef = defineCommand({
     console.warn = console.warn.bind(console, LOGGER_NAME);
     console.error = console.error.bind(console, LOGGER_NAME);
   },
-  run () {
-    if (process.argv.length <= 2) {
+  run ({ args, rawArgs }) {
+    if (rawArgs.length <= 0) {
       return showUsage(main);
     }
+
+    if (args["json"]) return;
+
     checkUpdate().catch(() => {});
   }
 });

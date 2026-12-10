@@ -1,6 +1,6 @@
 ---
 name: mailchannels-cli
-description: Command-line interface bundled with the MailChannels Email API JavaScript SDK (npm `@mailchannels/sdk`; run `npx @mailchannels/sdk <command>` or the `mailchannels` binary). Use when running or scripting terminal commands to send or queue email, pipe attachments, manage DKIM keys, check a sender domain, manage custom tracking domains, sub-accounts, suppressions, or webhooks, read metrics or usage, or start the local simulator; also API key setup (`MAILCHANNELS_API_KEY`), reading CLI output, and exit codes and errors. Skip when (a) writing JavaScript/TypeScript application code that imports the SDK — use the mailchannels-js skill; (b) developing the SDK or CLI itself — defer to the repo's root AGENTS.md; (c) the user needs another MailChannels interface such as SMTP or a non-JavaScript SDK.
+description: Command-line interface bundled with the MailChannels Email API JavaScript SDK (npm `@mailchannels/sdk`; run `npx @mailchannels/sdk <command>` or the `mailchannels` binary). Use when running or scripting terminal commands to send or queue email, pipe attachments, manage DKIM keys, check a sender domain, manage custom tracking domains, sub-accounts, suppressions, or webhooks, read metrics or usage, or start the local simulator; also API key setup (`MAILCHANNELS_API_KEY`), text and JSON output, exit codes, and errors. Skip when (a) writing JavaScript/TypeScript application code that imports the SDK — use the mailchannels-js skill; (b) developing the SDK or CLI itself — defer to the repo's root AGENTS.md; (c) the user needs another MailChannels interface such as SMTP or a non-JavaScript SDK.
 ---
 
 # MailChannels CLI
@@ -67,14 +67,14 @@ You're about to run a MailChannels CLI command. What does it need to do?
 ├── Run the local API simulator
 │   → resources/simulator.md
 │
-├── Read or script around CLI output (streams, ANSI codes, tables)
+├── Script with `--json` or read human-readable CLI output
 │   → resources/output-format.md
 │
 ├── Diagnose a failing command (exit code 1, an error message)
 │   → resources/error-handling.md
 │
 └── Need something the CLI doesn't offer (templates, personalizations,
-    webhook signature verification, JSON output)
+    webhook signature verification)
     → use the SDK: the mailchannels-js skill
 ```
 
@@ -104,8 +104,8 @@ These apply to every command. Read them before running anything.
   `<command> --help` when unsure.
 - **Update notices are distribution-aware.** Interactive notices show npm/`npx` commands for the
   npm package, or a platform-specific installer command for standalone builds.
-- **Output is for humans.** There is no JSON mode, and ANSI color codes are always emitted. When
-  you need structured results, use the SDK instead.
+- **Use `--json` for structured output.** Add it after the full Email API command name. See
+  [JSON output](resources/output-format.md#json-output) for response fields and streams.
 
 ## Style Conventions In The Resources
 

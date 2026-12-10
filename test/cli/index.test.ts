@@ -1,5 +1,5 @@
-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { type CommandDef, runCommand, showUsage } from "citty";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { type CommandDef, parseArgs, runCommand, showUsage } from "citty";
 import { version } from "../../package.json";
 
 const { mockCheckUpdate, mockRunMain } = vi.hoisted(() => ({
@@ -24,34 +24,27 @@ vi.mock("~/cli/utils/shared/check-update", () => ({
   checkUpdate: mockCheckUpdate
 }));
 
-const originalArgv = process.argv;
 let rootCommand: CommandDef | undefined;
 
 beforeAll(async () => {
-  process.argv = ["node", "mailchannels"];
   await import("~/cli/index");
   rootCommand = mockRunMain.mock.calls[0]?.[0] as CommandDef | undefined;
 });
 
-afterAll(() => {
-  process.argv = originalArgv;
-});
-
 async function invokeRootCommand (
-  argv: string[],
+  rawArgs: string[],
   dispatchCommand = false
 ) {
-  process.argv = argv;
   if (!rootCommand?.run) {
     throw new Error("Expected runMain to receive the root command");
   }
 
   if (dispatchCommand) {
-    await runCommand(rootCommand, { rawArgs: argv.slice(2) });
+    await runCommand(rootCommand, { rawArgs });
     return;
   }
 
-  await rootCommand.run({} as Parameters<NonNullable<typeof rootCommand.run>>[0]);
+  await rootCommand.run({ args: parseArgs(rawArgs, {}), cmd: rootCommand, rawArgs });
 }
 
 describe("CLI entry point", () => {
@@ -61,14 +54,13 @@ describe("CLI entry point", () => {
   });
 
   afterEach(() => {
-    process.argv = originalArgv;
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
   });
 
   it("shows root help and skips the update check without arguments", async () => {
     const consoleLog = vi.spyOn(console, "log").mockImplementation(() => {});
-    await invokeRootCommand(["node", "mailchannels"]);
+    await invokeRootCommand([]);
 
     expect(consoleLog).toHaveBeenCalledWith(expect.stringContaining("USAGE @mailchannels/sdk"));
     expect(showUsage).toHaveBeenCalledOnce();
@@ -77,10 +69,17 @@ describe("CLI entry point", () => {
   });
 
   it("checks for updates when invoked with arguments", async () => {
-    await invokeRootCommand(["node", "mailchannels", "usage"]);
+    await invokeRootCommand(["usage"]);
 
     expect(showUsage).not.toHaveBeenCalled();
     expect(mockCheckUpdate).toHaveBeenCalledOnce();
+  });
+
+  it("skips the update check in JSON mode", async () => {
+    await invokeRootCommand(["--json"], true);
+
+    expect(mockCheckUpdate).not.toHaveBeenCalled();
+    expect(showUsage).not.toHaveBeenCalled();
   });
 
   it("sends distinct User-Agent headers for CLI and SDK requests in the same process", async () => {
@@ -93,7 +92,7 @@ describe("CLI entry point", () => {
     vi.spyOn(console, "warn").mockImplementation(() => {});
     vi.spyOn(console, "error").mockImplementation(() => {});
 
-    await invokeRootCommand(["node", "mailchannels", "usage", "--api-key", "test-api-key"], true);
+    await invokeRootCommand(["usage", "--api-key", "test-api-key"], true);
 
     const headers = fetchMock.mock.calls[0]?.[1]?.headers;
     const userAgent = new Headers(headers).get("user-agent");
