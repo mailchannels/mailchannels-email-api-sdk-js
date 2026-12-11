@@ -1,5 +1,6 @@
 import { defineCommand } from "citty";
 import { getApiKey } from "../../utils/shared/get-api-key";
+import { writeJsonOutput } from "../../utils/shared/output";
 import { sharedArgs } from "../../utils/shared/args";
 import { tabulatedSections } from "../../utils/shared/sections";
 import { styleText } from "../../utils/shared/style";
@@ -27,6 +28,8 @@ export default defineCommand({
       args["hostname"],
       args["scope"] as DomainsCustomTrackingScope
     );
+
+    if (args["json"]) return writeJsonOutput({ data, error });
 
     if (error) {
       console.error(`[Custom Tracking] ${error.message}`);

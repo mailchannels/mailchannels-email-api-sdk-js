@@ -1,9 +1,9 @@
 # Output Format
 
-The CLI prints human-readable text. There is no JSON mode and no `--quiet` or `--verbose` flag.
-This resource explains how to read that output, and how to script around it when you must.
+The CLI prints human-readable text by default. Use `--json` for scripts and CI jobs.
+There is no `--quiet` or `--verbose` flag.
 
-## Streams
+## Human-Readable Streams
 
 | Stream | What goes there |
 | --- | --- |
@@ -14,6 +14,26 @@ Every `info`, `warn`, and `error` line starts with `[MailChannels-CLI]` followed
 `[Emails]`, `[DKIM]` (also `dkim check-domain`), `[Custom Tracking]`, `[Metrics]`, `[Usage]`,
 `[Suppressions]`, `[Sub-Accounts]`, `[Webhooks]`, or `[Simulator]`. Table bodies and the lines
 inside a section are not prefixed.
+
+## JSON Output
+
+Pass `--json` after the full name of any Email API command:
+
+```sh
+mailchannels usage --json
+mailchannels webhooks list --json | jq -r '.data[].webhook'
+```
+
+- On success, the CLI writes one JSON object to stdout and exits with code `0`. Data commands
+  return their result under `data`, including empty lists. Confirmation commands return
+  `{"success": true}`.
+- If the SDK reports an error, the CLI writes one JSON object with a single `error` field to
+  stderr and exits with code `1`. Read `error.message`, `error.type`, `error.statusCode`, and
+  `error.response`.
+
+JSON output preserves the SDK's `camelCase` field names. Inspect result fields for failed checks or
+individual sends that the API reports in a successful response. Help, argument parsing, and local
+input errors use the CLI's usual text output. The CLI skips update checks in JSON mode.
 
 ## Layouts
 

@@ -73,4 +73,16 @@ describe("limits set", () => {
       })
     ).rejects.toThrow();
   });
+
+  it("should write command response as JSON with --json", async ({ onTestFinished }) => {
+    const write = vi.spyOn(process.stdout, "write").mockReturnValue(true);
+    onTestFinished(() => write.mockRestore());
+
+    const args = [...fake.args, "--handle", fake.handle, "--sends", String(fake.sends), "--json"];
+    await runCommand(set, { rawArgs: args });
+
+    expect(write).toHaveBeenCalledExactlyOnceWith(
+      `${JSON.stringify({ success: fake.response.success }, null, 2)}\n`
+    );
+  });
 });

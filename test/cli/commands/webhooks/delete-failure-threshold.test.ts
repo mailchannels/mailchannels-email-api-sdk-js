@@ -62,4 +62,16 @@ describe("delete-failure-threshold", () => {
 
     expect(console.error).toHaveBeenCalledWith("[Webhooks] API Error");
   });
+
+  it("should write command response as JSON with --json", async ({ onTestFinished }) => {
+    const write = vi.spyOn(process.stdout, "write").mockReturnValue(true);
+    onTestFinished(() => write.mockRestore());
+
+    const args = [...fake.args, "--json"];
+    await runCommand(deleteFailureThreshold, { rawArgs: args });
+
+    expect(write).toHaveBeenCalledExactlyOnceWith(
+      `${JSON.stringify({ success: fake.response.success }, null, 2)}\n`
+    );
+  });
 });

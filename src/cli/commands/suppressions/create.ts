@@ -1,5 +1,6 @@
 import { defineCommand } from "citty";
 import { getApiKey } from "../../utils/shared/get-api-key";
+import { writeJsonOutput } from "../../utils/shared/output";
 import { sharedArgs } from "../../utils/shared/args";
 import { parseEntries } from "../../utils/suppressions/parse-entries";
 import { Suppressions } from "../../../mailchannels";
@@ -30,9 +31,11 @@ export default defineCommand({
       args["notes"]
     );
 
-    const { error } = await suppressions.create(entries, {
+    const { success, error } = await suppressions.create(entries, {
       addToSubAccounts: args["add-to-sub-accounts"]
     });
+
+    if (args["json"]) return writeJsonOutput({ success, error });
 
     if (error) {
       console.error(`[Suppressions] ${error.message}`);
