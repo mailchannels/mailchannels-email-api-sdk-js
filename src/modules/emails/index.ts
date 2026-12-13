@@ -27,12 +27,17 @@ export class Emails {
       return { data: null, error };
     }
 
+    let statusCode: number | null = null;
+
     const endpoint = flags.async ? "/tx/v1/send-async" : "/tx/v1/send";
     const response = await this.mailchannels.post<
       EmailsSendApiResponse | EmailsQueueApiResponse
     >(endpoint, {
       query: { "dry-run": flags.dryRun },
       body: payload,
+      onResponse: async ({ response }) => {
+        statusCode = response.status;
+      },
       onResponseError: async ({ response }) => {
         error = getStatusError(response, {
           [ErrorCode.Forbidden]: "User does not have access to this feature.",
@@ -57,6 +62,21 @@ export class Emails {
     }
 
     const syncResponse = response as EmailsSendApiResponse;
+
+    if (flags.dryRun
+       && (!syncResponse.data?.length || syncResponse.data.some(rendered => !rendered))
+    ) {
+      return {
+        data: null,
+        error: {
+          message: "Dry run did not return all rendered messages.",
+          type: "application_error",
+          statusCode,
+          response: { ...syncResponse }
+        }
+      };
+    }
+
     const data = clean({
       rendered: syncResponse.data,
       requestId: syncResponse.request_id,
