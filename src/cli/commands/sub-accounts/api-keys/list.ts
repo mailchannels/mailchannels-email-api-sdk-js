@@ -43,7 +43,7 @@ export default defineCommand({
     console.table(toWordsKeys(data));
     console.info(
       "[Sub-Accounts] Total API keys retrieved:", data.length,
-      `(with limit: ${styleText("yellow", args["limit"] ?? "1000")}, offset: ${styleText("yellow", args["offset"] ?? "0")})`
+      `(with limit: ${styleText("yellow", args["limit"] ?? "100")}, offset: ${styleText("yellow", args["offset"] ?? "0")})`
     );
   }
 });

@@ -145,7 +145,7 @@ page returns fewer than `--limit` rows.
 | `custom-tracking list` | 100 | 1000 |
 | `suppressions list` | 1000 | 1000 |
 | `sub-accounts list` | 1000 | 1000 |
-| `sub-accounts api-keys list` | 100 (the footer's default label says 1000) | 1000 |
+| `sub-accounts api-keys list` | 100 | 1000 |
 | `metrics senders` | 10 | 1000 |
 | `webhooks batches` | 500 | 500 |
 
