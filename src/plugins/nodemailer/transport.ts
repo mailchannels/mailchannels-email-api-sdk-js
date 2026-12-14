@@ -5,7 +5,8 @@ import {
   parseAttachments,
   parseDkim,
   parseHeaders,
-  parseIcalEvent
+  parseIcalEvent,
+  readMailChannelsOptions
 } from "./utils";
 import { MailChannelsTransportError } from "./errors";
 import type {
@@ -14,7 +15,11 @@ import type {
   MailChannelsTransportSendMode
 } from "./types";
 import { Emails, MailChannelsClient } from "../../mailchannels";
-import type { EmailsQueueResponse, EmailsSendResponse } from "../../mailchannels";
+import type {
+  EmailsQueueResponse,
+  EmailsSendOptions,
+  EmailsSendResponse
+} from "../../mailchannels";
 import pkg from "../../../package.json";
 
 export const mailchannelsTransport = <T extends MailChannelsTransportSendMode = "async">
@@ -27,7 +32,7 @@ export const mailchannelsTransport = <T extends MailChannelsTransportSendMode = 
 
   const client = new MailChannelsClient(apiKey, clientOptions);
   const emails = new Emails(client);
-  const sendMail = sendMode === "sync" ? emails.send.bind(emails) : emails.queue.bind(emails);
+  const isSync = sendMode === "sync";
 
   const transport: Transport<MailChannelsTransportInfo<T>> = {
     name: "MailChannelsTransport",
@@ -40,6 +45,13 @@ export const mailchannelsTransport = <T extends MailChannelsTransportSendMode = 
         envelope: mail.message?.getEnvelope() ?? { from: false, to: [] },
         response: null
       };
+
+      const options = readMailChannelsOptions(mail.data, isSync);
+      if (options instanceof Error) {
+        return callback(options, sentMessageInfo);
+      }
+
+      const { dryRun, mailchannelsOptions } = options;
 
       const hasExplicitEnvelopeFrom = mail.data?.envelope?.from !== undefined;
       const hasExplicitEnvelopeRecipients =
@@ -62,17 +74,17 @@ export const mailchannelsTransport = <T extends MailChannelsTransportSendMode = 
           }
 
           if (data.envelope?.from === false) {
-            callback(new Error("A null envelope sender is not supported"), sentMessageInfo);
-            return;
+            return callback(new Error("A null envelope sender is not supported"), sentMessageInfo);
           }
 
           if (hasExplicitEnvelopeRecipients) {
-            callback(new Error("Overriding envelope recipients is not supported"), sentMessageInfo);
-            return;
+            return callback(
+              new Error("Overriding envelope recipients is not supported"), sentMessageInfo
+            );
           }
 
-          const sdkResponse = await sendMail({
-            ...data.mailchannels,
+          const sendOptions: EmailsSendOptions = {
+            ...mailchannelsOptions,
             from: parseAddress(data.from)!,
             replyTo: parseAddress(data.replyTo),
             to: parseAddresses(data.to)!,
@@ -85,7 +97,11 @@ export const mailchannelsTransport = <T extends MailChannelsTransportSendMode = 
             attachments,
             dkim: parseDkim(data.dkim),
             envelopeFrom: hasExplicitEnvelopeFrom ? parseAddress(data.envelope?.from) : undefined
-          });
+          };
+
+          const sdkResponse = isSync
+            ? await emails.send(sendOptions, dryRun)
+            : await emails.queue(sendOptions);
 
           sentMessageInfo.response = sdkResponse as T extends "sync"
             ? EmailsSendResponse
@@ -101,7 +117,8 @@ export const mailchannelsTransport = <T extends MailChannelsTransportSendMode = 
             sentMessageInfo.messageId = result.messageId;
             switch (result.status) {
               case "sent":
-                sentMessageInfo.accepted = sentMessageInfo.envelope.to; // `envelope.to` includes all recipients (to, cc, bcc)
+                // `envelope.to` includes all recipients (to, cc, bcc)
+                sentMessageInfo.accepted = sentMessageInfo.envelope.to;
                 break;
               case "failed":
                 sentMessageInfo.rejected = sentMessageInfo.envelope.to;
@@ -112,7 +129,10 @@ export const mailchannelsTransport = <T extends MailChannelsTransportSendMode = 
           callback(null, sentMessageInfo);
         }
         catch (error) {
-          callback(error as Error, sentMessageInfo);
+          const sendError = error instanceof Error
+            ? error
+            : new Error("Failed to send the message");
+          callback(sendError, sentMessageInfo);
         }
       });
     }
