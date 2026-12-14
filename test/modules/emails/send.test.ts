@@ -64,6 +64,21 @@ describe("send", () => {
     );
   });
 
+  it("should return an error when a dry run has no rendered message", async () => {
+    const mockClient = {
+      post: vi.fn().mockResolvedValueOnce({ data: [""] } satisfies EmailsSendApiResponse)
+    } as unknown as MailChannelsClient;
+
+    const emails = new Emails(mockClient);
+    const { data, error } = await emails.send(fake.options, true);
+
+    expect(data).toBeNull();
+    expect(error).toMatchObject({
+      message: "Dry run did not return all rendered messages.",
+      type: "application_error"
+    });
+  });
+
   it("should contain error when payload is invalid", async () => {
     const mockClient = {
       post: vi.fn()

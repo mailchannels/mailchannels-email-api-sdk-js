@@ -51,9 +51,12 @@ mailchannels emails send \
 
 - `--dry-run` exists **only on `emails send`**. `emails queue` ignores unknown flags, so
   `emails queue … --dry-run` queues a real message.
-- The CLI discards the rendered output and still prints `[Emails] Email sent successfully.`
-  Exit code `0` means the API accepted and rendered the payload; nothing was delivered. To see
-  the rendered message, use the SDK (the `mailchannels-js` skill's `sending.md`).
+- On success in normal output mode, the CLI prints
+  `[Emails] Dry run performed, no email was actually sent.` and displays the rendered output when
+  the API returns it. Exit code `0` means the API accepted and rendered the payload; nothing was
+  delivered.
+- If a dry-run response has no rendered entries or contains an empty string in `rendered`, the SDK
+  reports an error and the CLI exits with code `1`, even if the API responds with HTTP 200.
 
 ## Flags
 
