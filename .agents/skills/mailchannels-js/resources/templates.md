@@ -93,5 +93,7 @@ const { data, error } = await mc.emails.send(
 // data.rendered is a string[] — one rendered message per personalization
 ```
 
+Check `error` before using `data`. If a dry-run response has no rendered entries or contains an
+empty string in `rendered`, the SDK returns an error even if the API responds with HTTP 200.
 Dry-run is the right way to confirm that a template renders correctly before shipping.
 `emails.queue()` does not support dry-run.

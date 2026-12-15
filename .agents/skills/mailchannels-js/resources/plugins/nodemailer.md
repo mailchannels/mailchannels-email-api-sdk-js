@@ -26,7 +26,7 @@ transport.sendMail({
   subject: 'Hello from Nodemailer',
   html: '<p>Hello World</p>',
   mailchannels: {
-    // SDK send options: `campaignId`, `tracking`, `transactional`, `unsubscribe`
+    // SDK send options: `campaignId`, `tracking`, `transactional`, `unsubscribe`, `dryRun`
   }
 }, (error, info) => {
   if (error) {
@@ -72,10 +72,17 @@ The SDK augments Nodemailer's `Mail.Options` type with a `mailchannels` property
 allowing MailChannels-specific send options to be passed directly through the
 `sendMail` options object.
 
-Supported options: `campaignId`, `tracking`, `transactional`, `unsubscribe`
+Supported options: `campaignId`, `tracking`, `transactional`, `unsubscribe`, `dryRun`
 
 Refer back to the original SKILL.md for links to full explanations of each field.
 
+### Dry Run
+
+In the sending example above, set `sendMode: 'sync'` and pass `mailchannels: { dryRun: true }`
+to `sendMail()`. The rendered MIME is in `info.response?.data?.rendered?.[0]`.
+
+`dryRun` defaults to `false`. With an async transport, `dryRun: true` makes `sendMail()` reject with
+a plain `Error` before queuing the message.
 ### DKIM
 
 - Multiple DKIM signatures with the Nodemailer's `dkim.keys` field are not
@@ -93,9 +100,9 @@ with the following structure:
 
 ```ts
 interface MailChannelsTransportInfo<T extends MailChannelsTransportSendMode> {
-  messageId: string | null; // null for async sends
-  accepted: string[]; // empty array for async sends
-  rejected: string[]; // empty array for async sends
+  messageId: string | null; // null for async sends and sync dry runs
+  accepted: string[]; // empty array for async sends and sync dry runs
+  rejected: string[]; // empty array for async sends and sync dry runs
   envelope: MimeNode.Envelope; // `to` includes all recipients (to, cc, bcc)
   response: (T extends "sync" ? EmailsSendResponse : EmailsQueueResponse) | null; // SDK response
 }

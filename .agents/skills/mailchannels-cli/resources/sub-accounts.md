@@ -105,9 +105,8 @@ unused credential first.
 it is re-enabled.
 
 `api-keys list` and `smtp-passwords list` print a table; `api-keys list` adds a footer
-`Total API keys retrieved: N (with limit: …, offset: …)`. When `--limit` is omitted the footer
-shows a default label of `1000`, but the API default is 100 — pass `--limit` explicitly when you
-need to be sure how many were requested.
+`Total API keys retrieved: N (with limit: …, offset: …)`. When `--limit` is omitted, the footer
+shows the default limit of `100` and offset of `0`.
 
 ## Limits
 

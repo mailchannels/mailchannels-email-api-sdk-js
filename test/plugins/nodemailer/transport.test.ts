@@ -169,7 +169,7 @@ describe("transport", () => {
       text: fake.options.text,
       html: fake.options.html,
       envelopeFrom: undefined
-    }));
+    }), undefined);
     expect(info).toStrictEqual({
       messageId: fake.sendResponse.data.results[0]!.messageId,
       accepted: [
@@ -188,6 +188,46 @@ describe("transport", () => {
       },
       response: fake.sendResponse
     } satisfies MailChannelsTransportInfo<"sync">);
+  });
+
+  it("should return the rendered message for a sync dry run", async () => {
+    const rendered = ["Subject: Test Subject\r\n\r\nHello World!"];
+    const sendSpy = vi.spyOn(Emails.prototype, "send").mockResolvedValueOnce({
+      data: { rendered },
+      error: null
+    });
+    const transport = nodemailer.createTransport(
+      mailchannelsTransport({ apiKey: fake.apiKey, sendMode: "sync" })
+    );
+
+    const info = await transport.sendMail({
+      ...fake.options,
+      mailchannels: { dryRun: true }
+    });
+
+    expect(sendSpy).toHaveBeenCalledWith(expect.objectContaining({
+      subject: fake.options.subject
+    }), true);
+    expect(info.response?.data?.rendered).toEqual(rendered);
+    sendSpy.mockRestore();
+  });
+
+  it("should reject an async dry run before reading attachments or queuing", async () => {
+    const queueSpy = vi.spyOn(Emails.prototype, "queue").mockResolvedValueOnce(fake.queueResponse);
+    const transport = nodemailer.createTransport(mailchannelsTransport({ apiKey: fake.apiKey }));
+    const attachment = Readable.from(["attachment"]);
+
+    await expect(transport.sendMail({
+      ...fake.options,
+      attachments: [{ filename: "fixture.txt", content: attachment }],
+      mailchannels: { dryRun: true }
+    })).rejects.toThrow(
+      "Dry run requires the transport's send mode to be set to 'sync'"
+    );
+
+    expect(attachment.readableDidRead).toBe(false);
+    expect(queueSpy).not.toHaveBeenCalled();
+    queueSpy.mockRestore();
   });
 
   it("should set a custom envelope sender correctly", async () => {
@@ -534,8 +574,10 @@ describe("transport", () => {
     normalizeSpy.mockRestore();
   });
 
-  it("should throw an error if SDK send throws an error", async () => {
-    vi.spyOn(Emails.prototype, "queue").mockRejectedValueOnce(new Error("SDK send failed"));
+  it("should reject if the SDK send fails", async () => {
+    vi.spyOn(Emails.prototype, "queue")
+      .mockRejectedValueOnce(new Error("SDK send failed"))
+      .mockRejectedValueOnce(undefined);
 
     const transport = nodemailer.createTransport(
       mailchannelsTransport({
@@ -546,5 +588,6 @@ describe("transport", () => {
     await expect(transport.sendMail(fake.options)).rejects.toThrow(
       "SDK send failed"
     );
+    await expect(transport.sendMail(fake.options)).rejects.toThrow("Failed to send the message");
   });
 });

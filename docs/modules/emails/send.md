@@ -135,6 +135,9 @@ const { data, error } = await mailchannels.emails.send({
 
 [Error response](../_parts/error-response.md)
 
+When `dryRun` is enabled, the SDK returns an error if the response has no rendered entries or
+includes an empty string in the `rendered` array, even if the API responds with HTTP 200.
+
 ## Type declarations
 
 **Signature**

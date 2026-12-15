@@ -137,6 +137,9 @@ if (error) { /* ... */ }
 console.log(data?.rendered?.[0])
 ```
 
+If a dry-run response has no rendered entries or contains an empty string in `rendered`, the SDK
+returns `data: null` and a non-null `error`, even if the API responds with HTTP 200.
+
 `emails.queue()` does **not** support dry-run.
 
 ## When To Pick Which

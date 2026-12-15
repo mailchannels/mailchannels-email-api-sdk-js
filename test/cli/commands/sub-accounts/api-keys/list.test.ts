@@ -61,7 +61,7 @@ describe("api-keys list", () => {
     expect(mockList).toHaveBeenCalledWith(fake.handle, { limit: undefined, offset: undefined });
     expect(console.info).toHaveBeenCalledWith(
       "[Sub-Accounts] Total API keys retrieved:", fake.response.data.length,
-      `(with limit: ${styleText("yellow", "1000")}, offset: ${styleText("yellow", "0")})`
+      `(with limit: ${styleText("yellow", "100")}, offset: ${styleText("yellow", "0")})`
     );
   });
 

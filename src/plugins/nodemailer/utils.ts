@@ -1,6 +1,6 @@
 import { createPrivateKey } from "node:crypto";
 import { Buffer } from "node:buffer";
-import type { SendMailOptions } from "nodemailer";
+import type { MailMessageData, SendMailOptions } from "nodemailer";
 import type { EmailsSendAttachment, EmailsSendDkim, EmailsSendRecipient } from "../../mailchannels";
 import { decodeFilename } from "../../internal/decode-filename";
 
@@ -142,4 +142,23 @@ export const parseIcalEvent = (icalEvent: SendMailOptions["icalEvent"]): EmailsS
   }
 
   throw new Error("Not supported icalEvent format");
+};
+
+export const readMailChannelsOptions = (data: MailMessageData, isSync: boolean) => {
+  try {
+    const { dryRun, ...mailchannelsOptions } = data?.mailchannels ?? {};
+
+    if (dryRun !== undefined && typeof dryRun !== "boolean") {
+      return new Error("Dry run must be a boolean");
+    }
+
+    if (dryRun && !isSync) {
+      return new Error("Dry run requires the transport's send mode to be set to 'sync'");
+    }
+
+    return { dryRun, mailchannelsOptions };
+  }
+  catch (error) {
+    return error instanceof Error ? error : new Error("Failed to read MailChannels options");
+  }
 };
