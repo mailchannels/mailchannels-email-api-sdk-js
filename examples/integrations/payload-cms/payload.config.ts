@@ -6,7 +6,7 @@ import { mailChannelsApiKey, testEmailEndpoint } from "./endpoints/test-email";
 const payloadSecret = process.env.PAYLOAD_SECRET!;
 
 if (!payloadSecret) {
-  throw new Error("Set PAYLOAD_SECRET in playground/.env before starting Payload.");
+  throw new Error("Set PAYLOAD_SECRET in .env before starting Payload.");
 }
 
 export default buildConfig({
