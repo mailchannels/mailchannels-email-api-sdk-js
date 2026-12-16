@@ -30,3 +30,4 @@ Explore our collection of sample projects.
 
 - [Nodemailer](../../examples/integrations/nodemailer)
 - [Better Auth](../../examples/integrations/better-auth)
+- [Payload CMS](../../examples/integrations/payload-cms)

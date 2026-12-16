@@ -31,3 +31,4 @@ platform.
 
 - [Nodemailer](./integrations/nodemailer.md)
 - [Better Auth](./integrations/better-auth.md)
+- [Payload CMS](./integrations/payload-cms.md)
