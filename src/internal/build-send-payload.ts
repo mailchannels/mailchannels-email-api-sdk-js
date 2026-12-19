@@ -205,7 +205,11 @@ const resolveAttachments = async (
   if (!attachments) return;
   return Promise
     .all(attachments.map(a => Promise.resolve(a)))
-    .catch(e => (e as Error).message);
+    .catch((e) => {
+      if (e instanceof Error || typeof e?.message === "string") return e.message as string;
+      else if (typeof e === "string") return e;
+      return "An attachment failed to resolve.";
+    });
 };
 
 export const buildSendPayload = async (
