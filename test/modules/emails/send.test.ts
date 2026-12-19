@@ -96,6 +96,37 @@ describe("send", () => {
     expect(mockClient.post).not.toHaveBeenCalled();
   });
 
+  it.each([
+    { reject: "file read failed", type: "string" },
+    { reject: { message: "object error" }, type: "object" },
+    { reject: true, type: "boolean" },
+    { reject: null, type: "null" },
+    { reject: [], type: "array" }
+  ])("should not send email when an attachment promise rejects ($type)", async ({ reject }) => {
+    const mockClient = {
+      post: vi.fn().mockResolvedValueOnce(fake.apiResponse)
+    } as unknown as MailChannelsClient;
+
+    const emails = new Emails(mockClient);
+    const { data, error } = await emails.send({
+      ...fake.options,
+      attachments: [Promise.reject(reject)]
+    });
+
+    const errorMessage = typeof reject === "string"
+      ? reject
+      : typeof reject === "object" && reject !== null && !Array.isArray(reject)
+        ? reject.message
+        : "An attachment failed to resolve.";
+
+    expect(data).toBeNull();
+    expect(error).toMatchObject({
+      message: errorMessage,
+      type: "validation_error"
+    });
+    expect(mockClient.post).not.toHaveBeenCalled();
+  });
+
   it("should return success false when an error occurs", async () => {
     const mockClient = {
       post: vi.fn().mockImplementationOnce(async (url, { onResponseError }) => {
