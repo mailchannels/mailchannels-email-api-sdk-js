@@ -93,3 +93,10 @@ pipelines:
     'v*':
       - step: *checks
       - step: *cli-installer-pwsh
+
+  custom:
+    multi-node:
+      - step: *node20
+      - step: *node22
+      - step: *node24
+      - step: *node26
