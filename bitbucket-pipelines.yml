@@ -63,6 +63,14 @@ definitions:
               Invoke-Pester -Configuration @{ Run = @{ Path = "./test/cli/install.Tests.ps1"; Exit = $true } }
             '
 
+    - step: &auto-tag
+        name: Auto-tag if version is not yet released
+        caches:
+          - pnpm
+        script:
+          - pnpm runtime set node lts -g
+          - node scripts/auto-tag.ts
+
 pipelines:
   default:
     - step: *checks
@@ -77,6 +85,7 @@ pipelines:
           - step: *node24
           - step: *node26
           - step: *cli-installer-pwsh
+      - step: *auto-tag
 
   tags:
     'v*':
