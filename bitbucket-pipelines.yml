@@ -68,6 +68,8 @@ definitions:
         caches:
           - pnpm
         script:
+          - apt-get update
+          - apt-get install -y --no-install-recommends git
           - pnpm runtime set node lts -g
           - node scripts/auto-tag.ts
 
