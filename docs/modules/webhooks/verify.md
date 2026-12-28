@@ -16,6 +16,10 @@ signed `"content-digest"` component. It verifies the original signature paramete
 them; altered covered components or timestamp text are rejected even when the body digest is
 unchanged. Signature verification does not replace application-level event idempotency.
 
+By default, the signed `created` timestamp may be up to 5 minutes old, and future timestamps are
+unrestricted. Set `maxAgeSeconds` or `maxSkewSeconds` to set an age or future-time limit. Both
+options must be non-negative whole numbers of seconds. Invalid values return a validation error.
+
 ## Usage
 
 ### Static
@@ -103,6 +107,9 @@ const { data, error } = await mailchannels.webhooks.verify({
     > both formats correctly.
   - `cache` `boolean` **optional**: Whether to cache signing keys fetched from the API by their
     `keyId`. Defaults to `true`.
+  - `maxAgeSeconds` `number` **optional**: Maximum age of the signed timestamp in seconds. Defaults
+    to `300`.
+  - `maxSkewSeconds` `number` **optional**: Maximum future clock skew in seconds.
 
 ## Response
 

@@ -8,7 +8,8 @@ export const HMAC_SHA256 = { name: "HMAC", hash: "SHA-256" };
 export const ED25519 = { name: "Ed25519", namedCurve: "Ed25519" };
 export const encoder = new TextEncoder();
 
-export const DEFAULT_TOLERANCE = 300; // 5 minutes
+export const DEFAULT_MAX_AGE = 300; // 5 minutes
+
 const HEADER_CONTENT_DIGEST = "content-digest";
 const HEADER_SIGNATURE = "signature";
 const HEADER_SIGNATURE_INPUT = "signature-input";
@@ -71,8 +72,17 @@ export async function isValidWebhook (options: WebhooksVerifyOptions) {
   const signature = extractSignature(messageSignature, values.name);
   if (!signature) return false;
 
+  const maxAge = options.maxAgeSeconds ?? DEFAULT_MAX_AGE;
+  const maxSkew = options.maxSkewSeconds;
+
   const now = Math.floor(Date.now() / 1000);
-  if (now - values.timestamp > DEFAULT_TOLERANCE) return false;
+
+  if (
+    now - values.timestamp > maxAge
+    || (maxSkew !== undefined && values.timestamp - now > maxSkew)
+  ) {
+    return false;
+  }
 
   const signingString = `"content-digest": ${contentDigest}
 "@signature-params": ${values.parameters}`;
