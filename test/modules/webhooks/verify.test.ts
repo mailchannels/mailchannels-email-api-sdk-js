@@ -306,42 +306,43 @@ describe("verify", () => {
     expect(error).toBeNull();
   });
 
-  it("should apply maxSkewSeconds at custom and zero-skew boundaries", async () => {
+  it.each([
+    { options: { maxSkewSeconds: 30 }, offset: 30, valid: true },
+    { options: { maxSkewSeconds: 30 }, offset: 31, valid: false },
+    { options: { maxSkewSeconds: 0 }, offset: 0, valid: true },
+    { options: { maxSkewSeconds: 0 }, offset: 1, valid: false },
+    { options: { maxSkewSeconds: 90 }, offset: 60, valid: true },
+    { options: { maxAgeSeconds: 30 }, offset: -31, valid: false },
+    { options: { maxAgeSeconds: 30 }, offset: -30, valid: true },
+    { options: { maxAgeSeconds: 0 }, offset: 0, valid: true },
+    { options: { maxAgeSeconds: 0 }, offset: -1, valid: false }
+  ])("should verify timestamp offset $offset with $options", async ({ options, offset, valid }) => {
     const now = Math.floor(Date.now() / 1000);
     vi.spyOn(Date, "now").mockReturnValue(now * 1000);
-
-    for (const { maxSkewSeconds, skewSeconds } of [
-      { maxSkewSeconds: 30, skewSeconds: 30 },
-      { maxSkewSeconds: 30, skewSeconds: 31 },
-      { maxSkewSeconds: 0, skewSeconds: 0 },
-      { maxSkewSeconds: 0, skewSeconds: 1 }
-    ]) {
-      const skewHeaders = await getHeaders(rawBody, now + skewSeconds);
-      const { data, error } = await Webhooks.verify({
-        ...fake.options,
-        maxSkewSeconds,
-        headers: {
-          ...fake.options.headers,
-          "signature": skewHeaders.signature,
-          "signature-input": skewHeaders.signatureInput
-        }
-      });
-
-      const isValid = skewSeconds <= maxSkewSeconds;
-
-      if (isValid) {
-        expect(data).toStrictEqual(fake.expectedResponse.data);
-        expect(error).toBeNull();
+    const signedHeaders = await getHeaders(rawBody, now + offset);
+    const { data, error } = await Webhooks.verify({
+      ...fake.options,
+      ...options,
+      headers: {
+        ...fake.options.headers,
+        "signature": signedHeaders.signature,
+        "signature-input": signedHeaders.signatureInput
       }
-      else {
-        expect(data).toBeNull();
-        expect(error).toMatchObject({
-          message: "Invalid webhook signature.",
-          type: "validation_error"
-        });
-      }
+    });
+
+    if (valid) {
+      expect(data).toStrictEqual(fake.expectedResponse.data);
+      expect(error).toBeNull();
     }
-  });
+    else {
+      expect(data).toBeNull();
+      expect(error).toMatchObject({
+        message: "Invalid webhook signature.",
+        type: "validation_error"
+      });
+    }
+  }
+  );
 
   it("should honor a custom maximum age", async () => {
     const now = Math.floor(Date.now() / 1000);
@@ -353,61 +354,6 @@ describe("verify", () => {
         ...fake.options.headers,
         "signature": ageHeaders.signature,
         "signature-input": ageHeaders.signatureInput
-      }
-    });
-
-    expect(data).toStrictEqual(fake.expectedResponse.data);
-    expect(error).toBeNull();
-  });
-
-  it("should apply maxAgeSeconds at custom and zero-age boundaries", async () => {
-    const now = Math.floor(Date.now() / 1000);
-    vi.spyOn(Date, "now").mockReturnValue(now * 1000);
-
-    for (const { maxAgeSeconds, ageSeconds } of [
-      { maxAgeSeconds: 30, ageSeconds: 31 },
-      { maxAgeSeconds: 30, ageSeconds: 30 },
-      { maxAgeSeconds: 0, ageSeconds: 0 },
-      { maxAgeSeconds: 0, ageSeconds: 1 }
-    ]) {
-      const ageHeaders = await getHeaders(rawBody, now - ageSeconds);
-      const { data, error } = await Webhooks.verify({
-        ...fake.options,
-        maxAgeSeconds,
-        headers: {
-          ...fake.options.headers,
-          "signature": ageHeaders.signature,
-          "signature-input": ageHeaders.signatureInput
-        }
-      });
-
-      const isValid = ageSeconds <= maxAgeSeconds;
-
-      if (isValid) {
-        expect(data).toStrictEqual(fake.expectedResponse.data);
-        expect(error).toBeNull();
-      }
-      else {
-        expect(data).toBeNull();
-        expect(error).toMatchObject({
-          message: "Invalid webhook signature.",
-          type: "validation_error"
-        });
-      }
-    }
-  });
-
-  it("should honor a custom maximum clock skew", async () => {
-    const now = Math.floor(Date.now() / 1000);
-    const maxSkewSeconds = 90;
-    const skewHeaders = await getHeaders(rawBody, now + 60);
-    const { data, error } = await Webhooks.verify({
-      ...fake.options,
-      maxSkewSeconds,
-      headers: {
-        ...fake.options.headers,
-        "signature": skewHeaders.signature,
-        "signature-input": skewHeaders.signatureInput
       }
     });
 
