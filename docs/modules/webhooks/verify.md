@@ -109,7 +109,8 @@ const { data, error } = await mailchannels.webhooks.verify({
     `keyId`. Defaults to `true`.
   - `maxAgeSeconds` `number` **optional**: Maximum age of the signed timestamp in seconds. Defaults
     to `300`.
-  - `maxSkewSeconds` `number` **optional**: Maximum future clock skew in seconds.
+  - `maxSkewSeconds` `number` **optional**: Maximum future clock skew in seconds. Future timestamps
+    are not limited when this option is omitted.
 
 ## Response
 
