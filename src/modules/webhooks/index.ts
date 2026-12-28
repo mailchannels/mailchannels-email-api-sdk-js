@@ -323,18 +323,12 @@ export class Webhooks {
   static async verify (options: WebhooksVerifyOptions): Promise<WebhooksVerifyResponse> {
     let error: ErrorResponse | null = null;
 
-    if (options?.maxAgeSeconds !== undefined
-      && (!Number.isInteger(options.maxAgeSeconds) || options.maxAgeSeconds < 0)
-    ) {
-      error = createValidationError("maxAgeSeconds must be a non-negative integer.");
-      return { data: null, error };
-    }
-
-    if (options?.maxSkewSeconds !== undefined
-      && (!Number.isInteger(options.maxSkewSeconds) || options.maxSkewSeconds < 0)
-    ) {
-      error = createValidationError("maxSkewSeconds must be a non-negative integer.");
-      return { data: null, error };
+    for (const key of ["maxAgeSeconds", "maxSkewSeconds"] as const) {
+      const value = options?.[key];
+      if (value !== undefined && (!Number.isInteger(value) || value < 0)) {
+        error = createValidationError(`${key} must be a non-negative integer.`);
+        return { data: null, error };
+      }
     }
 
     const isValid = await isValidWebhook(options).catch(() => false);
