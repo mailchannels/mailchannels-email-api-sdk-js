@@ -23,6 +23,16 @@ export interface WebhooksVerifyOptions {
    * @default true
    */
   cache?: boolean;
+  /**
+   * Maximum age of the signed `created` timestamp in seconds.
+   * @default 300
+   */
+  maxAgeSeconds?: number;
+  /**
+   * Maximum number of seconds the signed `created` timestamp may be in the future. Future
+   * timestamps are not limited when this option is omitted.
+   */
+  maxSkewSeconds?: number;
 }
 
 export type WebhooksVerifyResponse = DataResponse<WebhookEvent[]>;
