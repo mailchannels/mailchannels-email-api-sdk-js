@@ -161,7 +161,9 @@ instance (no API key needed). It is also available as an instance method on
 `verify()` checks all three things in one call:
 
 1. **Content-Digest** — SHA-256 of the raw body matches the header.
-2. **Freshness** — `created` timestamp is within the default replay window (less than 300 s old)
+2. **Freshness** — By default, `created` may be up to 300 seconds old, and future timestamps are
+   unrestricted. Set `maxAgeSeconds` or `maxSkewSeconds` to set an age or future-time limit. Invalid
+   values return a validation error.
 3. **Signature** — Ed25519 verifies against the public key for the given `keyId`.
 
 **`payload` must be the raw request body string.** Do not pass the parsed JSON object or

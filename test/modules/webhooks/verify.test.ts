@@ -1,10 +1,10 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { generateKeyPairSync, subtle } from "node:crypto";
 import { Buffer } from "node:buffer";
 import type { MailChannelsClient } from "~/client";
 import { Webhooks } from "~/modules/webhooks";
 import { stripPemHeaders } from "~/internal/strip-pem-headers";
-import { DEFAULT_TOLERANCE, ED25519, HMAC_SHA256, encoder } from "~/internal/webhook-validator";
+import { DEFAULT_MAX_AGE, ED25519, HMAC_SHA256, encoder } from "~/internal/webhook-validator";
 import type { WebhooksVerifyOptions, WebhooksVerifyResponse } from "~/types/webhooks/verify";
 import type { WebhookEventReceived } from "~/types/webhooks/internal";
 
@@ -68,12 +68,12 @@ const privateKeyBuffer = Buffer.from(stripPemHeaders(ed25519Keys.privateKey), "b
 const privateKey = await subtle.importKey("pkcs8", privateKeyBuffer, ED25519, false, ["sign"]);
 const timestamp = Math.floor(Date.now() / 1000);
 
-const getHeaders = async (body: string) => {
+const getHeaders = async (body: string, created = timestamp) => {
   const bodyBuffer = await subtle.digest(HMAC_SHA256.hash, Buffer.from(body));
   const bodyHash = Buffer.from(bodyBuffer).toString("base64");
   const contentDigest = `sha-256=:${bodyHash}:`;
 
-  const signatureInputValues = `("content-digest");created=${timestamp};alg="ed25519";keyid="mckey"`;
+  const signatureInputValues = `("content-digest");created=${created};alg="ed25519";keyid="mckey"`;
   const signatureInput = `sig_123456=${signatureInputValues}`;
   const signingString = `"content-digest": ${contentDigest}
 "@signature-params": ${signatureInputValues}`;
@@ -152,6 +152,8 @@ const $fetch = vi.hoisted(() => vi.fn());
 vi.mock("~/internal/fetch", () => ({ $fetch }));
 
 describe("verify", () => {
+  afterEach(() => vi.restoreAllMocks());
+
   it("should successfully verify the webhook and return event types for valid webhook request", async () => {
     const mockClient = {} as MailChannelsClient;
 
@@ -260,7 +262,7 @@ describe("verify", () => {
   });
 
   it("should contain error on expired timestamp", async () => {
-    const pastTimestamp = timestamp - (DEFAULT_TOLERANCE + 1);
+    const pastTimestamp = timestamp - (DEFAULT_MAX_AGE + 1);
     const expiredSignatureInputValues = `("content-digest");created=${pastTimestamp};alg="ed25519";keyid="mckey"`;
     const expiredSignatureInput = `sig_123456=${expiredSignatureInputValues}`;
     const expiredSigningString = `"content-digest": ${headers.contentDigest}
@@ -282,7 +284,107 @@ describe("verify", () => {
     });
 
     expect(data).toBeNull();
-    expect(error).toBeTruthy();
+    expect(error).toMatchObject({
+      message: "Invalid webhook signature.",
+      type: "validation_error"
+    });
+  });
+
+  it("should allow future timestamps when maxSkewSeconds is omitted", async () => {
+    const now = Math.floor(Date.now() / 1000);
+    const acceptedHeaders = await getHeaders(rawBody, now + 60);
+    const { data, error } = await Webhooks.verify({
+      ...fake.options,
+      headers: {
+        ...fake.options.headers,
+        "signature": acceptedHeaders.signature,
+        "signature-input": acceptedHeaders.signatureInput
+      }
+    });
+
+    expect(data).toStrictEqual(fake.expectedResponse.data);
+    expect(error).toBeNull();
+  });
+
+  it.each([
+    { options: { maxSkewSeconds: 30 }, offset: 30, valid: true },
+    { options: { maxSkewSeconds: 30 }, offset: 31, valid: false },
+    { options: { maxSkewSeconds: 0 }, offset: 0, valid: true },
+    { options: { maxSkewSeconds: 0 }, offset: 1, valid: false },
+    { options: { maxSkewSeconds: 90 }, offset: 60, valid: true },
+    { options: { maxAgeSeconds: 30 }, offset: -31, valid: false },
+    { options: { maxAgeSeconds: 30 }, offset: -30, valid: true },
+    { options: { maxAgeSeconds: 0 }, offset: 0, valid: true },
+    { options: { maxAgeSeconds: 0 }, offset: -1, valid: false }
+  ])("should verify timestamp offset $offset with $options", async ({ options, offset, valid }) => {
+    const now = Math.floor(Date.now() / 1000);
+    vi.spyOn(Date, "now").mockReturnValue(now * 1000);
+    const signedHeaders = await getHeaders(rawBody, now + offset);
+    const { data, error } = await Webhooks.verify({
+      ...fake.options,
+      ...options,
+      headers: {
+        ...fake.options.headers,
+        "signature": signedHeaders.signature,
+        "signature-input": signedHeaders.signatureInput
+      }
+    });
+
+    if (valid) {
+      expect(data).toStrictEqual(fake.expectedResponse.data);
+      expect(error).toBeNull();
+    }
+    else {
+      expect(data).toBeNull();
+      expect(error).toMatchObject({
+        message: "Invalid webhook signature.",
+        type: "validation_error"
+      });
+    }
+  }
+  );
+
+  it("should honor a custom maximum age", async () => {
+    const now = Math.floor(Date.now() / 1000);
+    const ageHeaders = await getHeaders(rawBody, now - (DEFAULT_MAX_AGE + 30));
+    const { data, error } = await Webhooks.verify({
+      ...fake.options,
+      maxAgeSeconds: DEFAULT_MAX_AGE + 60,
+      headers: {
+        ...fake.options.headers,
+        "signature": ageHeaders.signature,
+        "signature-input": ageHeaders.signatureInput
+      }
+    });
+
+    expect(data).toStrictEqual(fake.expectedResponse.data);
+    expect(error).toBeNull();
+  });
+
+  it.each([
+    "maxAgeSeconds",
+    "maxSkewSeconds"
+  ])("should contain error for invalid %s limit", async (key) => {
+    const now = Math.floor(Date.now() / 1000);
+    const signedHeaders = await getHeaders(rawBody, now);
+
+    for (const value of [-1, 0.5]) {
+      const { data, error } = await Webhooks.verify({
+        ...fake.options,
+        [key]: value,
+        headers: {
+          ...fake.options.headers,
+          "signature": signedHeaders.signature,
+          "signature-input": signedHeaders.signatureInput
+        }
+      });
+
+      expect(data).toBeNull();
+      expect(error).toMatchObject({
+        message: `${key} must be a non-negative integer.`,
+        type: "validation_error"
+      });
+    }
   });
 
   it("should return events for valid webhook request with public key fetch", async () => {
