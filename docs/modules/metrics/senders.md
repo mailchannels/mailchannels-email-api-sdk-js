@@ -50,7 +50,7 @@ const { data, error } = await mailchannels.metrics.senders('campaigns')
 ## Response
 
 - `data` `MetricsSenders | null` **nullable**
-  - `endTime` `string` **guaranteed**
+  - `endTime` `string` **optional**
   - `limit` `number` **guaranteed**
   - `offset` `number` **guaranteed**
   - `senders` `object[]` **guaranteed**
@@ -59,7 +59,7 @@ const { data, error } = await mailchannels.metrics.senders('campaigns')
     - `dropped` `number` **guaranteed**
     - `name` `string` **guaranteed**
     - `processed` `number` **guaranteed**
-  - `startTime` `string` **guaranteed**
+  - `startTime` `string` **optional**
   - `total` `number` **guaranteed**: The total number of senders in this category that sent messages
     in the given time range.
 

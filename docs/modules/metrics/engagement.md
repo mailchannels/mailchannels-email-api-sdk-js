@@ -89,12 +89,12 @@ const { data, error } = await mailchannels.metrics.engagement()
   - `clickTrackingDelivered` `number` **guaranteed**: Count of recipients of delivered messages with
     HTML content that contains tracked click URLs, where click tracking is enabled in the send
     request.
-  - `endTime` `string` **guaranteed**: The end of the time range for retrieving message engagement
+  - `endTime` `string` **optional**: The end of the time range for retrieving message engagement
     metrics (exclusive).
   - `open` `number` **guaranteed**: Count of open events by recipients.
   - `openTrackingDelivered` `number` **guaranteed**: Count of recipients of delivered messages with
     HTML content where open tracking was enabled in the send request.
-  - `startTime` `string` **guaranteed**: The beginning of the time range for retrieving message
+  - `startTime` `string` **optional**: The beginning of the time range for retrieving message
     engagement metrics (inclusive).
   - `uniqueClick` `number` **optional**: Count of distinct messages that had at least one click
     event. Unlike `click`, each message is counted at most once regardless of how many links were

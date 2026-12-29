@@ -26,7 +26,7 @@ export interface MetricsPerformance {
   /**
    * The end of the time range for retrieving message performance metrics (exclusive).
    */
-  endTime: string;
+  endTime?: string;
   /**
    * Count of messages processed during the specified time range.
    */
@@ -34,7 +34,7 @@ export interface MetricsPerformance {
   /**
    * The beginning of the time range for retrieving message performance metrics (inclusive).
    */
-  startTime: string;
+  startTime?: string;
 }
 
 export type MetricsPerformanceResponse = DataResponse<MetricsPerformance>;

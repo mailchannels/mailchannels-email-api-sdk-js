@@ -21,7 +21,7 @@ export interface MetricsVolume {
   /**
    * The end of the time range for retrieving message volume metrics (exclusive).
    */
-  endTime: string;
+  endTime?: string;
   /**
    * Count of messages processed during the specified time range.
    */
@@ -29,7 +29,7 @@ export interface MetricsVolume {
   /**
    * The beginning of the time range for retrieving message volume metrics (inclusive).
    */
-  startTime: string;
+  startTime?: string;
 }
 
 export type MetricsVolumeResponse = DataResponse<MetricsVolume>;

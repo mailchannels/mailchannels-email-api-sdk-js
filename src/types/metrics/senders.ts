@@ -31,7 +31,7 @@ export interface MetricsSendersOptions {
 }
 
 export interface MetricsSenders {
-  endTime: string;
+  endTime?: string;
   limit: number;
   offset: number;
   senders: {
@@ -44,7 +44,7 @@ export interface MetricsSenders {
     name: string;
     processed: number;
   }[];
-  startTime: string;
+  startTime?: string;
   /**
    * The total number of senders in this category that sent messages in the given time range.
    */
