@@ -37,6 +37,9 @@ const { data: behaviour,  error: behErr }   = await mc.metrics.recipientBehaviou
 Time formats accepted: `YYYY-MM-DD`, `YYYY-MM-DDTHH:MM:SSZ`, or a `Date` object. Defaults: `startTime` is
 one month ago, `endTime` is now.
 
+Response `startTime` and `endTime` may be absent. Check that each field is defined before using it
+as a string.
+
 ### Buckets
 
 Each response includes both totals **and** a `buckets` object grouped by metric name, each

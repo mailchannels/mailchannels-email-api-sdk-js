@@ -55,9 +55,9 @@ const { data, error } = await mailchannels.metrics.recipientBehaviour()
         time period.
       - `periodStart` `string` **guaranteed**: The starting date and time of the time period this
         bucket represents.
-  - `endTime` `string` **guaranteed**: The end of the time range for retrieving recipient behaviour
+  - `endTime` `string` **optional**: The end of the time range for retrieving recipient behaviour
     metrics (exclusive).
-  - `startTime` `string` **guaranteed**: The beginning of the time range for retrieving recipient
+  - `startTime` `string` **optional**: The beginning of the time range for retrieving recipient
     behaviour metrics (inclusive).
   - `unsubscribeDelivered` `number` **guaranteed**: Count of recipients of delivered messages that
     include at least one of the unsubscribe link or unsubscribe headers. Since the unsubscribe
