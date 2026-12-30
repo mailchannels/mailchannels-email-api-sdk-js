@@ -16,10 +16,10 @@ export interface MetricsEngagementApiResponse {
   };
   click: number;
   click_tracking_delivered: number;
-  end_time: string;
+  end_time?: string;
   open: number;
   open_tracking_delivered: number;
-  start_time: string;
+  start_time?: string;
   unique_click?: number;
   unique_click_tracking_delivered?: number;
   unique_open?: number;
@@ -36,9 +36,9 @@ export interface MetricsPerformanceApiResponse {
     processed: MetricsApiBucket[];
   };
   delivered: number;
-  end_time: string;
+  end_time?: string;
   processed: number;
-  start_time: string;
+  start_time?: string;
 }
 
 export interface MetricsRecipientBehaviourApiResponse {
@@ -46,13 +46,13 @@ export interface MetricsRecipientBehaviourApiResponse {
     unsubscribe_delivered: MetricsApiBucket[];
     unsubscribed: MetricsApiBucket[];
   };
-  end_time: string;
-  start_time: string;
+  end_time?: string;
+  start_time?: string;
   unsubscribe_delivered: number;
   unsubscribed: number;
 }
 
-export interface MetricsSenderApiResponse {
+export interface MetricsSendersApiResponse {
   end_time?: string;
   limit: number;
   offset: number;
@@ -75,9 +75,9 @@ export interface MetricsVolumeApiResponse {
   };
   delivered: number;
   dropped: number;
-  end_time: string;
+  end_time?: string;
   processed: number;
-  start_time: string;
+  start_time?: string;
 }
 
 export interface MetricsUsageApiResponse {
@@ -85,19 +85,4 @@ export interface MetricsUsageApiResponse {
   period_start_date?: string;
   total_usage: number;
   monthly_limit: number;
-}
-
-export interface MetricsSendersApiResponse {
-  end_time: string;
-  limit: number;
-  offset: number;
-  senders: {
-    bounced: number;
-    delivered: number;
-    dropped: number;
-    name: string;
-    processed: number;
-  }[];
-  start_time: string;
-  total: number;
 }

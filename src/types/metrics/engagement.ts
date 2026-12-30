@@ -26,7 +26,7 @@ export interface MetricsEngagement {
   /**
    * The end of the time range for retrieving message engagement metrics (exclusive).
    */
-  endTime: string;
+  endTime?: string;
   /**
    * Count of open events by recipients.
    */
@@ -38,7 +38,7 @@ export interface MetricsEngagement {
   /**
    * The beginning of the time range for retrieving message engagement metrics (inclusive).
    */
-  startTime: string;
+  startTime?: string;
   /**
    * Count of distinct messages that had at least one click event.
    * Unlike `click`, each message is counted at most once regardless of how many links were clicked or how many times.

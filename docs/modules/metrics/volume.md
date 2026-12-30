@@ -63,11 +63,11 @@ const { data, error } = await mailchannels.metrics.volume()
   - `delivered` `number` **guaranteed**: Count of messages delivered during the specified time
     range.
   - `dropped` `number` **guaranteed**: Count of messages dropped during the specified time range.
-  - `endTime` `string` **guaranteed**: The end of the time range for retrieving message volume
+  - `endTime` `string` **optional**: The end of the time range for retrieving message volume
     metrics (exclusive).
   - `processed` `number` **guaranteed**: Count of messages processed during the specified time
     range.
-  - `startTime` `string` **guaranteed**: The beginning of the time range for retrieving message
+  - `startTime` `string` **optional**: The beginning of the time range for retrieving message
     volume metrics (inclusive).
 
 [Error response](../_parts/error-response.md)
